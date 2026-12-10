@@ -1,67 +1,50 @@
+"""
+GeoFarmX FastAPI Application Entry Point.
+"""
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.router import api_router
+from app.core.config import settings
 
-
-# ==========================================
-# GeoFarmX Application Configuration
-# ==========================================
 
 app = FastAPI(
-    title="GeoFarmX API",
+    title=f"{settings.app_name} API",
     description=(
-        "GeoFarmX is an AI-driven geospatial agricultural "
-        "intelligence and decision-support platform."
+        "An AI-driven geospatial decision support "
+        "platform for precision agriculture."
     ),
-    version="0.1.0",
+    version=settings.app_version,
     docs_url="/docs",
     redoc_url="/redoc",
 )
 
 
-# ==========================================
-# CORS Configuration
-# ==========================================
-
-allowed_origins = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-]
-
-
+# Configure Cross-Origin Resource Sharing
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=allowed_origins,
+    allow_origins=settings.cors_origins,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
-# ==========================================
-# Register API Version 1
-# ==========================================
-
+# Register application API routes
 app.include_router(api_router)
 
 
-# ==========================================
-# Root Endpoint
-# ==========================================
-
 @app.get("/", tags=["Root"])
-async def root():
-    """
-    Return the backend welcome response.
-    """
+def root():
+    """Return basic application information."""
 
     return {
         "message": "Welcome to GeoFarmX API",
-        "application": "GeoFarmX",
-        "version": "0.1.0",
+        "application": settings.app_name,
+        "version": settings.app_version,
+        "environment": settings.app_environment,
         "documentation": "/docs",
-        "health_check": "/api/v1/system/health",
-        "application_info": "/api/v1/system/info",
+        "health": "/api/v1/system/health",
+        "info": "/api/v1/system/info",
     }

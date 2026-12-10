@@ -1,8 +1,12 @@
+"""
+GeoFarmX System Information and Health Endpoints.
+"""
 
 from datetime import datetime, timezone
 
 from fastapi import APIRouter
 
+from app.core.config import settings
 from app.schemas.system import (
     HealthResponse,
     ApplicationInfoResponse,
@@ -18,18 +22,14 @@ router = APIRouter(
 @router.get(
     "/health",
     response_model=HealthResponse,
-    summary="Check GeoFarmX backend health",
 )
-async def health_check():
-    """
-    Verify that the GeoFarmX API server
-    is running and responding.
-    """
+def health_check():
+    """Check whether the GeoFarmX API is operational."""
 
     return HealthResponse(
         status="healthy",
-        application="GeoFarmX",
-        version="0.1.0",
+        application=settings.app_name,
+        version=settings.app_version,
         timestamp=datetime.now(timezone.utc),
     )
 
@@ -37,22 +37,21 @@ async def health_check():
 @router.get(
     "/info",
     response_model=ApplicationInfoResponse,
-    summary="Get GeoFarmX application information",
 )
-async def application_info():
-    """
-    Return project metadata and planned
-    functional modules.
-    """
+def application_info():
+    """Return GeoFarmX project information."""
 
     return ApplicationInfoResponse(
-        name="GeoFarmX",
-        version="0.1.0",
+        name=settings.app_name,
+        version=settings.app_version,
         description=(
             "An AI-Driven Geospatial Decision Support "
             "Platform for Precision Agriculture"
         ),
-        institution="Saveetha Engineering College",
+        institution=(
+            "Saveetha Engineering College, "
+            "Chennai, Tamil Nadu, India"
+        ),
         project_type="Final Year Engineering Project",
         academic_phase="Phase 1",
         development_status="Under Development",

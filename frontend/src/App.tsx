@@ -12,7 +12,7 @@ import {
 } from 'lucide-react'
 
 import './App.css'
-
+import { environment } from "./config/environment";
 const features = [
   {
     icon: Satellite,
@@ -79,7 +79,10 @@ function App() {
 
         </div>
 
-        <div className="environment-badge">
+        <div className="environment-badge"
+        title={environment.apiBaseUrl}
+data-environment={environment.appEnvironment}>
+          
           <span className="status-dot" />
           Development Environment
         </div>
