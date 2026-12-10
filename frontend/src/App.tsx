@@ -4,7 +4,7 @@ import {
   Satellite,
   Globe2,
   BrainCircuit,
-  CheckCircle2,
+ // CheckCircle2,
   ArrowUpRight,
   Layers3,
   CloudSun,
@@ -13,6 +13,8 @@ import {
 
 import './App.css'
 import { environment } from "./config/environment";
+import SystemStatus from "./components/system/SystemStatus";
+
 const features = [
   {
     icon: Satellite,
@@ -113,15 +115,16 @@ data-environment={environment.appEnvironment}>
           </p>
 
           <div className="hero-status">
-
+          {/*
             <CheckCircle2 size={21} />
 
             <div>
               <strong>Frontend initialized successfully</strong>
               <small>React + TypeScript + Vite</small>
-            </div>
+            </div> */}
 
           </div>
+          <SystemStatus />
 
         </section>
 
