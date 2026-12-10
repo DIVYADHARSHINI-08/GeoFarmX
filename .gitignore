@@ -1,0 +1,92 @@
+
+# ==========================================
+# GeoFarmX - Git Ignore Configuration
+# ==========================================
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+credentials.json
+service-account.json
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# React / Node.js
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+# Database files and backups
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Agricultural and geospatial datasets
+/data/**
+
+# Keep dataset documentation
+!/data/README.md
+
+# Machine learning datasets and models
+/ml/datasets/
+/ml/saved_models/**
+!/ml/saved_models/README.md
+
+# Generated model files
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.h5
+
+# Generated reports, uploads and logs
+/uploads/
+/outputs/
+/reports_generated/
+logs/
+*.log
+
+# Test-generated files
+playwright-report/
+test-results/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
