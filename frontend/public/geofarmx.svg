@@ -1,0 +1,144 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000"
+     height="800"
+     viewBox="0 0 1000 800">
+
+  <defs>
+
+    <!-- Bright Emerald Green -->
+
+    <linearGradient id="brightGreen"
+                    x1="0%"
+                    y1="0%"
+                    x2="70%"
+                    y2="100%">
+
+      <stop offset="0%" stop-color="#20C46B"/>
+      <stop offset="100%" stop-color="#08B963"/>
+
+    </linearGradient>
+
+    <!-- Dark Forest Green -->
+
+    <linearGradient id="forestGreen"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%">
+
+      <stop offset="0%" stop-color="#065839"/>
+      <stop offset="100%" stop-color="#003924"/>
+
+    </linearGradient>
+
+    <!-- Transparent Location Pin Cutout -->
+
+    <mask id="locationPin">
+
+      <rect width="1000"
+            height="800"
+            fill="white"/>
+
+      <path
+        d="M500 277
+           C445 277 405 320 405 374
+           C405 425 449 469 500 520
+           C551 469 595 425 595 374
+           C595 320 555 277 500 277
+           Z"
+        fill="black"
+      />
+
+    </mask>
+
+  </defs>
+
+  <g mask="url(#locationPin)">
+
+    <!-- Dark Green Diagonal Ribbon -->
+
+    <path
+      d="M20 765
+         L650 80
+         Q697 30 750 30
+         H995
+         L365 700
+         Q315 765 240 765
+         Z"
+      fill="url(#forestGreen)"
+    />
+
+    <!-- Bright Green Upper Ribbon -->
+
+    <path
+      d="M10 30
+         H246
+         Q310 30 360 86
+         L500 244
+         Q596 284 595 365
+         Q583 454 500 556
+         Q425 498 338 423
+         L10 30
+         Z"
+      fill="url(#brightGreen)"
+    />
+
+    <!-- Lower Ribbon Connection -->
+
+    <path
+      d="M500 556
+         Q566 472 674 408
+         L733 475
+         Q600 499 500 556
+         Z"
+      fill="url(#brightGreen)"
+    />
+
+    <!-- Agricultural Field Row 1 -->
+
+    <path
+      d="M464 606
+         Q580 511 739 486
+         L763 510
+         Q608 548 489 641
+         Z"
+      fill="url(#brightGreen)"
+    />
+
+    <!-- Agricultural Field Row 2 -->
+
+    <path
+      d="M506 668
+         Q621 548 776 521
+         L797 547
+         Q652 597 551 708
+         Z"
+      fill="url(#brightGreen)"
+    />
+
+    <!-- Agricultural Field Base -->
+
+    <path
+      d="M573 739
+         Q648 625 807 554
+         L970 745
+         Q990 768 956 765
+         H650
+         Q602 765 573 739
+         Z"
+      fill="url(#brightGreen)"
+    />
+
+  </g>
+
+  <!-- Geographical Location Centre -->
+
+  <circle
+    cx="500"
+    cy="375"
+    r="46"
+    fill="#03482F"
+  />
+
+</svg>
