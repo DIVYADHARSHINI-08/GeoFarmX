@@ -294,3 +294,32 @@ Limitations:
   performed after permanent schema migration.
 - Modification timestamp behavior requires further
   integration testing.
+
+## Identity Model Testing
+
+Test file:
+backend/tests/test_identity_models.py
+
+Nine automated tests were implemented:
+
+1. Identity model metadata registration.
+2. PostgreSQL DDL compatibility.
+3. User, role and authentication session relationships.
+4. Duplicate email rejection.
+5. Non-normalized email rejection.
+6. Invalid session expiration rejection.
+7. Duplicate session digest rejection.
+8. Cascading authentication session deletion.
+9. Assigned role deletion restriction.
+
+An isolated SQLite database with foreign key
+enforcement was used to validate relational behavior.
+
+PostgreSQL schema compatibility was additionally
+evaluated through dialect-specific SQL compilation.
+
+Live PostgreSQL persistence verification will
+be performed following Alembic schema migration.
+
+These tests do not yet validate actual password
+security, authentication or role authorization.

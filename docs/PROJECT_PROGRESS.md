@@ -520,3 +520,60 @@ Known Limitations:
 Next Task:
 
 Task 3.3 - User, Role and Authentication Data Models.
+
+### Task 3.3 - User, Role and Authentication Data Models
+
+Status: Completed
+
+Functional Module:
+
+Module 1 - User and Farm Management
+
+Implemented Features:
+
+- Role ORM model.
+- User ORM model.
+- Authentication session ORM model.
+- UUID-based entity identifiers.
+- Unique normalized email constraints.
+- Password hash storage field.
+- User account activation status.
+- Email verification timestamp.
+- Last login timestamp.
+- Session expiration and revocation fields.
+- Hashed session credential storage field.
+- Foreign key relationships.
+- Database indexes and constraints.
+
+Technical Decisions:
+
+- One primary platform role per user.
+- Argon2id selected for future password hashing.
+- SHA-256 session credential digest storage.
+- UTC-based authentication timestamps.
+- Restricted deletion of assigned roles.
+- Cascading deletion of authentication sessions.
+
+Testing Results:
+
+- Identity model imports: Passed.
+- SQLAlchemy relationship configuration: Passed.
+- Identity model tests: 9 passed.
+- ORM convention tests: 6 passed.
+- Complete backend test suite: Passed.
+- Existing database integration tests: Passed.
+- Dependency consistency: Passed.
+
+Known Limitations:
+
+- Permanent tables have not yet been migrated.
+- Actual registration and login are pending.
+- Password hashing is not yet implemented.
+- Token generation and validation are pending.
+- Role-based authorization is pending.
+- Email verification is pending.
+- Live PostgreSQL identity model tests are pending.
+
+Next Task:
+
+Task 3.4 - Farm and Geospatial Field Data Models.

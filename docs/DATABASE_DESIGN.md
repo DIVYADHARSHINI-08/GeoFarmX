@@ -225,3 +225,57 @@ SQLAlchemy-managed updates.
 Permanent database schemas will be managed through
 Alembic migration scripts rather than automatic
 application startup table creation.
+
+## Identity and Authentication Data Models
+
+GeoFarmX uses a relational identity management
+architecture consisting of three core entities.
+
+### Roles
+
+Stores platform-level role identifiers, names
+and descriptions.
+
+Each role may be assigned to multiple users.
+
+### Users
+
+Stores unique email identifiers, user profile
+information, password hashes, account activation
+status and authentication timestamps.
+
+Each user is assigned one primary platform role.
+
+### Authentication Sessions
+
+Stores hashed session credentials, user references,
+expiration timestamps and revocation timestamps.
+
+Each user may have multiple authentication sessions.
+
+### Security Design
+
+- Passwords will be hashed using Argon2id.
+- Plaintext passwords must never be persisted.
+- Session credentials will be stored as digests.
+- User email identifiers must be unique and normalized.
+- Assigned roles cannot be deleted.
+- User deletion cascades to authentication sessions.
+- Session expiration and revocation will be
+  enforced by the authentication service.
+
+### Database Indexing
+
+Indexes are defined for frequently queried foreign
+keys and session expiration timestamps.
+
+Primary and unique constraints provide additional
+indexed lookup capabilities.
+
+### Limitations
+
+This task defines the database models only.
+
+Authentication services, role authorization,
+email verification, token generation and API
+endpoints are pending implementation.
