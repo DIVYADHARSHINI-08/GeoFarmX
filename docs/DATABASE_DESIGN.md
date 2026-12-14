@@ -368,3 +368,75 @@ Supported boundary acquisition sources:
 - Historical revision immutability must be
   enforced by the future service layer.
 - Permanent schema migrations are pending.
+
+## Agricultural Crop and Season Data Architecture
+
+GeoFarmX incorporates three agricultural models:
+
+- Crop
+- GrowingSeason
+- CultivationRecord
+
+### Crop Catalog
+
+Maintains standardized crop identifiers,
+common names, scientific names, agricultural
+classifications and descriptions.
+
+The catalog is independent of individual
+farm cultivation records.
+
+### Growing Seasons
+
+Growing seasons are associated with individual
+agricultural fields.
+
+Each season has a configurable name, start date
+and end date.
+
+This architecture supports regional agricultural
+calendars without imposing a fixed national
+season classification.
+
+### Cultivation Records
+
+Cultivation records associate crops with
+field-specific growing seasons.
+
+Stored information includes:
+
+- Crop identity
+- Crop variety
+- Cultivation status
+- Planned planting date
+- Actual planting date
+- Expected harvest date
+- Actual harvest date
+- Reported growth stage
+- Growth stage observation date
+- Irrigation method
+
+Multiple cultivation records are permitted within
+a growing season to support intercropping.
+
+### Data Integrity
+
+- Crop codes must be unique and normalized.
+- Growing season ending dates cannot precede
+  their starting dates.
+- Harvesting dates cannot precede planting dates.
+- Active cultivation requires a planting date.
+- Harvested cultivation requires a harvest date.
+- Irrigation methods use controlled values.
+- Referenced growing seasons and crops cannot
+  be deleted while cultivation records exist.
+
+### Limitations
+
+- The crop catalog is not yet populated.
+- Regional crop calendar datasets are pending.
+- Cross-record seasonal date validation is pending.
+- Crop growth stage history is pending.
+- Intercropped area allocation is pending.
+- Yield and crop suitability analysis are pending.
+- Permanent database schema migration is pending.

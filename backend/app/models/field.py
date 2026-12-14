@@ -35,7 +35,7 @@ from app.models.mixins import (
 if TYPE_CHECKING:
     from app.models.farm import Farm
     from app.models.field_boundary import FieldBoundary
-
+    from app.models.growing_season import GrowingSeason
 
 class Field(
     UUIDPrimaryKeyMixin,
@@ -93,3 +93,13 @@ class Field(
         order_by="FieldBoundary.version",
         passive_deletes="all",
     )
+
+    growing_seasons: Mapped[
+        list[GrowingSeason]
+    ] = relationship(
+        back_populates="field",
+        passive_deletes="all",
+        order_by="GrowingSeason.start_date",
+    )
+
+    

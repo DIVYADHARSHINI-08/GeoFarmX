@@ -13,6 +13,10 @@ from app.models.farm import Farm
 from app.models.field import Field
 from app.models.field_boundary import FieldBoundary
 
+from app.models.crop import Crop
+from app.models.growing_season import GrowingSeason
+from app.models.cultivation_record import CultivationRecord
+
 
 __all__ = [
     "Role",
@@ -21,4 +25,7 @@ __all__ = [
     "Farm",
     "Field",
     "FieldBoundary",
+    "Crop",
+    "GrowingSeason",
+    "CultivationRecord",
 ]

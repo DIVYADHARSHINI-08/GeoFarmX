@@ -640,3 +640,67 @@ Known Limitations:
 Next Task:
 
 Task 3.5 - Crop and Season Data Models.
+
+### Task 3.5 - Crop and Season Data Models
+
+Status: Completed
+
+Functional Module:
+
+Module 1 - User and Farm Management
+
+Supporting Modules:
+
+- Module 6 - Crop Suitability Prediction
+- Module 7 - Crop Health Assessment
+- Module 8 - AI-Based Decision Support
+
+Implemented Features:
+
+- Centralized crop catalog model.
+- Common and scientific crop names.
+- Crop classification.
+- Field-specific growing seasons.
+- Cultivation records.
+- Crop variety information.
+- Planned and actual planting dates.
+- Expected and actual harvest dates.
+- Reported crop growth stage.
+- Growth stage observation date.
+- Irrigation method.
+- Cultivation lifecycle status.
+- Agricultural relational constraints.
+
+Technical Decisions:
+
+- Configurable growing season periods.
+- SQL DATE for agricultural calendar dates.
+- Multiple crops permitted per growing season.
+- Separate crop catalog and cultivation records.
+- Field association derived through growing season.
+- Unknown irrigation status explicitly represented.
+- Restricted deletion of referenced entities.
+
+Testing Results:
+
+- Agricultural model imports: Passed.
+- ORM relationship configuration: Passed.
+- Agricultural model tests: 9 passed.
+- Complete backend test suite: Passed.
+- Existing PostgreSQL integration tests: Passed.
+- Dependency consistency: Passed.
+
+Known Limitations:
+
+- Permanent agricultural tables are not yet migrated.
+- Crop catalog population is pending.
+- Regional agricultural datasets are pending.
+- Cultivation API endpoints are pending.
+- Agricultural dashboard interfaces are pending.
+- Detailed crop growth stage history is pending.
+- Crop suitability and crop health analytics
+  are pending.
+
+Next Task:
+
+Task 3.6 - Data Source Registry and Provenance Models.

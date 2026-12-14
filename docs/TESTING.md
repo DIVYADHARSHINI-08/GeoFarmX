@@ -323,3 +323,33 @@ be performed following Alembic schema migration.
 
 These tests do not yet validate actual password
 security, authentication or role authorization.
+
+## Agricultural Model Testing
+
+Test file:
+backend/tests/test_agricultural_models.py
+
+Nine automated tests were implemented to evaluate:
+
+- Agricultural model registration.
+- PostgreSQL SQL generation.
+- Crop, field and season relationships.
+- Growing season date validation.
+- Unique crop identifiers.
+- Cultivation status validation.
+- Harvest date consistency.
+- Irrigation method validation.
+- Growth stage observation completeness.
+- Protection of related agricultural records.
+
+Testing was conducted using synthetic records
+and an isolated SQLite relational database.
+
+PostgreSQL SQL generation was evaluated separately
+through dialect-specific compilation.
+
+No permanent GeoFarmX database records were modified.
+
+Live PostgreSQL agricultural model persistence
+testing is pending schema migration.
+
