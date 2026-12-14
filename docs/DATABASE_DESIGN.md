@@ -521,3 +521,4 @@ verification.
 - Acquisition transitions and snapshot immutability
   require enforcement by the future service layer.
 - PostgreSQL schema migration is pending.
+

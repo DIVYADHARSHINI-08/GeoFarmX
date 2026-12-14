@@ -768,3 +768,66 @@ Next Task:
 
 Task 3.7 - Environmental Observations and
 Unified Farm Profile Models.
+
+### Task 3.7 - Environmental Observations and Unified Farm Profile
+
+Status: Completed
+
+Implemented Features:
+
+- EnvironmentalObservation ORM model.
+- UnifiedFarmProfile ORM model.
+- ProfileObservation association model.
+- Numeric and textual environmental values.
+- Categorical environmental values.
+- Native and normalized unit metadata.
+- Explicit missing-data representation.
+- Temporal validity information.
+- Forecast issuance timestamps.
+- Evidence classification.
+- Spatial resolution metadata.
+- Spatial support metadata.
+- Quality classification and flags.
+- Valid pixel fraction.
+- Uncertainty information.
+- Processing metadata.
+- Versioned Unified Farm Profiles.
+- Profile evidence relationships.
+- Composite source integrity constraints.
+- Composite boundary integrity constraints.
+
+Technical Decisions:
+
+- Field-boundary-centred observation storage.
+- Versioned profiles scoped to boundary revisions.
+- JSONB for flexible contextual summaries.
+- Explicit missing-data states.
+- Distinction between measured and modelled evidence.
+- Database-enforced source and boundary consistency.
+- Traceable environmental evidence associations.
+
+Testing Results:
+
+- Model imports: Passed.
+- ORM configuration: Passed.
+- Unified Farm Profile model tests: 12 passed.
+- Previous source registry tests: 13 passed.
+- Complete backend test suite: Passed.
+- Existing PostgreSQL integration tests: Passed.
+- Dependency consistency: Passed.
+
+Known Limitations:
+
+- Actual data connectors are pending.
+- Profile generation services are pending.
+- Scientific observation validation is pending.
+- Unit conversion services are pending.
+- Raster and satellite asset processing is pending.
+- Profile immutability enforcement is pending.
+- Decision support models are pending.
+- Permanent schema migration is pending.
+
+Next Task:
+
+Task 3.8 - Decision Support and Recommendation
+Data Models.

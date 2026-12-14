@@ -51,6 +51,11 @@ class SourceVariable(
             "code",
         ),
 
+        UniqueConstraint(
+        "id",
+        "source_id",
+        ),
+
         CheckConstraint(
             "length(trim(code)) > 0 "
             "AND code = lower(trim(code))",

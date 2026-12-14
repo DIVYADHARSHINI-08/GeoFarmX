@@ -388,3 +388,38 @@ No real external datasets were retrieved.
 Live PostgreSQL persistence, licensing verification,
 spatial coverage evaluation and data acquisition
 service testing remain pending.
+
+## Environmental Observation and Profile Testing
+
+Test file:
+backend/tests/test_unified_profile_models.py
+
+Twelve automated test cases were implemented.
+
+Testing covers:
+
+- Model registration.
+- PostgreSQL JSONB and DDL compatibility.
+- Zero-value observation handling.
+- Explicit missing observation representation.
+- Invalid observation rejection.
+- Valid satellite pixel fraction constraints.
+- Forecast issuance timestamp requirements.
+- Cross-source integrity protection.
+- Cross-boundary acquisition protection.
+- Profile evidence association.
+- Cross-boundary evidence rejection.
+- Unique profile version constraints.
+
+Tests use synthetic records and an isolated
+SQLite relational database.
+
+A temporary field boundary reference table
+is used exclusively for foreign key validation.
+
+PostgreSQL schema compatibility is evaluated
+through dialect-specific SQL compilation.
+
+Actual PostGIS persistence, environmental data
+validation and profile generation testing
+remain pending.

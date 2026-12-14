@@ -21,6 +21,16 @@ from app.models.data_source import DataSource
 from app.models.source_variable import SourceVariable
 from app.models.data_acquisition import DataAcquisition
 
+from app.models.environmental_observation import (
+    EnvironmentalObservation,
+)
+from app.models.unified_farm_profile import (
+    UnifiedFarmProfile,
+)
+from app.models.profile_observation import (
+    ProfileObservation,
+)
+
 
 __all__ = [
     "Role",
@@ -35,4 +45,7 @@ __all__ = [
     "DataSource",
     "SourceVariable",
     "DataAcquisition",
+    "EnvironmentalObservation",
+    "UnifiedFarmProfile",
+    "ProfileObservation",
 ]

@@ -20,6 +20,7 @@ from sqlalchemy import (
     Text,
     Uuid,
     text,
+    UniqueConstraint,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import (
@@ -48,6 +49,12 @@ class DataAcquisition(
     __tablename__ = "data_acquisitions"
 
     __table_args__ = (
+        UniqueConstraint(
+        "id",
+        "source_id",
+        "field_boundary_id",
+        ),
+
         CheckConstraint(
             "status IN ("
             "'queued', 'running', 'succeeded', "
