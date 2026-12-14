@@ -440,3 +440,84 @@ a growing season to support intercropping.
 - Intercropped area allocation is pending.
 - Yield and crop suitability analysis are pending.
 - Permanent database schema migration is pending.
+
+## Data Source Registry and Provenance Architecture
+
+GeoFarmX implements a centralized data source
+registry using three relational entities:
+
+- DataSource
+- SourceVariable
+- DataAcquisition
+
+### Data Source Registry
+
+Maintains dataset identification, provider,
+version, geographic scope, spatial resolution,
+temporal resolution, access information,
+licensing, attribution and verification status.
+
+Registered sources are disabled by default.
+
+Activation requires recorded access availability
+and permission for the intended dataset use.
+
+### Source Variables
+
+Each data source may expose multiple variables.
+
+Variable metadata includes:
+
+- Standardized variable code
+- Provider-specific variable name
+- Native measurement unit
+- Canonical measurement unit
+- Data kind
+- Evidence classification
+
+This structure supports future multi-source
+data harmonization and unit normalization.
+
+### Data Acquisition
+
+Acquisition records capture retrieval operations,
+execution status, requested temporal periods,
+execution timestamps and acquisition parameters.
+
+Field-specific requests may reference a particular
+historical field boundary revision.
+
+Source metadata snapshots preserve dataset
+identity, version and attribution information.
+
+### Acquisition States
+
+- queued
+- running
+- succeeded
+- failed
+- no_data
+
+Successful acquisitions require an asset reference.
+
+Failed acquisitions require an error code.
+
+### Provenance and Security
+
+API credentials, authentication tokens and
+signed URLs must never be stored in acquisition
+metadata or error messages.
+
+Asset checksums may support evidence integrity
+verification.
+
+### Limitations
+
+- External dataset integrations are pending.
+- Source coverage is currently descriptive.
+- Detailed spatial coverage validation is pending.
+- Source selection and ranking are pending.
+- Actual licence verification is pending.
+- Acquisition transitions and snapshot immutability
+  require enforcement by the future service layer.
+- PostgreSQL schema migration is pending.

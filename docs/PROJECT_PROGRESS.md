@@ -704,3 +704,67 @@ Known Limitations:
 Next Task:
 
 Task 3.6 - Data Source Registry and Provenance Models.
+
+### Task 3.6 - Data Source Registry and Provenance
+
+Status: Completed
+
+Implemented Features:
+
+- Centralized data source registry model.
+- Dataset provider and version metadata.
+- Global, country and regional source classification.
+- Spatial and temporal resolution metadata.
+- Source licensing and attribution fields.
+- Source verification and availability status.
+- Configurable source priority.
+- Source activation eligibility constraints.
+- Source variable model.
+- Native and canonical measurement units.
+- Evidence classification.
+- Data acquisition model.
+- Acquisition lifecycle states.
+- Field boundary revision references.
+- Source metadata snapshots.
+- PostgreSQL JSONB request metadata.
+- Artifact reference and checksum fields.
+
+Technical Decisions:
+
+- Sources disabled by default.
+- Verified access and usage permission required
+  before source activation.
+- Separate source and variable entities.
+- Source-specific native units retained.
+- Modelled and measured evidence distinguished.
+- Missing observations distinguished from failures.
+- Higher priority values indicate greater
+  configured preference among eligible sources.
+- Historical source metadata retained through
+  acquisition snapshots.
+- Restricted deletion of referenced sources.
+
+Testing Results:
+
+- Model imports: Passed.
+- ORM relationship configuration: Passed.
+- Source registry model tests: 13 passed.
+- Complete backend test suite: Passed.
+- Existing PostgreSQL integration tests: Passed.
+- Dependency consistency: Passed.
+
+Known Limitations:
+
+- Real dataset registry population is pending.
+- Actual data source verification is pending.
+- External data connectors are pending.
+- Exact spatial coverage validation is pending.
+- Source selection algorithm is pending.
+- Snapshot immutability enforcement is pending.
+- Permanent PostgreSQL migrations are pending.
+- Unified Farm Profile is pending.
+
+Next Task:
+
+Task 3.7 - Environmental Observations and
+Unified Farm Profile Models.

@@ -17,6 +17,10 @@ from app.models.crop import Crop
 from app.models.growing_season import GrowingSeason
 from app.models.cultivation_record import CultivationRecord
 
+from app.models.data_source import DataSource
+from app.models.source_variable import SourceVariable
+from app.models.data_acquisition import DataAcquisition
+
 
 __all__ = [
     "Role",
@@ -28,4 +32,7 @@ __all__ = [
     "Crop",
     "GrowingSeason",
     "CultivationRecord",
+    "DataSource",
+    "SourceVariable",
+    "DataAcquisition",
 ]

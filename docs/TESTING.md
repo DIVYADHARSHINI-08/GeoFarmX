@@ -353,3 +353,38 @@ No permanent GeoFarmX database records were modified.
 Live PostgreSQL agricultural model persistence
 testing is pending schema migration.
 
+## Data Source Registry and Provenance Testing
+
+Test file:
+backend/tests/test_data_source_models.py
+
+Thirteen automated test cases were implemented.
+
+Testing covers:
+
+- ORM model registration.
+- PostgreSQL JSONB and DDL generation.
+- Source-variable relationships.
+- Unique source codes.
+- Unique variable codes per source.
+- Geographic coverage metadata constraints.
+- Activation eligibility constraints.
+- Successful acquisition records.
+- Invalid acquisition lifecycle states.
+- Invalid field boundary references.
+- Restricted deletion of referenced sources.
+
+An isolated SQLite database and synthetic dataset
+records were used for relational testing.
+
+A minimal temporary field boundary reference table
+was used exclusively for foreign key testing.
+
+PostgreSQL SQL compatibility was evaluated through
+dialect-specific compilation.
+
+No real external datasets were retrieved.
+
+Live PostgreSQL persistence, licensing verification,
+spatial coverage evaluation and data acquisition
+service testing remain pending.
