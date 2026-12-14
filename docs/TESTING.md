@@ -1,0 +1,145 @@
+# GeoFarmX Testing and Validation
+
+## 1. Testing Objective
+
+Testing verifies functional correctness, application reliability,
+configuration integrity and development infrastructure readiness.
+
+## 2. Backend Automated Testing
+
+Framework: pytest
+
+Existing test categories:
+
+- Root endpoint
+- System health endpoint
+- Application information endpoint
+- Invalid route handling
+- OpenAPI documentation
+- Permitted CORS origin
+- Unapproved CORS origin
+- Configuration loading
+- Environment validation
+- Environment variable overrides
+
+Execution:
+
+```powershell
+python -m pytest -v
+```
+
+Expected test count: 13
+
+Actual final regression result: To be recorded after execution.
+
+## 3. Frontend Testing
+
+Commands:
+
+```powershell
+npm run lint
+npm run build
+```
+
+Manual verification includes:
+
+- Frontend initialization
+- Application branding
+- Backend connection status
+- Dynamic API information
+- Refresh functionality
+- Automatic polling
+- Backend failure handling
+- Recovery after backend restart
+- Responsive layout
+
+## 4. Infrastructure Verification
+
+PostgreSQL server: Verified
+
+PostgreSQL version: 19.0
+
+PostGIS version: 3.7.0
+
+Database authentication: Successful
+
+Spatial geometry test:
+
+```sql
+SELECT ST_AsText(
+    ST_SetSRID(
+        ST_MakePoint(80.2707, 13.0827),
+        4326
+    )
+);
+```
+
+Observed result:
+
+```text
+POINT(80.2707 13.0827)
+```
+
+Transaction rollback: Successful
+
+The spatial test used an illustrative coordinate and did
+not represent a registered farm.
+
+## 5. Foundation Regression Test Record
+
+| ID | Test | Expected Result | Actual Status |
+|---|---|---|---|
+| T01 | Backend automated tests | All tests pass | Pending recording |
+| T02 | Python dependency check | No broken requirements | Pending recording |
+| T03 | Frontend lint | No errors | Pending recording |
+| T04 | Frontend build | Successful build | Pending recording |
+| T05 | API health endpoint | Healthy | Pending recording |
+| T06 | Frontend API connectivity | Online | Pending recording |
+| T07 | PostgreSQL authentication | Successful | Passed |
+| T08 | PostGIS version check | Version returned | Passed |
+| T09 | Spatial geometry operation | Correct point | Passed |
+| T10 | Transaction rollback | Successful | Passed |
+| T11 | Environment file protection | Private files ignored | Pending recording |
+| T12 | Git verification | Expected files committed | Pending recording |
+
+## 6. Resolved Technical Issues
+
+### Issue 1 — TypeScript unused import
+
+An unused CheckCircle2 import caused TypeScript error TS6133.
+
+Resolution: Removed the unused import from App.tsx.
+
+### Issue 2 — Incomplete PostgreSQL installation
+
+The previous PostgreSQL 18 installation directory did not
+contain an accessible psql executable and no matching Windows
+service was found.
+
+Resolution: Installed PostgreSQL 19 and compatible PostGIS 3.7.
+
+Confirmed through successful database authentication,
+PostGIS version retrieval and spatial SQL execution.
+
+## 7. Future Testing
+
+- Database connection testing
+- Authentication and authorization testing
+- Farm ownership and access-control testing
+- Geometry validation
+- Spatial area calculation
+- External API integration testing
+- Data-quality assessment
+- Machine-learning evaluation
+- RAG evidence and citation evaluation
+- Application security testing
+- Deployment and performance testing
+
+## 8. Reporting Policy
+
+Only actual observed testing results may be reported as passed.
+
+Expected outputs must not be presented as measured results.
+
+No agricultural model performance or field evaluation
+results are currently available.

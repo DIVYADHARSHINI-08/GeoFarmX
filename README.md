@@ -1,33 +1,32 @@
-
 # GeoFarmX
 
-## An AI-Driven Geospatial Decision Support Platform for Precision Agriculture
+## AI-Driven Geospatial Decision Support Platform for Precision Agriculture
 
-### Project Information
+GeoFarmX is a final-year engineering project designed to integrate
+geospatial, environmental, agricultural and artificial intelligence
+technologies into a unified farm-centred decision-support platform.
 
-- Institution: Saveetha Engineering College, Chennai
-- Academic Project: Phase 1
-- Project Type: Final Year Engineering Project
+## Institution
 
-### Project Team
+Saveetha Engineering College
+Chennai, Tamil Nadu, India
 
-- Divya Dharshini R - Computer Science and Engineering
-- Ezhil Sree J - Artificial Intelligence and Data Science
+## Project Team
 
-## Project Overview
+- Divya Dharshini R — Computer Science and Engineering
+- Ezhil Sree J — Artificial Intelligence and Data Science
 
-GeoFarmX is a proposed geospatial agricultural intelligence
-and decision-support platform that integrates satellite
-imagery, weather information, soil properties, terrain data,
-hydrological information and artificial intelligence into a
-unified farm-centred application.
+## Project Objectives
 
-The platform aims to support evidence-based agricultural
-decision-making through geospatial analysis, machine
-learning, explainable AI and retrieval-grounded
-conversational assistance.
+- Develop a farm-boundary-centred agricultural intelligence platform.
+- Integrate heterogeneous global and regional environmental datasets.
+- Maintain data provenance, quality metadata and uncertainty information.
+- Construct a persistent Unified Farm Profile.
+- Develop interpretable agricultural decision-support services.
+- Provide evidence-grounded conversational assistance.
+- Evaluate spatial correctness, data quality and system performance.
 
-## Planned Functional Modules
+## Proposed Functional Modules
 
 1. User and Farm Management
 2. GIS-Based Field Mapping
@@ -40,68 +39,203 @@ conversational assistance.
 9. GeoFarm Copilot
 10. Agricultural Alerts and Recommendations
 
-## Proposed Technology Stack
+## Technology Stack
 
 ### Frontend
+
 - React
 - TypeScript
 - Vite
-- Tailwind CSS
-- Leaflet
-- Recharts
+- CSS
+- Lucide React
 
 ### Backend
+
 - Python
 - FastAPI
-- REST APIs
+- Pydantic
+- Pydantic Settings
+- Uvicorn
 
-### Database
+### Database Infrastructure
+
+- PostgreSQL 19
+- PostGIS 3.7
+
+### Planned Technologies
+
+- SQLAlchemy
+- GeoAlchemy2
+- Alembic
+- Leaflet
+- Recharts
+- GeoPandas
+- Rasterio
+- Scikit-learn
+- Explainable AI
+- Retrieval-Augmented Generation
+
+Planned technologies will be introduced when required by the relevant
+development modules.
+
+## Current Implementation Status
+
+The foundational software infrastructure has been developed.
+
+Implemented capabilities include:
+
+- React and TypeScript frontend
+- GeoFarmX branding and development landing page
+- FastAPI backend
+- Versioned REST API architecture
+- Centralized configuration management
+- Environment variable templates
+- Frontend-backend communication
+- Backend availability monitoring
+- Request timeout and error handling
+- Automatic monitoring and manual retry
+- Backend automated tests
+- PostgreSQL and PostGIS infrastructure verification
+
+The dedicated application database, authentication, GIS mapping,
+agricultural data integrations and AI services remain under development.
+
+## Repository Structure
+
+- frontend/ — React application
+- backend/ — FastAPI application and tests
+- docs/ — Technical documentation
+- README.md — Project overview
+
+## Development Prerequisites
+
+- Git
+- VS Code
+- Node.js and npm
+- Python
 - PostgreSQL
 - PostGIS
 
-### Artificial Intelligence
-- Scikit-learn
-- XGBoost
-- SHAP
-- Retrieval-Augmented Generation
+## Backend Setup
 
-### Geospatial Processing
-- GeoPandas
-- Shapely
-- PyProj
-- Rasterio
-- Google Earth Engine
+Open PowerShell from the repository root.
 
-## Project Structure
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-- frontend/ - User interface
-- backend/ - Backend APIs and services
-- database/ - Database configuration and schemas
-- ml/ - Machine learning and evaluation
-- data/ - Environmental and agricultural datasets
-- docs/ - Technical and academic documentation
-- tests/ - System integration testing
+If the virtual environment already exists, reuse it.
 
-## Development Status
+Create a local environment configuration from the example:
 
-Project initialization and environment configuration.
+```powershell
+Copy-Item .env.example .env
+```
 
-Application modules are currently under development.
-No model performance or experimental results have
-been established for this codebase.
+Do not overwrite an existing configured .env file.
 
-## Research Objectives
+Start the backend:
 
-- Global-to-local agricultural data-source selection
-- Farm-boundary-centred environmental data integration
-- Unified Farm Profile
-- Data provenance and quality assessment
-- Explainable agricultural intelligence
-- Evidence-grounded conversational assistance
+```powershell
+python -m uvicorn app.main:app --reload
+```
 
-## Disclaimer
+## Frontend Setup
 
-GeoFarmX is an academic research project intended
-to support agricultural decision-making. It does not
-replace qualified agricultural experts.
-git add .gitignore README.md
+Open a separate PowerShell terminal from the repository root.
+
+```powershell
+cd frontend
+npm ci
+```
+
+Create a local frontend environment configuration:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Do not overwrite an existing configured .env file.
+
+Start the frontend:
+
+```powershell
+npm run dev
+```
+
+## Development URLs
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend | http://127.0.0.1:8000 |
+| Swagger UI | http://127.0.0.1:8000/docs |
+| ReDoc | http://127.0.0.1:8000/redoc |
+
+## Available API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | / | Application information |
+| GET | /api/v1/system/health | Backend health |
+| GET | /api/v1/system/info | Project information |
+
+## Testing
+
+Backend testing:
+
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+python -m pytest -v
+```
+
+Frontend verification:
+
+```powershell
+cd frontend
+npm run lint
+npm run build
+```
+
+Run these command groups in separate terminals starting from the
+repository root.
+
+## Technical Documentation
+
+- [Development Guide](docs/DEVELOPMENT.md)
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Testing Records](docs/TESTING.md)
+- [Project Progress](docs/PROJECT_PROGRESS.md)
+
+## Security
+
+- Private environment files must not be committed.
+- Database passwords and private API keys must remain backend-only.
+- Example configuration files must not contain actual credentials.
+- Farm-location information must be handled responsibly.
+
+## Responsible Agricultural Intelligence
+
+GeoFarmX is designed as an advisory decision-support system.
+
+Satellite-derived indicators, gridded environmental estimates,
+field measurements and model predictions must remain distinguishable.
+
+Missing agricultural information must not be fabricated.
+
+Recommendations should communicate supporting evidence, limitations
+and relevant uncertainty.
+
+## Project Status
+
+Under active development.
+
+Agricultural analytics, machine-learning models and conversational
+AI have not yet been implemented or empirically evaluated.
+
+The system does not currently claim demonstrated improvements in
+crop yield, water efficiency or predictive accuracy.

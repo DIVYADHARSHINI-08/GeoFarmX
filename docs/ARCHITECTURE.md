@@ -1,0 +1,134 @@
+# GeoFarmX System Architecture
+
+## 1. Architecture Overview
+
+GeoFarmX is designed as a modular geospatial agricultural
+decision-support platform.
+
+The architecture separates user interaction, source acquisition,
+geospatial processing, analytical services and presentation.
+
+## 2. Proposed Logical Layers
+
+### Layer 1 — User and Farm Interaction
+
+- User authentication
+- Farm registration
+- Interactive GIS mapping
+- Farm management
+- User dashboard
+
+### Layer 2 — Source Registry and Data Acquisition
+
+- Location Intelligence Engine
+- Global data-source registry
+- Country-specific source registry
+- Satellite data
+- Weather and climate data
+- Soil and terrain data
+- Hydrological information
+- Agricultural knowledge sources
+
+### Layer 3 — Geospatial Processing and Data Fusion
+
+- Geometry validation
+- Coordinate reference system transformation
+- Spatial data extraction
+- Temporal alignment
+- Measurement unit normalization
+- Feature generation
+- Data-quality assessment
+- Provenance management
+- Unified Farm Profile
+
+### Layer 4 — Analytical Decision Services
+
+- Crop Intelligence
+- Water Intelligence
+- Climate Intelligence
+- Risk Intelligence
+- Rule-based analytical methods
+- Machine-learning models
+- Explainable AI
+
+### Layer 5 — Presentation and Conversational Assistance
+
+- Interactive dashboards
+- Environmental visualizations
+- Agricultural recommendations
+- Alerts
+- Evidence-grounded GeoFarm Copilot
+
+These layers represent the proposed complete architecture.
+They are not all implemented at the current development stage.
+
+## 3. Current Implemented Architecture
+
+```mermaid
+flowchart TD
+    A[React Frontend] --> B[System Status Component]
+    B --> C[Custom React Hook]
+    C --> D[System API Service]
+    D --> E[Centralized API Client]
+    E -->|HTTP REST JSON| F[FastAPI Backend]
+    F --> G[System Health Endpoint]
+    F --> H[Application Information Endpoint]
+```
+
+## 4. Database Infrastructure
+
+PostgreSQL and PostGIS have been installed and verified
+independently of the application.
+
+The planned database integration is:
+
+```mermaid
+flowchart TD
+    A[FastAPI Backend] --> B[SQLAlchemy]
+    B --> C[PostgreSQL]
+    C --> D[PostGIS]
+    C --> E[Application Records]
+    D --> F[Spatial Farm Geometry]
+```
+
+This database connection is planned and has not yet
+been implemented.
+
+## 5. Core Architectural Principles
+
+- Modular design
+- Versioned REST API
+- Centralized environment configuration
+- Spatially aware data representation
+- Explicit evidence types
+- Traceable data provenance
+- Explainable analytical outputs
+- Responsible AI
+- Human oversight
+
+## 6. Data Integrity Requirements
+
+The system must distinguish between:
+
+- Direct field measurements
+- Satellite-derived estimates
+- Gridded model products
+- Reanalysis products
+- Administrative records
+- User-entered information
+- Derived indicators
+- Model predictions
+
+Missing data must be explicitly represented.
+
+Spatial resampling must not be presented as an improvement
+in measurement accuracy.
+
+## 7. Current Limitations
+
+- Application database connectivity is pending.
+- Authentication and authorization are pending.
+- Agricultural data integrations are pending.
+- Machine-learning datasets and labels are not finalized.
+- No analytical performance results are available.
+- No field trials or user evaluations have been completed.
