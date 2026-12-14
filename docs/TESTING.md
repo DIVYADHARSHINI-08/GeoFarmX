@@ -164,3 +164,28 @@ Result:
 
 Live database connectivity:
 Not tested in this task.
+
+### Database Configuration Testing
+
+Test file:
+backend/tests/test_database_config.py
+
+Test command:
+python -m pytest tests/test_database_config.py -v
+
+Verified:
+- Database settings.
+- PostgreSQL connection URL.
+- Password masking.
+- Special-character password support.
+- Invalid password rejection.
+- Invalid database port rejection.
+
+Expected tests: 12
+
+Actual result:
+Record the observed test results here.
+
+Live database connectivity:
+Not tested in this task.
+
