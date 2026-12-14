@@ -130,3 +130,29 @@ verification remain pending.
 Step 2 — PostgreSQL and PostGIS Database Implementation
 
 Progress tracking must be updated after every verified task.
+
+### Task 2.1 – Database Provisioning
+
+Status: Completed
+
+Implemented:
+- Created dedicated GeoFarmX PostgreSQL database.
+- Configured UTF-8 character encoding.
+- Created restricted application database role.
+- Separated database administration from application access.
+- Configured database and schema permissions.
+
+Verified:
+- Database creation.
+- Application role authentication.
+- Restricted administrative privileges.
+- Table creation.
+- Record insertion and retrieval.
+- Transaction rollback.
+
+Pending:
+- PostGIS activation in the GeoFarmX database.
+- ORM integration.
+- Database session management.
+- Database migrations.
+- FastAPI database integration.
