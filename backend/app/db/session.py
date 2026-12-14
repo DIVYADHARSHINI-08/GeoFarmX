@@ -108,3 +108,24 @@ def session_scope() -> Generator[Session, None, None]:
 
     with get_session_factory().begin() as session:
         yield session
+
+def dispose_database() -> None:
+    """
+    Release cached database infrastructure.
+
+    Disposes the existing SQLAlchemy connection pool
+    and clears cached engine and session factory objects.
+
+    Does not create a new engine if the database
+    has not been used.
+    """
+
+    try:
+
+        if get_engine.cache_info().currsize > 0:
+            get_engine().dispose()
+
+    finally:
+
+        get_session_factory.cache_clear()
+        get_engine.cache_clear()

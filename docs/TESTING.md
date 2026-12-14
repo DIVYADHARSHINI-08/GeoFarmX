@@ -219,3 +219,24 @@ Limitations:
 - No performance benchmarking conducted.
 - No real agricultural data used.
 
+### FastAPI Database Integration Testing
+
+Test file:
+backend/tests/test_database_integration.py
+
+Test command:
+python -m pytest tests/test_database_integration.py -v
+
+Test coverage:
+- Database dependency injection.
+- Independent request sessions.
+- Session cleanup.
+- Failed request transaction rollback.
+- Application shutdown cleanup.
+- Live FastAPI-to-PostgreSQL connectivity.
+
+Expected tests: 4
+
+Actual result:
+Record the observed test results here.
+

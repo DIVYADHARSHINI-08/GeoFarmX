@@ -4,7 +4,7 @@ GeoFarmX FastAPI Application Entry Point.
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+from app.core.lifespan import lifespan
 from app.api.v1.router import api_router
 from app.core.config import settings
 
@@ -17,6 +17,7 @@ app = FastAPI(
     ),
     version=settings.app_version,
     docs_url="/docs",
+    lifespan=lifespan,
     redoc_url="/redoc",
 )
 
