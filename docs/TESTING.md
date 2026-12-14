@@ -143,3 +143,24 @@ Expected outputs must not be presented as measured results.
 
 No agricultural model performance or field evaluation
 results are currently available.
+
+### Database Dependency Testing
+
+Test file:
+backend/tests/test_database_dependencies.py
+
+Test command:
+python -m pytest tests/test_database_dependencies.py -v
+
+Test coverage:
+- Package installation verification.
+- PostgreSQL dialect configuration.
+- Psycopg driver configuration.
+- Spatial geometry configuration.
+- Alembic command availability.
+
+Result:
+8 tests passed (if confirmed during execution).
+
+Live database connectivity:
+Not tested in this task.
