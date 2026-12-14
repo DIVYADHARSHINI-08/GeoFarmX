@@ -577,3 +577,66 @@ Known Limitations:
 Next Task:
 
 Task 3.4 - Farm and Geospatial Field Data Models.
+
+### Task 3.4 - Farm and Geospatial Field Data Models
+
+Status: Completed
+
+Functional Modules:
+
+- Module 1: User and Farm Management
+- Module 2: GIS-Based Field Mapping
+
+Implemented Features:
+
+- Farm ORM model.
+- Agricultural field ORM model.
+- Versioned field boundary ORM model.
+- User-to-farm relationships.
+- Farm-to-field relationships.
+- Field-to-boundary relationships.
+- PostGIS MultiPolygon geometry.
+- EPSG:4326 spatial reference configuration.
+- Automatic area generated-column definition.
+- GiST spatial index definition.
+- Boundary source metadata.
+- Geometry validity and non-empty constraints.
+- Positive area constraints.
+- Farm and field archival status.
+
+Technical Decisions:
+
+- One managing user per farm.
+- Multiple fields per farm.
+- Multiple boundary revisions per field.
+- WGS 84 as the canonical storage CRS.
+- MultiPolygon as the canonical geometry type.
+- Square metres as the canonical area unit.
+- PostGIS geography-based area calculation.
+- Restrict parent deletion to preserve history.
+- Future service-layer enforcement of immutable
+  boundary revisions.
+
+Testing Results:
+
+- Model imports: Passed.
+- ORM relationship configuration: Passed.
+- Geospatial model tests: 6 passed, 1 skipped.
+- Live geospatial tests: 7 passed.
+- Complete backend test suite: Passed.
+- Independent PostGIS area calculation: Passed.
+
+Known Limitations:
+
+- Permanent database tables are not yet migrated.
+- Real field boundary collection is pending.
+- Interactive map functionality is pending.
+- Geometry upload and preprocessing are pending.
+- Actual spatial constraint integration tests
+  are pending.
+- Location intelligence is pending.
+- Actual crop and season records are pending.
+
+Next Task:
+
+Task 3.5 - Crop and Season Data Models.

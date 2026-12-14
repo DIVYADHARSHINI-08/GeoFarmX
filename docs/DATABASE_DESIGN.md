@@ -279,3 +279,92 @@ This task defines the database models only.
 Authentication services, role authorization,
 email verification, token generation and API
 endpoints are pending implementation.
+
+## Farm and Geospatial Field Data Models
+
+The GeoFarmX agricultural entity architecture
+consists of three additional persistent models:
+
+- Farm
+- Field
+- FieldBoundary
+
+### Farm Model
+
+Represents an agricultural property associated
+with a registered GeoFarmX user.
+
+A user can manage multiple farms.
+
+### Field Model
+
+Represents an individual agricultural management
+unit belonging to a registered farm.
+
+A farm can contain multiple agricultural fields.
+
+### Field Boundary Model
+
+Stores historical versions of agricultural
+field geometries.
+
+Spatial geometry configuration:
+
+- Geometry type: MultiPolygon
+- Coordinate reference system: WGS 84
+- EPSG identifier: 4326
+- Coordinate dimensions: 2
+- Spatial indexing: GiST
+- Spatial database: PostGIS
+
+### Area Calculation
+
+Field area is calculated automatically using
+PostGIS geography-based ST_Area calculations.
+
+The canonical area unit is square metres.
+
+Hectares and acres are derived presentation units.
+
+### Boundary Versioning
+
+Each boundary is associated with a field and
+a positive revision number.
+
+A composite unique constraint prevents duplicate
+revision numbers for the same field.
+
+The latest revision represents the current
+boundary under the planned application workflow.
+
+Historical revisions support reproducibility,
+data provenance and temporal agricultural analysis.
+
+### Boundary Provenance
+
+Supported boundary acquisition sources:
+
+- drawn
+- uploaded
+- survey
+- imported
+
+### Data Integrity
+
+- Field names are unique within each farm.
+- Farm names are unique within each user account.
+- Geometry must be valid and non-empty.
+- Calculated field area must be positive.
+- Referential integrity is enforced.
+- Parent deletion is restricted to protect
+  historical agricultural information.
+
+### Limitations
+
+- Interactive boundary mapping is not yet implemented.
+- Geometry upload and preprocessing are pending.
+- Coordinate range validation is pending.
+- Revision concurrency handling is pending.
+- Historical revision immutability must be
+  enforced by the future service layer.
+- Permanent schema migrations are pending.

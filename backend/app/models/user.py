@@ -31,6 +31,7 @@ from app.models.mixins import (
 if TYPE_CHECKING:
     from app.models.auth_session import AuthSession
     from app.models.role import Role
+    from app.models.farm import Farm    
 
 
 class User(
@@ -108,4 +109,9 @@ class User(
         back_populates="user",
         cascade="all, delete-orphan",
         passive_deletes=True,
+    )
+
+    farms: Mapped[list[Farm]] = relationship(
+        back_populates="owner",
+        passive_deletes="all",
     )
