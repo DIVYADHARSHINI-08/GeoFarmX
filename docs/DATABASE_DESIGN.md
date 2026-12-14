@@ -1,0 +1,182 @@
+# GeoFarmX Database Architecture and Design
+
+## 1. Purpose
+
+GeoFarmX uses a farm-centred geospatial database architecture
+to support agricultural data integration, spatial processing,
+environmental analysis and explainable decision support.
+
+## 2. Database Technologies
+
+- PostgreSQL
+- PostGIS
+- SQLAlchemy 2.0
+- GeoAlchemy2
+- Psycopg 3
+- Alembic
+
+## 3. Database Design Standards
+
+- UUID primary keys and foreign keys.
+- Plural snake_case table names.
+- Snake_case column names.
+- Time-zone-aware timestamp storage.
+- WGS 84 geographic coordinate system (EPSG:4326).
+- MultiPolygon agricultural field geometry.
+- Geography-based area calculation.
+- Area stored in square metres.
+- GiST spatial indexing.
+- Secure password hashing.
+- Ownership-based farm access control.
+- Versioned field boundaries.
+- Explicit data provenance and quality metadata.
+- Missing measurements represented as NULL.
+- Alembic-managed database schema migrations.
+
+## 4. Core Application Entities
+
+| Entity | Purpose |
+|--------|---------|
+| roles | Platform authorization roles |
+| users | Registered user accounts |
+| auth_sessions | Authentication session management |
+| farms | Farm management units |
+| fields | Agricultural field identities |
+| field_boundaries | Versioned spatial boundaries |
+| crops | Crop definitions |
+| crop_seasons | Field-specific crop cultivation records |
+| farm_management_records | Agricultural management activities |
+| field_contexts | Regional and geographic context |
+
+## 5. Environmental Data Entities
+
+| Entity | Purpose |
+|--------|---------|
+| data_providers | Data publishing organizations |
+| datasets | Source Registry definitions |
+| dataset_versions | Versioned dataset metadata |
+| data_sync_jobs | Acquisition and processing history |
+| observations | Environmental observation metadata |
+| observation_values | Measurements, indicators and units |
+| farm_profiles | Versioned Unified Farm Profiles |
+| profile_observations | Observation and profile associations |
+
+## 6. Decision Intelligence Entities
+
+| Entity | Purpose |
+|--------|---------|
+| model_versions | Analytical and ML model metadata |
+| analysis_runs | Analytical execution and results |
+| recommendations | Evidence-based agricultural guidance |
+| alerts | Agricultural and data-quality alerts |
+
+## 7. GeoFarm Copilot Entities
+
+| Entity | Purpose |
+|--------|---------|
+| knowledge_documents | Verified agricultural publications |
+| knowledge_chunks | Searchable document fragments |
+| conversations | Assistant conversation sessions |
+| messages | Conversation messages |
+| message_citations | Supporting evidence references |
+
+## 8. Core Entity Relationship Diagram
+
+```mermaid
+erDiagram
+    ROLES ||--o{ USERS : assigns
+    USERS ||--o{ FARMS : owns
+    FARMS ||--o{ FIELDS : contains
+    FIELDS ||--o{ FIELD_BOUNDARIES : versions
+    FIELDS ||--o{ CROP_SEASONS : cultivates
+    CROPS ||--o{ CROP_SEASONS : identifies
+    FIELD_BOUNDARIES ||--o{ FIELD_CONTEXTS : contextualizes
+    FIELD_BOUNDARIES ||--o{ OBSERVATIONS : references
+    FIELD_BOUNDARIES ||--o{ FARM_PROFILES : summarizes
+    FARM_PROFILES ||--o{ ANALYSIS_RUNS : supports
+    ANALYSIS_RUNS ||--o{ RECOMMENDATIONS : generates
+    FIELDS ||--o{ ALERTS : receives
+```
+
+## 9. Data Provenance Relationships
+
+```mermaid
+erDiagram
+    DATA_PROVIDERS ||--o{ DATASETS : publishes
+    DATASETS ||--o{ DATASET_VERSIONS : versions
+    DATASET_VERSIONS ||--o{ DATA_SYNC_JOBS : acquired_by
+    FIELD_BOUNDARIES ||--o{ DATA_SYNC_JOBS : targets
+    DATA_SYNC_JOBS ||--o{ OBSERVATIONS : produces
+    FIELD_BOUNDARIES ||--o{ OBSERVATIONS : contextualizes
+    DATASET_VERSIONS ||--o{ OBSERVATIONS : originates
+    OBSERVATIONS ||--o{ OBSERVATION_VALUES : contains
+    OBSERVATIONS ||--o{ PROFILE_OBSERVATIONS : contributes
+    FARM_PROFILES ||--o{ PROFILE_OBSERVATIONS : includes
+```
+
+These relationships describe the external dataset acquisition
+workflow. User-provided observations may have different origin
+records instead of an external dataset version.
+
+## 10. Spatial Data Management
+
+Agricultural fields are represented using versioned
+MultiPolygon geometries in EPSG:4326.
+
+Boundary revisions are retained to preserve the relationship
+between historical observations and the geometry used
+during their acquisition and processing.
+
+A field must have one current boundary after registration.
+
+Geometry validity, non-empty geometry, coordinate ranges,
+positive field area and boundary ownership must be verified.
+
+## 11. Data Provenance Requirements
+
+Environmental observations should preserve:
+
+- Source identification.
+- Dataset version.
+- Field boundary version.
+- Observation and acquisition timestamps.
+- Processing timestamp.
+- Spatial and temporal resolution.
+- Units.
+- Coordinate reference system.
+- Quality indicators.
+- Measurement or estimate classification.
+- Missing-data status.
+- Licence and attribution.
+- Processing methodology.
+
+## 12. Security Requirements
+
+- Passwords must never be stored in plain text.
+- User email addresses must be normalized and unique.
+- Public users cannot assign administrative privileges.
+- Farm data access must be authorized.
+- Database credentials must remain private.
+- Sensitive information must not appear in public APIs.
+- Data retention and deletion policies must be established.
+
+## 13. Implementation Strategy
+
+Database models will be developed incrementally.
+
+Permanent database tables will be created through
+reviewed Alembic migrations rather than undocumented
+manual SQL changes.
+
+The initial implementation prioritizes user management,
+farm registration and spatial field storage.
+
+## 14. Design Status
+
+Status: Initial logical architecture proposed.
+
+The physical schema, ORM mappings, migrations and
+database constraints have not yet been implemented.
+
+Entity fields, relationships and indexes will be refined
+during the corresponding module implementation tasks.

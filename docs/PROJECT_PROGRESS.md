@@ -429,3 +429,51 @@ Pending:
 - Unified Farm Profile.
 - Machine learning and decision services.
 - Deployment and scientific evaluation.
+
+### Task 3.1 - Database Entity Design and Relationships
+
+Status: Completed
+
+Designed:
+- User and role architecture.
+- Farm and field separation.
+- Versioned geospatial field boundaries.
+- Crop and management entities.
+- Global-to-local Source Registry entities.
+- Environmental observation structure.
+- Unified Farm Profile relationships.
+- AI decision support entities.
+- GeoFarm Copilot knowledge and conversation entities.
+
+Technical Decisions:
+- UUID primary keys and foreign keys.
+- MultiPolygon field geometry.
+- EPSG:4326 spatial reference system.
+- Time-zone-aware timestamps.
+- Versioned field boundary architecture.
+- Explicit data provenance.
+- Ownership-based authorization.
+- Alembic-based schema management.
+
+Documentation:
+- docs/DATABASE_DESIGN.md
+
+Verification:
+- Reviewed proposed entity relationships.
+- Reviewed coverage of all ten functional modules.
+- Reviewed spatial geometry requirements.
+- Reviewed data provenance and privacy requirements.
+
+Pending:
+- SQLAlchemy model conventions.
+- Permanent application database models.
+- Authentication tables.
+- Farm and field tables.
+- Physical database schema.
+- Database migrations.
+- Database schema integration tests.
+
+Limitations:
+- This task establishes the logical database design.
+- No permanent application tables have been created.
+- The schema has not yet been empirically validated.
