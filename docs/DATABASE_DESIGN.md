@@ -180,3 +180,48 @@ database constraints have not yet been implemented.
 
 Entity fields, relationships and indexes will be refined
 during the corresponding module implementation tasks.
+
+## ORM Model Conventions
+
+GeoFarmX uses SQLAlchemy declarative ORM models with
+shared metadata and standardized constraint naming.
+
+### Entity Identifiers
+
+Persistent entities use UUID primary keys to support
+independent identifier generation and distributed
+data integration.
+
+### Reusable Model Mixins
+
+- UUIDPrimaryKeyMixin: Provides UUID primary keys.
+- CreatedAtMixin: Provides creation timestamps.
+- TimestampMixin: Provides creation and modification
+  timestamps.
+
+### Naming Conventions
+
+- Primary keys: pk_
+- Foreign keys: fk_
+- Unique constraints: uq_
+- Check constraints: ck_
+- Indexes: ix_
+
+Database table and column names use snake_case.
+Persistent entity table names are generally plural.
+
+### Timestamp Strategy
+
+Timezone-aware PostgreSQL timestamp columns are used
+for consistent temporal representation.
+
+API timestamps will be standardized to UTC.
+
+Modification timestamps are maintained through
+SQLAlchemy-managed updates.
+
+### Migration Strategy
+
+Permanent database schemas will be managed through
+Alembic migration scripts rather than automatic
+application startup table creation.

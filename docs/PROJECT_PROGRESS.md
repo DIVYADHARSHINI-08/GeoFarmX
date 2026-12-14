@@ -477,3 +477,46 @@ Limitations:
 - This task establishes the logical database design.
 - No permanent application tables have been created.
 - The schema has not yet been empirically validated.
+
+### Task 3.2 - ORM Model Conventions
+
+Status: Completed
+
+Implemented Features:
+
+- SQLAlchemy shared declarative metadata.
+- Standardized database constraint names.
+- UUID-based entity identifiers.
+- Reusable creation timestamp mixin.
+- Reusable creation and modification timestamp mixin.
+- PostgreSQL-compatible ORM schema definitions.
+- Six automated model convention tests.
+
+Technical Decisions:
+
+- UUID primary keys for persistent entities.
+- Timezone-aware database timestamp columns.
+- UTC as the planned API timestamp standard.
+- Snake_case database naming.
+- Alembic-managed permanent schema migrations.
+- Separate metadata for temporary test models.
+
+Testing Results:
+
+- ORM imports: Passed.
+- Model convention tests: 6 passed.
+- Full backend test suite: Passed.
+- PostgreSQL integration tests: Passed.
+- Dependency consistency: Passed.
+
+Known Limitations:
+
+- Permanent application models are not yet created.
+- Database migration scripts are pending.
+- Live PostgreSQL model persistence testing is pending.
+- Automatic modification timestamps depend on
+  SQLAlchemy-managed update operations.
+
+Next Task:
+
+Task 3.3 - User, Role and Authentication Data Models.

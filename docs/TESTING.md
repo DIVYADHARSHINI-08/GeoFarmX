@@ -266,3 +266,31 @@ Frontend manual verification:
 - Responsive layout.
 - Production build and lint checks.
 
+## ORM Model Convention Testing
+
+Test file:
+backend/tests/test_model_conventions.py
+
+The following six automated tests were implemented:
+
+1. Declarative base naming convention.
+2. UUID primary key configuration.
+3. Timestamp column configuration.
+4. Database constraint naming.
+5. PostgreSQL DDL compatibility.
+6. Automatic UUID and timestamp generation.
+
+Testing uses isolated ORM metadata and a temporary
+in-memory SQLite database.
+
+PostgreSQL-specific SQL generation is tested through
+the PostgreSQL SQLAlchemy dialect.
+
+Limitations:
+
+- SQLite does not reproduce all PostgreSQL timestamp
+  and constraint behavior.
+- Live PostgreSQL model persistence tests will be
+  performed after permanent schema migration.
+- Modification timestamp behavior requires further
+  integration testing.
