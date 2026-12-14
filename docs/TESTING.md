@@ -189,3 +189,33 @@ Record the observed test results here.
 Live database connectivity:
 Not tested in this task.
 
+### Live Database Integration Testing
+
+Test file:
+backend/tests/test_database_connection.py
+
+PowerShell activation:
+$env:RUN_DATABASE_TESTS = "1"
+
+Test command:
+python -m pytest tests/test_database_connection.py -v
+
+Test coverage:
+- Live PostgreSQL connectivity.
+- SQLAlchemy session execution.
+- PostGIS spatial operations.
+- Transaction rollback.
+
+Expected tests: 4
+
+Actual result:
+Record the observed test results here.
+
+Test data:
+Synthetic coordinates and transactional test objects.
+
+Limitations:
+- Local development database only.
+- No performance benchmarking conducted.
+- No real agricultural data used.
+
