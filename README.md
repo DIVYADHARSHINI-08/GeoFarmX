@@ -239,3 +239,48 @@ AI have not yet been implemented or empirically evaluated.
 
 The system does not currently claim demonstrated improvements in
 crop yield, water efficiency or predictive accuracy.
+
+## Database Infrastructure
+
+GeoFarmX uses PostgreSQL with PostGIS for persistent
+geospatial data management.
+
+### Database Technologies
+
+- PostgreSQL 19.0
+- PostGIS 3.7.0
+- SQLAlchemy 2.x
+- Psycopg 3
+- GeoAlchemy2
+- Alembic
+
+### Implemented Infrastructure
+
+- Restricted application database account
+- Environment-based database configuration
+- Spatial data storage verification
+- Geometry validation and area calculation tests
+- SQLAlchemy connection pooling
+- Database session and transaction management
+- FastAPI dependency injection
+- Application lifecycle resource cleanup
+- Live PostgreSQL and PostGIS health API
+- React database infrastructure monitoring
+
+### Database Verification
+
+Run from the backend directory:
+
+python -m app.db.connection
+
+Database health endpoint:
+
+http://127.0.0.1:8000/api/v1/system/database
+
+### Current Limitations
+
+- Permanent application models are pending.
+- Authentication is not implemented.
+- Agricultural data acquisition is not implemented.
+- Database performance benchmarking is pending.
+- Production deployment configuration is pending.

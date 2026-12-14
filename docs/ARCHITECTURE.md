@@ -132,3 +132,43 @@ in measurement accuracy.
 - Machine-learning datasets and labels are not finalized.
 - No analytical performance results are available.
 - No field trials or user evaluations have been completed.
+
+## Implemented Database Infrastructure
+
+The GeoFarmX backend uses SQLAlchemy 2.0 with Psycopg 3
+to communicate with PostgreSQL and PostGIS.
+
+Database Infrastructure Components:
+
+- app/core/config.py
+  Environment configuration and credential management.
+
+- app/db/base.py
+  Declarative model foundation.
+
+- app/db/session.py
+  Database engine, connection pooling and sessions.
+
+- app/db/connection.py
+  Direct database connectivity verification.
+
+- app/db/health.py
+  PostgreSQL and PostGIS readiness verification.
+
+- app/api/dependencies.py
+  Centralized FastAPI database dependency.
+
+- app/core/lifespan.py
+  Application lifecycle resource management.
+
+- app/schemas/database.py
+  Database health response validation.
+
+The database readiness endpoint exposes operational status
+without revealing database credentials or server versions.
+
+The React frontend retrieves readiness information through
+the REST API and displays database infrastructure status.
+
+Permanent database models and migration scripts will
+be introduced during database architecture development.
