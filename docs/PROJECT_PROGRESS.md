@@ -156,3 +156,44 @@ Pending:
 - Database session management.
 - Database migrations.
 - FastAPI database integration.
+
+### Task 2.2 - PostGIS Activation and Spatial Verification
+
+Status: Completed
+
+Technologies:
+- PostgreSQL 19.0
+- PostGIS 3.7.0
+- WGS 84 (EPSG:4326)
+
+Implemented:
+- Permanent PostGIS extension activation.
+- Spatial database access through the restricted
+  application role.
+
+Verified:
+- Geographic point creation.
+- Irregular polygon creation and storage.
+- Geometry type identification.
+- Coordinate reference system identification.
+- Polygon validity checking.
+- Self-intersection detection.
+- Geodesic area calculation in square metres,
+  hectares and acres.
+- Spatial intersection queries.
+- GeoJSON serialization.
+- GiST spatial index creation.
+- Transaction rollback and test data cleanup.
+
+Technical Decisions:
+- WGS 84 as the initial geometry storage CRS.
+- Geography-based area calculation.
+- GeoJSON for spatial data exchange.
+- GiST indexing for spatial queries.
+
+Limitations:
+- Tests used synthetic geometries.
+- No real agricultural fields have been registered.
+- No pilot region has been finalized.
+- Spatial performance benchmarking is pending.
+- Backend integration is pending.
