@@ -10,7 +10,8 @@ import {
   CloudSun,
   Database
 } from 'lucide-react'
-
+import DatabaseStatus from "./components/system/DatabaseStatus";
+<DatabaseStatus />
 import './App.css'
 import { environment } from "./config/environment";
 import SystemStatus from "./components/system/SystemStatus";

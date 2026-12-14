@@ -358,3 +358,34 @@ Limitations:
 - No permanent application data endpoints created yet.
 - Connection pool settings are not load-tested.
 
+### Task 2.7 - Database Health Monitoring
+
+Status: Completed
+
+Implemented:
+- Live PostgreSQL connectivity verification.
+- PostGIS availability verification.
+- Database readiness REST API.
+- HTTP 503 handling for unavailable infrastructure.
+- Public response schema without sensitive credentials.
+- React database status component.
+- Automatic status refresh.
+- Manual refresh.
+- Request timeout and cancellation.
+- Responsive database status interface.
+
+Verified:
+- Healthy PostgreSQL and PostGIS responses.
+- Simulated database connection failure.
+- Simulated PostGIS failure.
+- Database readiness HTTP status codes.
+- Live database readiness endpoint.
+- Frontend connection failure handling.
+- Frontend recovery after backend restart.
+- Frontend production build.
+
+Limitations:
+- Monitoring is intended for local development.
+- Production monitoring and rate limiting are pending.
+- No historical database uptime metrics collected.
+- No database performance benchmarking conducted.

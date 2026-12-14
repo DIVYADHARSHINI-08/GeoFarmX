@@ -240,3 +240,29 @@ Expected tests: 4
 Actual result:
 Record the observed test results here.
 
+### Database Health Monitoring Tests
+
+Test file:
+backend/tests/test_database_health.py
+
+Test coverage:
+- Successful database connectivity.
+- Simulated database failure.
+- Simulated PostGIS failure.
+- Healthy API response.
+- HTTP 503 API response.
+- Live database health endpoint.
+
+Expected new tests: 6
+
+Actual result:
+Record the observed test results here.
+
+Frontend manual verification:
+- Operational status display.
+- Manual and automatic refresh.
+- Backend interruption handling.
+- Recovery after backend restart.
+- Responsive layout.
+- Production build and lint checks.
+
