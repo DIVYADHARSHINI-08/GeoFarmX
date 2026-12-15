@@ -321,3 +321,24 @@ active farms belonging to the authenticated user.
 Field management and spatial boundary registration
 will extend this farm management architecture.
 
+## Agricultural Field Management
+
+GeoFarmX supports multiple agricultural fields
+within each registered farm.
+
+Agricultural field access is scoped by:
+
+- Authenticated user identifier.
+- Parent farm identifier.
+- Field identifier.
+- Active parent farm status.
+- Active field status.
+
+Write operations lock the parent farm before
+performing field modifications.
+
+Soft deactivation preserves historical agricultural
+and geospatial records.
+
+Spatial boundary registration is implemented
+separately from basic field metadata management.

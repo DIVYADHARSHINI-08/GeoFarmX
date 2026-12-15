@@ -10,6 +10,7 @@ from app.core.config import settings
 from app.api.v1.auth import router as auth_router
 from app.api.v1.admin import router as admin_router
 from app.api.v1.farms import router as farm_router
+from app.api.v1.fields import router as field_router
 
 app = FastAPI(
     title=f"{settings.app_name} API",
@@ -64,5 +65,10 @@ app.include_router(
 
 app.include_router(
     farm_router,
+    prefix="/api/v1",
+)
+
+app.include_router(
+    field_router,
     prefix="/api/v1",
 )
