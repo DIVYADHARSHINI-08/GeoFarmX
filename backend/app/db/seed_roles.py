@@ -1,5 +1,5 @@
 """
-GeoFarmX default application role initialization.
+GeoFarmX application role initialization.
 """
 
 from sqlalchemy import select
@@ -9,21 +9,34 @@ from app.db.session import get_engine
 from app.models import Role
 
 
+DEFAULT_ROLES = [
+    {
+        "code": "farmer",
+        "name": "Farmer",
+        "description": (
+            "Default role for agricultural users "
+            "and farm management."
+        ),
+    },
+    {
+        "code": "admin",
+        "name": "Administrator",
+        "description": (
+            "Privileged role for authorized "
+            "platform administration."
+        ),
+    },
+]
+
+
 def seed_roles() -> None:
-    """Create the default farmer role if it is missing."""
+    """Initialize the application roles safely."""
 
     engine = get_engine()
 
     statement = (
         insert(Role)
-        .values(
-            code="farmer",
-            name="Farmer",
-            description=(
-                "Default role for registered "
-                "agricultural users."
-            ),
-        )
+        .values(DEFAULT_ROLES)
         .on_conflict_do_nothing(
             index_elements=[Role.code]
         )
@@ -33,18 +46,24 @@ def seed_roles() -> None:
 
         connection.execute(statement)
 
-        role = connection.execute(
+        roles = connection.execute(
             select(
-                Role.id,
                 Role.code,
                 Role.name,
-            ).where(
-                Role.code == "farmer"
             )
-        ).one()
+            .where(
+                Role.code.in_(
+                    ["farmer", "admin"]
+                )
+            )
+            .order_by(Role.code)
+        ).all()
 
-        print(f"Role available: {role.code}")
-        print(f"Role name: {role.name}")
+        print("GeoFarmX application roles:")
+
+        for role in roles:
+
+            print(f"- {role.code}: {role.name}")
 
 
 if __name__ == "__main__":

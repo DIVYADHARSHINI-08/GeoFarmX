@@ -1091,3 +1091,27 @@ POST /api/v1/auth/logout
 Next Task:
 
 Task 4.5 - Role-Based Authorization.
+
+### Task 4.5 - Role-Based Authorization
+
+Status: Completed
+
+Completed Activities:
+
+- Initialized farmer and administrator roles.
+- Implemented reusable authorization dependencies.
+- Implemented role-based permission validation.
+- Implemented administrator-only role listing.
+- Verified unauthorized and forbidden responses.
+- Verified protection against role manipulation.
+- Verified database-backed role changes.
+- Added ten authorization tests.
+- Verified database schema consistency.
+
+Implemented API Endpoint:
+
+GET /api/v1/admin/roles
+
+Next Task:
+
+Task 4.6 - Farm Management REST APIs.

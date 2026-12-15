@@ -607,3 +607,23 @@ The authentication test suite covers:
 - Transaction rollback protection.
 
 Test Result: 9 tests passed.
+
+## Role-Based Authorization Testing
+
+Authorization testing verifies:
+
+- Authentication required for protected endpoints.
+- Invalid session rejection.
+- Inactive account rejection.
+- Farmer restriction from administrative endpoints.
+- Unknown role rejection.
+- Successful administrator authorization.
+- Client-supplied role override rejection.
+- Empty permission configuration rejection.
+- Farmer-specific permission enforcement.
+- Database-backed permission changes.
+
+Integration tests use synthetic users and
+rollback-protected database transactions.
+
+Test Result: 10 tests passed.

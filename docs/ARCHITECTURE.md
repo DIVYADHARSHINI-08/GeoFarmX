@@ -274,3 +274,28 @@ subsequent authenticated requests using that token.
 
 The initial access token lifetime is 30 minutes.
 Refresh token rotation is not yet implemented.
+
+## Role-Based Authorization
+
+GeoFarmX implements role-based access control
+using database-backed application roles.
+
+Initial roles:
+
+- Farmer
+- Administrator
+
+Protected API requests validate the access token,
+authentication session, active user account and
+current application role.
+
+Reusable FastAPI dependencies enforce access
+requirements without duplicating authorization logic.
+
+Public registration assigns the farmer role only.
+
+Administrator privileges cannot be assigned through
+public registration or client-supplied request fields.
+
+Farm ownership and resource-level authorization
+will be implemented in farm management services.
