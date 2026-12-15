@@ -1384,3 +1384,47 @@ Limitations:
 - Server-side revocation cannot be guaranteed
   when logout fails due to network errors.
 - Production authentication hardening is pending.
+
+### Task 5.6 - Farm Intelligence Dashboard
+
+Status: Completed
+
+Implemented:
+- Personalized authenticated user dashboard.
+- Farm and field API service modules.
+- Retrieval of registered farm records.
+- Retrieval of registered field records.
+- Latest field boundary retrieval.
+- Registered farm and field counts.
+- Mapped field count.
+- Mapped agricultural area calculation.
+- Farm overview.
+- Dashboard refresh functionality.
+- Loading, empty and error states.
+- Responsive dashboard styling.
+- Automated dashboard tests.
+
+Verification:
+- Dashboard aggregation tests passed.
+- Missing boundary handling verified.
+- Existing frontend tests passed.
+- Real authenticated dashboard verified.
+- Responsive layout verified.
+- Frontend linting passed.
+- Production build passed.
+
+Technical Decisions:
+- Dashboard metrics derived from actual backend data.
+- Only latest field boundary versions included.
+- Area calculated from backend PostGIS results.
+- Bounded concurrent API requests.
+- Missing mapped area is not presented as measured zero.
+
+Limitations:
+- Dashboard aggregation currently occurs in the frontend.
+- Large-scale performance benchmarking is pending.
+- Summed field area may include overlapping geometries.
+- Environmental data acquisition is pending.
+- Satellite and AI services are pending.
+- Farm creation interface is pending.
+

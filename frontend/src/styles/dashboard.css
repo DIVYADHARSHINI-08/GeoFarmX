@@ -1,0 +1,226 @@
+.gf-app .gf-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.gf-app .gf-dashboard-heading,
+.gf-app .gf-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gf-app .gf-dashboard-heading h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+}
+
+.gf-app .gf-dashboard-heading p,
+.gf-app .gf-panel-heading p {
+  color: var(--gf-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+.gf-app .gf-dashboard-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--gf-surface-raised);
+  border: 1px solid var(--gf-border);
+  color: var(--gf-text);
+  padding: 10px 16px;
+  border-radius: var(--gf-radius-md);
+  cursor: pointer;
+}
+
+.gf-app .gf-dashboard-refresh:hover {
+  background: var(--gf-surface-hover);
+}
+
+.gf-app .gf-dashboard-refresh:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gf-app .gf-dashboard-metrics {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.gf-app .gf-metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--gf-surface);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-lg);
+  padding: 22px;
+  min-width: 0;
+}
+
+.gf-app .gf-metric-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  color: var(--gf-primary);
+  background: var(--gf-surface-raised);
+  border-radius: var(--gf-radius-md);
+}
+
+.gf-app .gf-metric-card strong {
+  font-size: clamp(22px, 2.4vw, 32px);
+  color: var(--gf-text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.gf-app .gf-metric-card span {
+  color: var(--gf-text-secondary);
+  font-size: 13px;
+}
+
+.gf-app .gf-dashboard-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: var(--gf-surface);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-lg);
+  padding: 24px;
+}
+
+.gf-app .gf-panel-heading h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.gf-app .gf-dashboard-link {
+  color: var(--gf-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gf-app .gf-dashboard-link:hover {
+  color: var(--gf-primary-hover);
+}
+
+.gf-app .gf-dashboard-error {
+  color: var(--gf-danger);
+  align-items: flex-start;
+}
+
+.gf-app .gf-dashboard-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 28px 16px;
+}
+
+.gf-app .gf-dashboard-empty svg {
+  color: var(--gf-primary);
+}
+
+.gf-app .gf-dashboard-empty p {
+  color: var(--gf-text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gf-app .gf-farm-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.gf-app .gf-farm-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--gf-border);
+}
+
+.gf-app .gf-farm-row:last-child {
+  border-bottom: 0;
+}
+
+.gf-app .gf-farm-information {
+  min-width: 0;
+}
+
+.gf-app .gf-farm-information h4 {
+  margin: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.gf-app .gf-farm-information p {
+  color: var(--gf-text-muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.gf-app .gf-dashboard-muted {
+  color: var(--gf-text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.gf-app .gf-intelligence-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gf-app .gf-intelligence-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-md);
+}
+
+.gf-app .gf-intelligence-item strong {
+  color: var(--gf-text);
+  font-size: 14px;
+}
+
+.gf-app .gf-intelligence-item span {
+  color: var(--gf-text-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .gf-app .gf-dashboard-metrics,
+  .gf-app .gf-intelligence-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .gf-app .gf-dashboard-metrics,
+  .gf-app .gf-intelligence-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gf-app .gf-dashboard-panel,
+  .gf-app .gf-metric-card {
+    padding: 18px;
+  }
+}
