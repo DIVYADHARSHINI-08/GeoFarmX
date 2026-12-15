@@ -488,3 +488,44 @@ Limitations:
 - Application service APIs are pending.
 - Migration rollback testing on a disposable
   database is pending.
+
+## Database Schema Integration Testing
+
+### Test Environment
+
+- PostgreSQL 19
+- PostGIS 3.7
+- SQLAlchemy ORM
+- GeoAlchemy2
+- Alembic
+- Pytest
+
+### Integration Test Coverage
+
+- Application schema availability.
+- PostgreSQL and PostGIS connectivity.
+- ORM persistence and entity relationships.
+- Spatial geometry validation.
+- Automatic field area calculation.
+- Spatial intersection operations.
+- Unique constraint enforcement.
+- Unified Farm Profile integration.
+- Cross-boundary evidence rejection.
+- Decision intelligence record persistence.
+- Transaction rollback verification.
+
+### Test Data
+
+All integration tests use synthetic database records.
+These records do not represent actual agricultural
+fields, environmental observations or recommendations.
+
+Integration tests use rollback-protected transactions
+to avoid retaining synthetic application records.
+
+### Execution
+
+Database integration testing is enabled explicitly
+through the RUN_DATABASE_TESTS environment variable.
+
+All seven database integration tests passed.

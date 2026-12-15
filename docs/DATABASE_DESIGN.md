@@ -631,3 +631,44 @@ through version-controlled Alembic revisions.
 
 Automatic production table creation through
 SQLAlchemy metadata is avoided.
+
+## Database Schema Integration and Verification
+
+The initial GeoFarmX relational and geospatial
+database schema has been migrated into PostgreSQL
+using Alembic.
+
+The application schema includes entity groups for:
+
+- User and identity management.
+- Farm and spatial field management.
+- Agricultural and cultivation records.
+- Data source registry and acquisition.
+- Environmental observations.
+- Unified Farm Profiles.
+- Analysis and decision intelligence.
+- Recommendations and alerts.
+
+Integration tests verified database persistence,
+spatial operations, selected relational constraints,
+evidence relationships and transaction rollback.
+
+### Technical Decisions
+
+- PostgreSQL is the primary relational database.
+- PostGIS provides spatial data management.
+- WGS 84 (EPSG:4326) is the geometry storage CRS.
+- Geography-based calculations provide field area.
+- UUIDs are used for application entity identifiers.
+- Alembic manages database schema evolution.
+- Synthetic integration data is rollback protected.
+
+### Current Limitations
+
+- Real agricultural datasets are not yet integrated.
+- Operational analytical services are not implemented.
+- AI models have not been trained or evaluated.
+- Farm-level decision accuracy has not been validated.
+- Spatial scalability benchmarking remains pending.
+- Migration downgrade testing in a disposable database
+  remains pending.
