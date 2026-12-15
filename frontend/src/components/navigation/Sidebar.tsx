@@ -1,12 +1,20 @@
-import { NavLink, Link } from "react-router";
+import {
+  NavLink,
+  Link,
+} from "react-router";
 
 import {
   LayoutDashboard,
   Sprout,
   Layers,
   Map,
-  LogIn,
+  LogOut,
+  UserCircle,
 } from "lucide-react";
+
+import {
+  useAuth,
+} from "../../contexts/authContext";
 
 interface SidebarProps {
   open: boolean;
@@ -40,6 +48,12 @@ export function Sidebar({
   open,
   onNavigate,
 }: SidebarProps) {
+  const {
+    user,
+    signOut,
+    isSigningOut,
+  } = useAuth();
+
   return (
     <aside
       id="application-sidebar"
@@ -78,7 +92,9 @@ export function Sidebar({
               onClick={onNavigate}
               className={({ isActive }) =>
                 `gf-navigation-link ${
-                  isActive ? "gf-navigation-link--active" : ""
+                  isActive
+                    ? "gf-navigation-link--active"
+                    : ""
                 }`
               }
             >
@@ -91,14 +107,39 @@ export function Sidebar({
       </nav>
 
       <div className="gf-sidebar-footer">
-        <NavLink
-          to="/login"
-          className="gf-navigation-link"
-          onClick={onNavigate}
+        {user && (
+          <div className="gf-user-profile">
+            <UserCircle size={30} />
+
+            <div className="gf-user-information">
+              <strong>
+                {user.full_name}
+              </strong>
+
+              <span>
+                {user.email}
+              </span>
+            </div>
+          </div>
+        )}
+
+        <button
+          type="button"
+          className="gf-navigation-link gf-logout-button"
+          disabled={isSigningOut}
+          onClick={() => {
+            void signOut();
+            onNavigate();
+          }}
         >
-          <LogIn size={20} />
-          <span>Sign in</span>
-        </NavLink>
+          <LogOut size={20} />
+
+          <span>
+            {isSigningOut
+              ? "Signing out..."
+              : "Sign out"}
+          </span>
+        </button>
 
         {import.meta.env.DEV && (
           <Link

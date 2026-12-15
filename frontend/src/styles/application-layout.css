@@ -305,3 +305,60 @@
     width: 100%;
   }
 }
+
+.gf-app .gf-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-md);
+  background: var(--gf-bg-secondary);
+  color: var(--gf-primary);
+}
+
+.gf-app .gf-user-profile svg {
+  flex-shrink: 0;
+}
+
+.gf-app .gf-user-information {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.gf-app .gf-user-information strong {
+  color: var(--gf-text);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gf-app .gf-user-information span {
+  color: var(--gf-text-muted);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gf-app .gf-logout-button {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  background: transparent;
+}
+
+.gf-app .gf-logout-button:hover {
+  color: var(--gf-danger);
+}
+
+.gf-app .gf-logout-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

@@ -18,13 +18,12 @@ import { Button } from "../../components/ui/Button";
 import { TextInput } from "../../components/ui/TextInput";
 
 import {
-  loginUser,
   registerUser,
 } from "../../api/auth";
 
 import {
-  setAccessToken,
-} from "../../api/tokenStore";
+  useAuth,
+} from "../../contexts/authContext";
 
 import {
   normalizeApiError,
@@ -55,6 +54,8 @@ export function AuthForm({
   mode,
 }: AuthFormProps) {
   const navigate = useNavigate();
+
+  const {signIn, notice } = useAuth();
 
   const location = useLocation();
 
@@ -161,19 +162,17 @@ export function AuthForm({
           state: { registered: true },
         });
       } else {
-        const response = await loginUser(
-          {
+        await signIn(
+        {
             email: values.email.trim(),
             password: values.password,
-          },
-          controller.signal
+        },
+        controller.signal
         );
 
         if (controller.signal.aborted) {
-          return;
-        }
-
-        setAccessToken(response.access_token);
+        return;
+        }    
 
         setValues(initialValues);
 
@@ -252,6 +251,15 @@ export function AuthForm({
           {serverError}
         </div>
       )}
+
+      {notice && !isRegister && !serverError && (
+        <div
+            className="gf-auth-error"
+            role="status"
+        >
+            {notice}
+        </div>
+        )}
 
       <form
         className="gf-auth-form"

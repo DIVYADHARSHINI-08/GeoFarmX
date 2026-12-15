@@ -78,3 +78,8 @@ export async function getCurrentUser():
 
   return response.data;
 }
+
+export async function logoutUser():
+  Promise<void> {
+  await apiClient.post("/auth/logout");
+}

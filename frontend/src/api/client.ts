@@ -5,7 +5,10 @@ import {
   API_TIMEOUT_MS,
 } from "./config";
 
-import { getAccessToken } from "./tokenStore";
+import {
+  getAccessToken,
+  invalidateAccessToken,
+} from "./tokenStore";
 
 import {
   ApiError,
@@ -77,6 +80,29 @@ apiClient.interceptors.response.use(
   (response) => response,
 
   (error: unknown) => {
+    if (
+      axios.isAxiosError(error) &&
+      error.response?.status === 401
+    ) {
+      const authorization =
+        error.config?.headers.get(
+          "Authorization"
+        );
+
+      if (
+        typeof authorization === "string" &&
+        authorization.startsWith("Bearer ")
+      ) {
+        const rejectedToken =
+          authorization.slice(7);
+
+        invalidateAccessToken(
+          rejectedToken,
+          "Your session has ended. Please sign in again."
+        );
+      }
+    }
+
     return Promise.reject(
       normalizeApiError(error)
     );

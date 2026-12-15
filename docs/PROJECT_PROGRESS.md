@@ -1344,3 +1344,43 @@ Limitations:
 - Session restoration is pending.
 - Email verification and password recovery
   are not implemented.
+
+### Task 5.5 - Authentication State and Protected Routes
+
+Status: Completed
+
+Implemented:
+- Global React authentication context.
+- Authentication provider.
+- Authenticated user state.
+- Session expiration validation.
+- Protected application routes.
+- Guest-only authentication routes.
+- Backend logout integration.
+- Automatic session invalidation on HTTP 401.
+- Authenticated sidebar profile.
+- Logout failure feedback.
+- Automated session management tests.
+
+Verification:
+- Authentication session tests passed.
+- Token invalidation tests passed.
+- Existing frontend tests passed.
+- Protected routes verified.
+- Login and logout workflows verified.
+- Authenticated user display verified.
+- Frontend linting passed.
+- Production build passed.
+
+Technical Decisions:
+- React Context for global authentication.
+- In-memory JWT access token storage.
+- Backend-provided expiration timestamps.
+- Server-side authorization remains authoritative.
+
+Limitations:
+- Sessions are not restored after browser refresh.
+- Refresh-token functionality is pending.
+- Server-side revocation cannot be guaranteed
+  when logout fails due to network errors.
+- Production authentication hardening is pending.

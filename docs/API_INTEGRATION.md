@@ -83,3 +83,21 @@ memory and redirects to the dashboard.
 
 Global authentication state, logout and route
 protection will be implemented in Task 5.5.
+
+## Authentication State Management
+
+GeoFarmX uses React Context for authenticated
+user information and session lifecycle management.
+
+Application routes require an authenticated
+frontend session.
+
+Authenticated HTTP 401 responses invalidate
+the matching local token.
+
+Logout invokes the backend authentication
+logout endpoint before clearing the local
+session.
+
+Backend authorization remains mandatory
+for every protected resource.

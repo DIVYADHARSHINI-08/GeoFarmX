@@ -8,10 +8,26 @@ import {
 
 import SetupPage from "./SetupPage";
 
-import { ApplicationLayout } from "./layouts/ApplicationLayout";
-import { AuthLayout } from "./layouts/AuthLayout";
+import {
+  AuthProvider,
+} from "./contexts/AuthProvider";
 
-import { DesignSystemPage } from "./pages/DesignSystemPage";
+import {
+  ProtectedRoute,
+  GuestRoute,
+} from "./routes/RouteGuards";
+
+import {
+  ApplicationLayout,
+} from "./layouts/ApplicationLayout";
+
+import {
+  AuthLayout,
+} from "./layouts/AuthLayout";
+
+import {
+  DesignSystemPage,
+} from "./pages/DesignSystemPage";
 
 import {
   DashboardPage,
@@ -39,68 +55,82 @@ function HomeRoute() {
     return <DesignSystemPage />;
   }
 
-  return <Navigate to="/dashboard" replace />;
+  return (
+    <Navigate
+      to="/dashboard"
+      replace
+    />
+  );
 }
 
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<HomeRoute />} />
-
-        <Route element={<ApplicationLayout />}>
+      <AuthProvider>
+        <Routes>
           <Route
-            path="/dashboard"
-            element={<DashboardPage />}
+            path="/"
+            element={<HomeRoute />}
           />
 
-          <Route
-            path="/farms"
-            element={<FarmsPage />}
-          />
+          <Route element={<ProtectedRoute />}>
+            <Route element={<ApplicationLayout />}>
+              <Route
+                path="/dashboard"
+                element={<DashboardPage />}
+              />
+
+              <Route
+                path="/farms"
+                element={<FarmsPage />}
+              />
+
+              <Route
+                path="/fields"
+                element={<FieldsPage />}
+              />
+
+              <Route
+                path="/map"
+                element={<MapPage />}
+              />
+            </Route>
+          </Route>
+
+          <Route element={<GuestRoute />}>
+            <Route element={<AuthLayout />}>
+              <Route
+                path="/login"
+                element={<LoginPage />}
+              />
+
+              <Route
+                path="/register"
+                element={<RegisterPage />}
+              />
+            </Route>
+          </Route>
+
+          {import.meta.env.DEV && (
+            <>
+              <Route
+                path="/setup"
+                element={<SetupPage />}
+              />
+
+              <Route
+                path="/design-system"
+                element={<DesignSystemPage />}
+              />
+            </>
+          )}
 
           <Route
-            path="/fields"
-            element={<FieldsPage />}
+            path="*"
+            element={<NotFoundPage />}
           />
-
-          <Route
-            path="/map"
-            element={<MapPage />}
-          />
-        </Route>
-
-        <Route element={<AuthLayout />}>
-          <Route
-            path="/login"
-            element={<LoginPage />}
-          />
-
-          <Route
-            path="/register"
-            element={<RegisterPage />}
-          />
-        </Route>
-
-        {import.meta.env.DEV && (
-          <>
-            <Route
-              path="/setup"
-              element={<SetupPage />}
-            />
-
-            <Route
-              path="/design-system"
-              element={<DesignSystemPage />}
-            />
-          </>
-        )}
-
-        <Route
-          path="*"
-          element={<NotFoundPage />}
-        />
-      </Routes>
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   );
 }
