@@ -662,3 +662,24 @@ Field management tests cover:
 - Transaction rollback protection.
 
 Test Result: 11 tests passed.
+
+## Geospatial Boundary Testing
+
+Boundary testing covers:
+
+- Polygon and MultiPolygon validation.
+- Coordinate range validation.
+- Ring closure validation.
+- Geometry dimension validation.
+- Unsupported geometry rejection.
+- Antimeridian restriction.
+- Boundary source validation.
+- API authentication and ownership.
+- PostGIS spatial topology validation.
+- Geography-based area calculations.
+- Geographic centroid validation.
+- Historical boundary version preservation.
+- Inactive field access rejection.
+- Transaction rollback protection.
+
+Test Result: 13 tests passed. 

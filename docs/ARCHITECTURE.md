@@ -342,3 +342,32 @@ and geospatial records.
 
 Spatial boundary registration is implemented
 separately from basic field metadata management.
+
+## Geospatial Boundary Processing
+
+GeoFarmX accepts two-dimensional agricultural
+field boundaries using GeoJSON Polygon and
+MultiPolygon geometry types.
+
+All geometry is normalized to MultiPolygon
+with EPSG:4326 before database storage.
+
+PostGIS validates polygon topology and provides
+geography-based area calculations.
+
+Boundary versions preserve historical geometries
+for traceable environmental observations and
+analytical results.
+
+Spatial write operations lock the parent farm
+and agricultural field before allocating
+a new boundary version.
+
+Current Limitations:
+
+- Antimeridian-crossing boundaries are unsupported.
+- Polar boundary geometries are unsupported.
+- Input boundaries are limited to 10,000 positions.
+- Survey-grade boundary accuracy is not established.
+- Real agricultural field validation remains pending.
+- Production request-size limits remain pending.
