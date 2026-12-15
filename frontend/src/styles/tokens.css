@@ -1,0 +1,85 @@
+.gf-app {
+  /* Brand colours */
+
+  --gf-bg: #0b1712;
+  --gf-bg-secondary: #0d2118;
+
+  --gf-surface: #11241b;
+  --gf-surface-raised: #19372a;
+  --gf-surface-hover: #204332;
+
+  --gf-border: #314b3d;
+  --gf-border-subtle: #20382b;
+
+  --gf-primary: #35d07f;
+  --gf-primary-hover: #58df98;
+  --gf-primary-soft: #9be9b5;
+  --gf-primary-dark: #082518;
+
+  --gf-text: #f0fdf4;
+  --gf-text-secondary: #a7bdb0;
+  --gf-text-muted: #8fa89a;
+
+  /* Semantic colours */
+
+  --gf-success: #4ade80;
+  --gf-warning: #eab308;
+  --gf-danger: #f87171;
+  --gf-info: #60a5fa;
+
+  /* Typography */
+
+  --gf-font-family:
+    Inter, "Segoe UI", system-ui,
+    -apple-system, BlinkMacSystemFont,
+    sans-serif;
+
+  --gf-font-xs: 0.75rem;
+  --gf-font-sm: 0.875rem;
+  --gf-font-base: 1rem;
+  --gf-font-lg: 1.125rem;
+  --gf-font-xl: 1.25rem;
+  --gf-font-2xl: 1.5rem;
+  --gf-font-3xl: 2rem;
+  --gf-font-4xl: 2.75rem;
+
+  /* Spacing */
+
+  --gf-space-1: 0.25rem;
+  --gf-space-2: 0.5rem;
+  --gf-space-3: 0.75rem;
+  --gf-space-4: 1rem;
+  --gf-space-5: 1.25rem;
+  --gf-space-6: 1.5rem;
+  --gf-space-8: 2rem;
+  --gf-space-10: 2.5rem;
+  --gf-space-12: 3rem;
+
+  /* Border radius */
+
+  --gf-radius-sm: 6px;
+  --gf-radius-md: 10px;
+  --gf-radius-lg: 16px;
+  --gf-radius-xl: 24px;
+  --gf-radius-full: 999px;
+
+  /* Shadows */
+
+  --gf-shadow-sm:
+    0 4px 12px rgb(0 0 0 / 12%);
+
+  --gf-shadow-md:
+    0 12px 30px rgb(0 0 0 / 20%);
+
+  --gf-shadow-lg:
+    0 24px 60px rgb(0 0 0 / 25%);
+
+  /* Interaction */
+
+  --gf-transition: 180ms ease;
+
+  --gf-focus-ring:
+    0 0 0 3px rgb(53 208 127 / 28%);
+
+  color-scheme: dark;
+}
