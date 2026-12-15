@@ -423,3 +423,34 @@ through dialect-specific SQL compilation.
 Actual PostGIS persistence, environmental data
 validation and profile generation testing
 remain pending.
+
+## Decision Support Model Testing
+
+Test file:
+backend/tests/test_decision_models.py
+
+Twelve automated test cases were implemented.
+
+Testing covers:
+
+- ORM registration.
+- PostgreSQL DDL compatibility.
+- Valid analytical evidence associations.
+- Cross-profile result rejection.
+- Unrelated evidence rejection.
+- Normalized score validation.
+- Insufficient-data score prevention.
+- Analytical failure reporting constraints.
+- Recommendation review defaults.
+- Mandatory high-impact recommendation review.
+- Reviewer identity requirements.
+- Alert lifecycle validation.
+
+Synthetic test records and minimal temporary
+reference tables were used in SQLite.
+
+No real agricultural predictions were generated.
+
+Live PostgreSQL persistence, model accuracy,
+explainability evaluation and alert effectiveness
+remain pending.

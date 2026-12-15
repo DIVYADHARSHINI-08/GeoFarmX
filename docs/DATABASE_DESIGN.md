@@ -522,3 +522,61 @@ verification.
   require enforcement by the future service layer.
 - PostgreSQL schema migration is pending.
 
+## Decision Support and Recommendation Architecture
+
+GeoFarmX implements five analytical data models:
+
+- AnalysisRun
+- DecisionResult
+- DecisionEvidence
+- Recommendation
+- Alert
+
+### Analysis Runs
+
+Records analytical execution history, source
+profile, method type, algorithm version,
+feature snapshots and execution status.
+
+### Decision Results
+
+Stores analytical categories, normalized scores,
+optional crop rankings, explanations, confidence
+metadata and documented limitations.
+
+Insufficient-data results cannot contain
+normalized scores or rankings.
+
+### Decision Evidence
+
+Links each decision to specific environmental
+observations included in its source profile.
+
+Composite foreign keys enforce consistency
+between analysis runs, profiles and evidence.
+
+### Recommendations
+
+Stores agricultural advisory outputs, priority,
+impact classification and human review status.
+
+High-impact recommendations require review.
+
+Approved and rejected recommendations must
+identify a reviewer and review timestamp.
+
+### Alerts
+
+Stores agricultural warnings, severity,
+acknowledgement and resolution information.
+
+### Design Limitations
+
+- Analytical algorithms are pending.
+- Machine learning model training is pending.
+- Confidence calibration is pending.
+- Evidence selection validation is pending.
+- Recommendation review authorization is pending.
+- Alert thresholds and deduplication are pending.
+- Notification delivery is pending.
+- Permanent PostgreSQL schema migration is pending.

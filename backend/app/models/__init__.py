@@ -31,6 +31,12 @@ from app.models.profile_observation import (
     ProfileObservation,
 )
 
+from app.models.analysis_run import AnalysisRun
+from app.models.decision_result import DecisionResult
+from app.models.decision_evidence import DecisionEvidence
+from app.models.recommendation import Recommendation
+from app.models.alert import Alert
+
 
 __all__ = [
     "Role",
@@ -48,4 +54,9 @@ __all__ = [
     "EnvironmentalObservation",
     "UnifiedFarmProfile",
     "ProfileObservation",
+    "AnalysisRun",
+    "DecisionResult",
+    "DecisionEvidence",
+    "Recommendation",
+    "Alert",
 ]

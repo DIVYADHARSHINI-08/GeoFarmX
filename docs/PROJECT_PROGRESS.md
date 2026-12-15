@@ -831,3 +831,66 @@ Next Task:
 
 Task 3.8 - Decision Support and Recommendation
 Data Models.
+
+### Task 3.8 - Decision Support and Recommendation Models
+
+Status: Completed
+
+Implemented Features:
+
+- AnalysisRun ORM model.
+- DecisionResult ORM model.
+- DecisionEvidence ORM model.
+- Recommendation ORM model.
+- Alert ORM model.
+- Analytical execution tracking.
+- Algorithm and model version metadata.
+- Input feature snapshots.
+- Agricultural decision categories.
+- Normalized analytical scores.
+- Crop ranking representation.
+- Confidence and uncertainty metadata.
+- Insufficient-data handling.
+- Explainable result metadata.
+- Evidence association constraints.
+- Recommendation priority and impact levels.
+- Mandatory high-impact recommendation review.
+- Agricultural alert severity.
+- Alert acknowledgement and resolution tracking.
+
+Technical Decisions:
+
+- Analytical results reference versioned
+  Unified Farm Profiles.
+- Evidence must belong to the analytical
+  source profile.
+- Normalized scores are represented from 0 to 1.
+- Scores are not automatically probabilities.
+- Insufficient data must not generate scores.
+- Human review is required for high-impact advice.
+- Model and algorithm versions are retained.
+- Alerts and recommendations are distinct entities.
+
+Testing Results:
+
+- Model imports: Passed.
+- ORM configuration: Passed.
+- Decision model tests: 12 passed.
+- Complete backend test suite: Passed.
+- Existing integration tests: Passed.
+- Dependency consistency: Passed.
+
+Known Limitations:
+
+- Analytical services are pending.
+- Rule-based and ML implementations are pending.
+- Model evaluation and calibration are pending.
+- Recommendation authorization is pending.
+- Alert generation and notifications are pending.
+- GeoFarm Copilot services are pending.
+- Permanent schema migrations are pending.
+
+Next Task:
+
+Task 3.9 - Alembic Migration Configuration
+and Initial PostgreSQL Schema Migration.
