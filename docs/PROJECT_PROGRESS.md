@@ -1063,3 +1063,31 @@ POST /api/v1/auth/register
 Next Task:
 
 Task 4.4 - Login and Token Management.
+
+### Task 4.4 - Login and Token Management
+
+Status: Completed
+
+Completed Activities:
+
+- Implemented user authentication.
+- Integrated Argon2id password verification.
+- Implemented JWT access token generation.
+- Implemented database-backed authentication sessions.
+- Implemented secure token fingerprint storage.
+- Implemented authenticated user profile retrieval.
+- Implemented session expiration validation.
+- Implemented logout and session revocation.
+- Verified rejection of inactive user sessions.
+- Verified rejection of revoked access tokens.
+- Added nine authentication tests.
+
+Implemented API Endpoints:
+
+POST /api/v1/auth/login
+GET /api/v1/auth/me
+POST /api/v1/auth/logout
+
+Next Task:
+
+Task 4.5 - Role-Based Authorization.

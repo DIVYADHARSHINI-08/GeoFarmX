@@ -588,3 +588,22 @@ Registration testing covers:
 - Transaction rollback protection.
 
 Test Result: 8 tests passed.
+
+## Authentication and Session Testing
+
+The authentication test suite covers:
+
+- Successful login.
+- Invalid authentication credentials.
+- Missing and invalid bearer tokens.
+- Authenticated user profile retrieval.
+- Successful logout.
+- Invalid logout requests.
+- Authentication input validation.
+- Database-backed session persistence.
+- Session token fingerprint verification.
+- Revoked session rejection.
+- Inactive user session rejection.
+- Transaction rollback protection.
+
+Test Result: 9 tests passed.

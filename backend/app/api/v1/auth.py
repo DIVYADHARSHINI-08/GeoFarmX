@@ -11,7 +11,22 @@ from fastapi import (
     Request,
     status,
 )
+from fastapi import Response
 
+from fastapi.security import (
+    HTTPBearer,
+    HTTPAuthorizationCredentials,
+)
+
+from app.schemas.auth import (
+    UserLoginRequest,
+    UserLoginResponse,
+)
+
+from app.services.auth_service import (
+    InvalidCredentialsError,
+    InvalidSessionError,
+)
 from fastapi.exceptions import RequestValidationError
 
 from fastapi.routing import APIRoute
@@ -108,3 +123,114 @@ def register_user(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Registration is temporarily unavailable.",
         ) from None
+
+bearer_scheme = HTTPBearer(
+    auto_error=False,
+    bearerFormat="JWT",
+)
+
+
+def unauthorized_error() -> HTTPException:
+    """Return a consistent authentication error."""
+
+    return HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Invalid authentication credentials.",
+        headers={
+            "WWW-Authenticate": "Bearer",
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+def get_bearer_token(
+    credentials: HTTPAuthorizationCredentials | None
+    = Depends(bearer_scheme),
+) -> str:
+    """Extract a bearer access token."""
+
+    if (
+        credentials is None
+        or credentials.scheme.lower() != "bearer"
+        or not credentials.credentials
+    ):
+
+        raise unauthorized_error()
+
+    return credentials.credentials
+
+
+@router.post(
+    "/login",
+    response_model=UserLoginResponse,
+    status_code=status.HTTP_200_OK,
+)
+def login_user(
+    request: UserLoginRequest,
+    response: Response,
+    service: AuthService = Depends(get_auth_service),
+) -> UserLoginResponse:
+    """Authenticate a user and issue an access token."""
+
+    try:
+
+        result = service.login(request)
+
+        response.headers["Cache-Control"] = "no-store"
+
+        return result
+
+    except InvalidCredentialsError:
+
+        raise unauthorized_error() from None
+
+
+@router.get(
+    "/me",
+    response_model=UserRegistrationResponse,
+)
+def get_current_user(
+    response: Response,
+    token: str = Depends(get_bearer_token),
+    service: AuthService = Depends(get_auth_service),
+) -> UserRegistrationResponse:
+    """Return the authenticated user's profile."""
+
+    try:
+
+        result = service.get_current_user(token)
+
+        response.headers["Cache-Control"] = "no-store"
+
+        return result
+
+    except InvalidSessionError:
+
+        raise unauthorized_error() from None
+
+
+@router.post(
+    "/logout",
+    status_code=status.HTTP_204_NO_CONTENT,
+    response_class=Response,
+)
+def logout_user(
+    token: str = Depends(get_bearer_token),
+    service: AuthService = Depends(get_auth_service),
+) -> Response:
+    """Revoke the current authenticated session."""
+
+    try:
+
+        service.logout(token)
+
+    except InvalidSessionError:
+
+        raise unauthorized_error() from None
+
+    return Response(
+        status_code=status.HTTP_204_NO_CONTENT,
+        headers={
+            "Cache-Control": "no-store",
+        },
+    )

@@ -253,3 +253,24 @@ unique constraints and conflict handling.
 
 The registration response excludes passwords,
 password hashes and authentication secrets.
+
+## Database-Backed Authentication Sessions
+
+GeoFarmX uses signed JWT access tokens combined
+with persistent PostgreSQL authentication sessions.
+
+Each access token references a user identifier,
+a session identifier and a unique token identifier.
+
+The authentication service verifies the token,
+session ownership, stored token fingerprint,
+session expiration, revocation status and
+user account activation status.
+
+Raw access tokens are not stored in PostgreSQL.
+
+Logout revokes the corresponding session, preventing
+subsequent authenticated requests using that token.
+
+The initial access token lifetime is 30 minutes.
+Refresh token rotation is not yet implemented.

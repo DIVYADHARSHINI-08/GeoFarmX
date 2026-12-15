@@ -12,7 +12,8 @@ from pydantic import (
     SecretStr,
     field_validator,
 )
-
+from datetime import datetime
+from typing import Literal
 from app.core.security import validate_password
 
 
@@ -81,3 +82,54 @@ class UserRegistrationResponse(BaseModel):
     role: str
 
     is_active: bool
+
+class UserLoginRequest(BaseModel):
+    """User authentication request."""
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+
+    email: EmailStr = Field(
+        max_length=254,
+    )
+
+    password: SecretStr
+
+    @field_validator("email")
+    @classmethod
+    def normalize_login_email(
+        cls,
+        value: str,
+    ) -> str:
+
+        return value.lower()
+
+    @field_validator("password")
+    @classmethod
+    def validate_login_password(
+        cls,
+        value: SecretStr,
+    ) -> SecretStr:
+
+        password = value.get_secret_value()
+
+        if not 1 <= len(password) <= 128:
+
+            raise ValueError(
+                "Invalid password length."
+            )
+
+        return value
+
+
+class UserLoginResponse(BaseModel):
+    """Successful authentication response."""
+
+    access_token: str
+
+    token_type: Literal["bearer"] = "bearer"
+
+    expires_at: datetime
+
+    user: UserRegistrationResponse
