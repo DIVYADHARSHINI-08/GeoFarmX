@@ -399,3 +399,24 @@ Synthetic administrative data is blocked by default.
 Real administrative dataset selection, licensing
 verification and scalable spatial indexing will
 be addressed during the data source integration stage.
+
+## Functional Backend Milestone
+
+The GeoFarmX functional backend provides an integrated
+application foundation for agricultural intelligence.
+
+Implemented capabilities:
+
+- User registration and authentication.
+- Argon2id password security.
+- Database-backed JWT sessions.
+- Role-based authorization.
+- Farm and agricultural field management.
+- Resource-level ownership validation.
+- GeoJSON boundary registration.
+- PostGIS spatial calculations.
+- Historical boundary versioning.
+- Location intelligence.
+
+The backend exposes twenty functional API operations,
+excluding foundation and system monitoring endpoints.

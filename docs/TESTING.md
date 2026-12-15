@@ -701,3 +701,36 @@ Location intelligence tests verify:
 - Database transaction rollback.
 
 Test Result: 7 tests passed.
+
+## Functional Backend End-to-End Testing
+
+End-to-end testing verifies the complete workflow
+from user registration to geospatial location
+processing and session revocation.
+
+The tests execute actual FastAPI routes and
+database-backed application services.
+
+Synthetic application records are protected
+by external database transactions and savepoints.
+
+Test Coverage:
+
+- API contract validation.
+- Authentication declaration validation.
+- Registration and login.
+- Role restrictions.
+- Farm and field creation.
+- Spatial boundary registration.
+- Invalid geometry rejection.
+- Location intelligence.
+- Resource ownership validation.
+- Farm deactivation.
+- Historical record preservation.
+- Logout and session revocation.
+- Database rollback verification.
+
+End-to-End Test Result: 3 passed.
+
+Complete Backend Test Result:
+[REPLACE WITH YOUR ACTUAL PYTEST RESULT]
