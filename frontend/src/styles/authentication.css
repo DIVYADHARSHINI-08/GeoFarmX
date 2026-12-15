@@ -1,0 +1,154 @@
+.gf-app.gf-auth-layout {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  padding: 32px 20px;
+  box-sizing: border-box;
+}
+
+.gf-app .gf-auth-content {
+  width: 440px;
+  max-width: 100%;
+}
+
+.gf-app .gf-auth-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  box-sizing: border-box;
+  background: var(--gf-surface);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-xl);
+  box-shadow: var(--gf-shadow-lg);
+}
+
+.gf-app .gf-auth-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gf-app .gf-auth-heading h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--gf-text);
+}
+
+.gf-app .gf-auth-heading p {
+  color: var(--gf-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gf-app .gf-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.gf-app .gf-auth-form input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.gf-app .gf-auth-hint {
+  font-size: 12px;
+  color: var(--gf-text-muted);
+  margin-top: -8px;
+}
+
+.gf-app .gf-password-toggle {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  color: var(--gf-text-secondary);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.gf-app .gf-password-toggle:hover {
+  color: var(--gf-primary);
+}
+
+.gf-app .gf-password-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.gf-app .gf-auth-submit {
+  width: 100%;
+  min-height: 46px;
+  justify-content: center;
+}
+
+.gf-app .gf-auth-error,
+.gf-app .gf-auth-success {
+  padding: 12px 14px;
+  border-radius: var(--gf-radius-md);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.gf-app .gf-auth-error {
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  color: var(--gf-danger);
+}
+
+.gf-app .gf-auth-success {
+  background: rgba(74, 222, 128, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  color: var(--gf-success);
+}
+
+.gf-app .gf-auth-switch {
+  border-top: 1px solid var(--gf-border);
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--gf-text-secondary);
+}
+
+.gf-app .gf-auth-switch a {
+  font-weight: 600;
+  color: var(--gf-primary);
+}
+
+.gf-app .gf-auth-switch a:hover {
+  color: var(--gf-primary-hover);
+}
+
+.gf-app .gf-auth-footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--gf-text-muted);
+}
+
+@media (max-width: 480px) {
+  .gf-app.gf-auth-layout {
+    padding: 24px 16px;
+    gap: 20px;
+  }
+
+  .gf-app .gf-auth-card {
+    padding: 24px 20px;
+  }
+
+  .gf-app .gf-auth-heading h2 {
+    font-size: 23px;
+  }
+}

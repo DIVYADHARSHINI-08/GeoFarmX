@@ -66,3 +66,20 @@ VITE_API_BASE_URL environment variable.
 - Session restoration is not implemented.
 - Browser-based CORS and authenticated workflow
   verification remain pending.
+
+  ## Authentication Service
+
+The frontend authentication service provides:
+
+- POST /auth/register
+- POST /auth/login
+- GET /auth/me
+
+Registration and login forms use centralized
+API error handling and reusable validation.
+
+Successful login stores the access token in
+memory and redirects to the dashboard.
+
+Global authentication state, logout and route
+protection will be implemented in Task 5.5.

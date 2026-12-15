@@ -18,10 +18,13 @@ import {
   FarmsPage,
   FieldsPage,
   MapPage,
-  LoginPage,
-  RegisterPage,
   NotFoundPage,
 } from "./pages/RoutePages";
+
+import {
+  LoginPage,
+  RegisterPage,
+} from "./pages/AuthPages";
 
 import "./styles/design-system.css";
 import "./styles/application-layout.css";
