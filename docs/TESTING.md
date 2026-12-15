@@ -549,3 +549,25 @@ sessions and do not modify persistent database
 records.
 
 Test Result: 10 tests passed.
+
+## Authentication Security Unit Testing
+
+Authentication security tests cover:
+
+- Configuration validation.
+- Password length validation.
+- Argon2id password hashing.
+- Correct and incorrect password verification.
+- Invalid password hash handling.
+- Random salt behaviour.
+- Password rehash detection.
+- JWT generation and validation.
+- Expired token rejection.
+- Invalid signature rejection.
+- Invalid audience rejection.
+- Session token fingerprinting.
+
+All tests use synthetic credentials and isolated
+authentication settings.
+
+Test Result: 20 tests passed.

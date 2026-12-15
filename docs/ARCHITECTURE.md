@@ -212,3 +212,29 @@ Service responsibilities include:
 The RoleRepository and RoleService establish
 the reference architecture for future user,
 authentication, farm, GIS and analytical services.
+
+## Authentication Security Architecture
+
+GeoFarmX uses Argon2id for password hashing
+and signed JWT access tokens for authentication.
+
+Security components include:
+
+- Argon2id password hashing with random salts.
+- Password verification utilities.
+- Password length validation.
+- Environment-based authentication configuration.
+- JWT signature, issuer and audience verification.
+- JWT expiration and token-use validation.
+- Typed user and session identifiers.
+- SHA-256 session token fingerprinting.
+
+Authentication secrets are stored outside version
+control using environment variables.
+
+Access tokens contain identity and session references
+rather than confidential agricultural information.
+
+Database-backed session verification, revocation,
+login throttling and authorization will be implemented
+in subsequent authentication tasks.
