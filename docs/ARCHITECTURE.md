@@ -299,3 +299,25 @@ public registration or client-supplied request fields.
 
 Farm ownership and resource-level authorization
 will be implemented in farm management services.
+
+## Farm Management Architecture
+
+GeoFarmX provides authenticated farm management
+through a dedicated repository, service and API layer.
+
+Farm ownership is determined using the authenticated
+user identifier and is never accepted directly from
+the public request body.
+
+Farm queries are scoped by both owner identifier
+and farm identifier.
+
+Farm deactivation uses a soft-delete strategy to
+preserve historical agricultural records.
+
+List operations support pagination and return
+active farms belonging to the authenticated user.
+
+Field management and spatial boundary registration
+will extend this farm management architecture.
+

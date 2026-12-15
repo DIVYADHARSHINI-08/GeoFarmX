@@ -627,3 +627,20 @@ Integration tests use synthetic users and
 rollback-protected database transactions.
 
 Test Result: 10 tests passed.
+
+## Farm Management Testing
+
+Farm management tests verify:
+
+- Authentication and role restrictions.
+- Farm creation.
+- Owner identifier injection prevention.
+- Farm listing and pagination.
+- Single farm retrieval.
+- Partial updates.
+- Soft deactivation.
+- Invalid request rejection.
+- Cross-owner access protection.
+- Database persistence and transaction rollback.
+
+Test Result: 12 tests passed.

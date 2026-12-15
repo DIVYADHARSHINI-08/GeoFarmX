@@ -1115,3 +1115,25 @@ GET /api/v1/admin/roles
 Next Task:
 
 Task 4.6 - Farm Management REST APIs.
+
+### Task 4.6 - Farm Management REST APIs
+
+Status: Completed
+
+Completed Activities:
+
+- Implemented farm request and response schemas.
+- Implemented the farm repository layer.
+- Implemented farm management application services.
+- Implemented farm creation and retrieval APIs.
+- Implemented farm listing with pagination.
+- Implemented partial farm updates.
+- Implemented soft farm deactivation.
+- Enforced authenticated farmer access.
+- Enforced resource-level farm ownership.
+- Verified cross-owner access protection.
+- Added twelve farm management tests.
+
+Next Task:
+
+Task 4.7 - Field Management REST APIs.
