@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.lifespan import lifespan
 from app.api.v1.router import api_router
 from app.core.config import settings
-
+from app.api.v1.auth import router as auth_router
 
 app = FastAPI(
     title=f"{settings.app_name} API",
@@ -49,3 +49,8 @@ def root():
         "health": "/api/v1/system/health",
         "info": "/api/v1/system/info",
     }
+
+app.include_router(
+    auth_router,
+    prefix="/api/v1",
+)

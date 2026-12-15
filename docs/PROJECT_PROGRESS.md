@@ -1037,3 +1037,29 @@ Completed Activities:
 Next Task:
 
 Task 4.3 - User Registration.
+
+### Task 4.3 - User Registration
+
+Status: Completed
+
+Completed Activities:
+
+- Initialized the default farmer role.
+- Implemented user registration schemas.
+- Implemented the user repository.
+- Implemented the authentication service.
+- Implemented the registration REST API.
+- Validated email and password input.
+- Implemented duplicate email protection.
+- Prevented public role privilege assignment.
+- Verified password hashing and database persistence.
+- Verified safe registration responses.
+- Added eight registration tests.
+
+API Endpoint:
+
+POST /api/v1/auth/register
+
+Next Task:
+
+Task 4.4 - Login and Token Management.

@@ -238,3 +238,18 @@ rather than confidential agricultural information.
 Database-backed session verification, revocation,
 login throttling and authorization will be implemented
 in subsequent authentication tasks.
+
+## User Registration Workflow
+
+The public registration endpoint validates user
+information and assigns the farmer role internally.
+
+The authentication service coordinates the user
+repository, password hashing utilities and role
+management service.
+
+Duplicate emails are prevented through database-level
+unique constraints and conflict handling.
+
+The registration response excludes passwords,
+password hashes and authentication secrets.

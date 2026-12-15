@@ -571,3 +571,20 @@ All tests use synthetic credentials and isolated
 authentication settings.
 
 Test Result: 20 tests passed.
+
+## User Registration Testing
+
+Registration testing covers:
+
+- Successful account registration.
+- Duplicate email rejection.
+- Invalid email rejection.
+- Invalid password rejection.
+- Administrator role injection rejection.
+- Missing required field validation.
+- Registration data normalization.
+- PostgreSQL registration persistence.
+- Password hash verification.
+- Transaction rollback protection.
+
+Test Result: 8 tests passed.
