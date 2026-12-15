@@ -12,6 +12,8 @@ from app.api.v1.admin import router as admin_router
 from app.api.v1.farms import router as farm_router
 from app.api.v1.fields import router as field_router
 from app.api.v1.boundaries import router as boundary_router
+from app.api.v1.locations import router as location_router
+
 
 app = FastAPI(
     title=f"{settings.app_name} API",
@@ -76,5 +78,10 @@ app.include_router(
 
 app.include_router(
     boundary_router,
+    prefix="/api/v1",
+)
+
+app.include_router(
+    location_router,
     prefix="/api/v1",
 )
