@@ -172,3 +172,43 @@ the REST API and displays database infrastructure status.
 
 Permanent database models and migration scripts will
 be introduced during database architecture development.
+
+## Backend Service and Repository Architecture
+
+GeoFarmX follows a layered backend architecture
+to separate HTTP communication, business logic,
+data access and database persistence.
+
+### Repository Layer
+
+Repositories encapsulate SQLAlchemy queries and
+database persistence operations.
+
+Repository responsibilities include:
+
+- Entity retrieval.
+- Query construction.
+- Data persistence operations.
+- Reusable database access.
+
+Repositories receive existing database sessions
+and do not independently manage session lifecycles
+or commit application transactions.
+
+### Service Layer
+
+Services encapsulate application-level business
+logic and coordinate repository operations.
+
+Service responsibilities include:
+
+- Business rule enforcement.
+- Input normalization.
+- Application workflow coordination.
+- Domain-level error handling.
+
+### Initial Implementation
+
+The RoleRepository and RoleService establish
+the reference architecture for future user,
+authentication, farm, GIS and analytical services.

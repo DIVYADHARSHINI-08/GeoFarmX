@@ -529,3 +529,23 @@ Database integration testing is enabled explicitly
 through the RUN_DATABASE_TESTS environment variable.
 
 All seven database integration tests passed.
+
+## Service and Repository Unit Testing
+
+The initial service and repository test suite
+covers:
+
+- Role code normalization.
+- Invalid input rejection.
+- Existing and missing role retrieval.
+- Required role error handling.
+- Role listing.
+- Repository primary key lookup.
+- SQLAlchemy query construction.
+- Repository session responsibility.
+
+The tests use mocked repositories and SQLAlchemy
+sessions and do not modify persistent database
+records.
+
+Test Result: 10 tests passed.

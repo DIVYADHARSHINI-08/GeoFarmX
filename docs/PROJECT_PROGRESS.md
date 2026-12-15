@@ -985,3 +985,33 @@ Release: v0.3.0-schema
 Next Development Stage:
 
 Step 4 - Functional Backend Development
+
+## Step 4 - Functional Backend Development
+
+### Task 4.1 - Service and Repository Architecture
+
+Status: Completed
+
+Completed Activities:
+
+- Established the repository layer architecture.
+- Established the application service architecture.
+- Implemented RoleRepository.
+- Implemented RoleService.
+- Implemented role code normalization.
+- Implemented role lookup error handling.
+- Added ten repository and service unit tests.
+- Verified database schema consistency.
+
+Technical Decisions:
+
+- Separation of database access and business logic.
+- Constructor-based dependency injection.
+- Externally managed SQLAlchemy sessions.
+- Independent repository and service testing.
+- No HTTP-specific logic inside application services.
+
+Next Task:
+
+Task 4.2 - Authentication Configuration and
+Password Security.  
