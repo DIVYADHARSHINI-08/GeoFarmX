@@ -454,3 +454,37 @@ No real agricultural predictions were generated.
 Live PostgreSQL persistence, model accuracy,
 explainability evaluation and alert effectiveness
 remain pending.
+
+## Initial PostgreSQL Schema Migration Testing
+
+Migration framework: Alembic
+
+Verification procedures:
+
+- PostgreSQL connectivity.
+- PostGIS extension availability.
+- Schema permission validation.
+- Pre-migration database backup.
+- Migration generation.
+- SQL preview generation.
+- Destructive statement inspection.
+- Initial migration execution.
+- Migration revision verification.
+- Alembic schema consistency check.
+- Application table existence verification.
+- MultiPolygon geometry verification.
+- SRID verification.
+- GiST spatial index verification.
+- Generated area column verification.
+- Existing automated test regression.
+
+Expected application table count: 20
+
+Limitations:
+
+- Comprehensive live ORM persistence testing
+  is pending Task 3.10.
+- Real agricultural datasets are not yet stored.
+- Application service APIs are pending.
+- Migration rollback testing on a disposable
+  database is pending.

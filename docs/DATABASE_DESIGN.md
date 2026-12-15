@@ -580,3 +580,54 @@ acknowledgement and resolution information.
 - Alert thresholds and deduplication are pending.
 - Notification delivery is pending.
 - Permanent PostgreSQL schema migration is pending.
+
+## Alembic Database Migration Architecture
+
+GeoFarmX manages its persistent PostgreSQL
+database schema through Alembic migrations.
+
+### Migration Configuration
+
+- Shared SQLAlchemy declarative metadata.
+- Automatic persistent model registration.
+- Existing application database configuration.
+- GeoAlchemy2 spatial migration support.
+- PostgreSQL-compatible migration generation.
+- Protected spatial extension objects.
+
+### Initial Application Schema
+
+The initial migration defines 20 core
+application tables covering:
+
+- Identity and authentication.
+- Farm and geospatial field management.
+- Agricultural context.
+- Data source registry and provenance.
+- Environmental observations.
+- Unified Farm Profiles.
+- Analytical decision support.
+- Recommendations and alerts.
+
+### Spatial Database Configuration
+
+- PostGIS MultiPolygon geometry.
+- EPSG:4326 coordinate reference system.
+- GiST spatial index.
+- Geography-based generated area column.
+
+### Migration Safety
+
+- Database backup before migration.
+- Review of generated migration scripts.
+- Offline SQL preview.
+- Migration revision verification.
+- Model-to-database table verification.
+
+### Schema Management Policy
+
+Future schema modifications will be implemented
+through version-controlled Alembic revisions.
+
+Automatic production table creation through
+SQLAlchemy metadata is avoided.
