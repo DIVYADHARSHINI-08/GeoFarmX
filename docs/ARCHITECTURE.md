@@ -371,3 +371,31 @@ Current Limitations:
 - Survey-grade boundary accuracy is not established.
 - Real agricultural field validation remains pending.
 - Production request-size limits remain pending.
+
+## Location Intelligence Engine
+
+The Location Intelligence Engine derives spatial
+context from versioned agricultural field boundaries.
+
+Calculated outputs include:
+
+- Geographic centroid.
+- Interior representative point.
+- Spatial bounding box.
+- Geographic coordinate reference system.
+- Field area.
+- Boundary version identifier.
+
+Administrative region identification uses explicit
+polygon coverage checks against a locally configured
+GeoJSON administrative dataset.
+
+Administrative responses preserve source metadata
+and distinguish resolved, unresolved, ambiguous
+and unconfigured location states.
+
+Synthetic administrative data is blocked by default.
+
+Real administrative dataset selection, licensing
+verification and scalable spatial indexing will
+be addressed during the data source integration stage.
