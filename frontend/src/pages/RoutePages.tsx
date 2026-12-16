@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import {
   LayoutDashboard,
   Sprout,
-  Layers,
+  //Layers,
   Map,
   LogIn,
   UserPlus,
@@ -62,6 +62,7 @@ export function FarmsPage() {
   );
 }
 
+/*
 export function FieldsPage() {
   return (
     <RoutePage
@@ -71,6 +72,7 @@ export function FieldsPage() {
     />
   );
 }
+*/
 
 export function MapPage() {
   return (

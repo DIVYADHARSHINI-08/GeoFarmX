@@ -4,6 +4,10 @@ import {
   useState,
 } from "react";
 
+import { Link } from "react-router";
+
+import { Layers } from "lucide-react";
+
 import {
   Sprout,
   Plus,
@@ -470,6 +474,17 @@ export function FarmsPage() {
                   </div>
 
                   <div className="gf-farm-card-actions">
+                    {farm.is_active && !busy && !actionOpen && (
+  <Link
+    to={`/fields?farmId=${encodeURIComponent(farm.id)}`}
+    className="gf-fields-link"
+  >
+    <Layers size={16} />
+
+    View fields
+  </Link>
+)}
+
                     <Button
                       variant="secondary"
                       size="sm"

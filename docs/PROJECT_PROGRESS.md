@@ -1470,3 +1470,48 @@ Limitations:
 - Field boundary visualization is pending.
 - Inactive farm restoration is not implemented.
 
+### Task 5.8 - Agricultural Field Management
+
+Status: Completed
+
+Implemented:
+- Farm selection interface.
+- Farm-to-field navigation.
+- Field registration interface.
+- Agricultural field listing.
+- Field editing.
+- Field deactivation confirmation.
+- Field search.
+- Latest boundary status retrieval.
+- Registered field area display.
+- Farm-specific workspace isolation.
+- Loading, empty and error states.
+- Responsive field management design.
+- Automated field management tests.
+
+Verification:
+- Field validation tests passed.
+- Field API tests passed.
+- Boundary status tests passed.
+- Real field registration verified.
+- Real field editing verified.
+- Real field deactivation verified.
+- Farm-to-field navigation verified.
+- Dashboard integration verified.
+- Frontend linting passed.
+- Production build passed.
+
+Technical Decisions:
+- Farm-specific field workspace.
+- Backend-controlled resource authorization.
+- Reusable field registration and editing form.
+- Query parameter-based farm selection.
+- Latest boundary version used for area display.
+- Missing and unavailable boundary information
+  represented separately.
+
+Limitations:
+- Interactive GIS mapping is pending.
+- Field boundary drawing is pending.
+- Spatial location visualization is pending.
+- Environmental data acquisition is pending.

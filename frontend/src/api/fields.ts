@@ -74,3 +74,72 @@ export async function getLatestBoundary(
     throw apiError;
   }
 }
+
+export interface FieldPayload {
+  name: string;
+  description: string | null;
+}
+
+function fieldCollectionPath(
+  farmId: string
+): string {
+  return `/farms/${encodeURIComponent(farmId)}/fields`;
+}
+
+function fieldResourcePath(
+  farmId: string,
+  fieldId: string
+): string {
+  return `${fieldCollectionPath(farmId)}/${encodeURIComponent(fieldId)}`;
+}
+
+export async function getField(
+  farmId: string,
+  fieldId: string,
+  signal?: AbortSignal
+): Promise<Field> {
+  const response =
+    await apiClient.get<Field>(
+      fieldResourcePath(farmId, fieldId),
+      { signal }
+    );
+
+  return response.data;
+}
+
+export async function createField(
+  farmId: string,
+  payload: FieldPayload
+): Promise<Field> {
+  const response =
+    await apiClient.post<Field>(
+      fieldCollectionPath(farmId),
+      payload
+    );
+
+  return response.data;
+}
+
+export async function updateField(
+  farmId: string,
+  fieldId: string,
+  payload: FieldPayload
+): Promise<Field> {
+  const response =
+    await apiClient.patch<Field>(
+      fieldResourcePath(farmId, fieldId),
+      payload
+    );
+
+  return response.data;
+}
+
+export async function deactivateField(
+  farmId: string,
+  fieldId: string
+): Promise<void> {
+  await apiClient.delete(
+    fieldResourcePath(farmId, fieldId)
+  );
+}
+

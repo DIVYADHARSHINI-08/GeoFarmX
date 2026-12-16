@@ -120,3 +120,23 @@ are enforced by the backend.
 
 Dashboard metrics reflect updated farm data
 when the dashboard is loaded or refreshed.
+
+## Agricultural Field Management
+
+The frontend field management service supports:
+
+- GET /farms/{farm_id}/fields
+- GET /farms/{farm_id}/fields/{field_id}
+- POST /farms/{farm_id}/fields
+- PATCH /farms/{farm_id}/fields/{field_id}
+- DELETE /farms/{farm_id}/fields/{field_id}
+
+Latest boundary information is retrieved from:
+
+- GET /farms/{farm_id}/fields/{field_id}/boundaries/latest
+
+The frontend distinguishes mapped, unmapped
+and unavailable boundary information.
+
+Farm ownership and field authorization remain
+enforced by the backend.

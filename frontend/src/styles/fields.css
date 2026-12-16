@@ -1,0 +1,93 @@
+.gf-app .gf-field-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gf-app .gf-field-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  background: var(--gf-surface);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-lg);
+}
+
+.gf-app .gf-field-selector label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gf-text);
+}
+
+.gf-app .gf-field-selector select {
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  background: var(--gf-bg-secondary);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-md);
+  color: var(--gf-text);
+  font: inherit;
+}
+
+.gf-app .gf-field-selector select:focus {
+  outline: 2px solid var(--gf-primary);
+  outline-offset: 2px;
+}
+
+.gf-app .gf-field-selector select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.gf-app .gf-field-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: var(--gf-bg-secondary);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-md);
+}
+
+.gf-app .gf-field-area span {
+  font-size: 12px;
+  color: var(--gf-text-secondary);
+}
+
+.gf-app .gf-field-area strong {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gf-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.gf-app .gf-field-area small {
+  font-size: 11px;
+  color: var(--gf-text-muted);
+}
+
+.gf-app .gf-fields-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gf-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gf-app .gf-fields-link:hover {
+  color: var(--gf-primary-hover);
+}
+
+@media (max-width: 480px) {
+  .gf-app .gf-field-selector {
+    padding: 16px;
+  }
+
+  .gf-app .gf-field-area strong {
+    font-size: 20px;
+  }
+}
