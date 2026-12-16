@@ -144,3 +144,54 @@ export function listFarms(
     signal
   );
 }
+
+export interface FarmPayload {
+  name: string;
+  description: string | null;
+}
+
+export async function getFarm(
+  farmId: string,
+  signal?: AbortSignal
+): Promise<Farm> {
+  const response =
+    await apiClient.get<Farm>(
+      `/farms/${encodeURIComponent(farmId)}`,
+      { signal }
+    );
+
+  return response.data;
+}
+
+export async function createFarm(
+  payload: FarmPayload
+): Promise<Farm> {
+  const response =
+    await apiClient.post<Farm>(
+      "/farms",
+      payload
+    );
+
+  return response.data;
+}
+
+export async function updateFarm(
+  farmId: string,
+  payload: FarmPayload
+): Promise<Farm> {
+  const response =
+    await apiClient.patch<Farm>(
+      `/farms/${encodeURIComponent(farmId)}`,
+      payload
+    );
+
+  return response.data;
+}
+
+export async function deactivateFarm(
+  farmId: string
+): Promise<void> {
+  await apiClient.delete(
+    `/farms/${encodeURIComponent(farmId)}`
+  );
+}

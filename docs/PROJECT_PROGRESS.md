@@ -1428,3 +1428,45 @@ Limitations:
 - Satellite and AI services are pending.
 - Farm creation interface is pending.
 
+### Task 5.7 - Farm Management Interface
+
+Status: Completed
+
+Implemented:
+- Farm management page.
+- Farm registration interface.
+- Farm listing.
+- Individual farm retrieval service.
+- Farm editing interface.
+- Farm deactivation confirmation.
+- Case-insensitive farm search.
+- Form validation.
+- Loading, empty, success and error states.
+- Real FastAPI CRUD integration.
+- Responsive farm management styling.
+- Automated farm API service tests.
+
+Verification:
+- Farm validation tests passed.
+- Farm search tests passed.
+- Farm API service tests passed.
+- Real farm registration verified.
+- Real farm editing verified.
+- Real farm deactivation verified.
+- Dashboard integration verified.
+- Frontend linting passed.
+- Production build passed.
+
+Technical Decisions:
+- Reusable create and edit form.
+- Backend-controlled resource ownership.
+- Soft deletion through existing backend endpoint.
+- Confirmation required before deactivation.
+- Server-authoritative farm records.
+
+Limitations:
+- Field management interface is pending.
+- Farm-to-field navigation is pending.
+- Field boundary visualization is pending.
+- Inactive farm restoration is not implemented.
+

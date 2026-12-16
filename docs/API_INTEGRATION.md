@@ -101,3 +101,22 @@ session.
 
 Backend authorization remains mandatory
 for every protected resource.
+
+## Farm Management Integration
+
+The farm API service supports:
+
+- GET /farms
+- GET /farms/{farm_id}
+- POST /farms
+- PATCH /farms/{farm_id}
+- DELETE /farms/{farm_id}
+
+The frontend provides registration, editing,
+searching, listing and deactivation controls.
+
+Farm ownership and resource authorization
+are enforced by the backend.
+
+Dashboard metrics reflect updated farm data
+when the dashboard is loaded or refreshed.

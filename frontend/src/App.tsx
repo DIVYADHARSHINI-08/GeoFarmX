@@ -30,11 +30,14 @@ import {
 } from "./pages/DesignSystemPage";
 
 import {
-  FarmsPage,
   FieldsPage,
   MapPage,
   NotFoundPage,
 } from "./pages/RoutePages";
+
+import {
+  FarmsPage,
+} from "./pages/FarmsPage";
 
 import {
   DashboardPage,
