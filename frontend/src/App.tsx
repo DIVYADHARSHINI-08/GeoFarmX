@@ -8,6 +8,12 @@ import {
 
 import SetupPage from "./SetupPage";
 
+import { lazy, Suspense } from "react";
+
+import {
+  RouteLoadBoundary,
+} from "./components/navigation/RouteLoadBoundary";
+
 import {
   AuthProvider,
 } from "./contexts/AuthProvider";
@@ -33,9 +39,11 @@ import {
   NotFoundPage,
 } from "./pages/RoutePages";
 
-import {
-  MapPage,
-} from "./pages/MapPage";
+const MapPage = lazy(() =>
+  import("./pages/MapPage").then((module) => ({
+    default: module.MapPage,
+  })),
+);
 
 import {
   FieldsPage,
@@ -103,7 +111,31 @@ function App() {
 
               <Route
                 path="/map"
-                element={<MapPage />}
+                element={<RouteLoadBoundary>
+  <Suspense
+    fallback={
+      <section
+        className="gf-route-loading"
+        role="status"
+        aria-live="polite"
+      >
+        <div
+          className="gf-route-spinner"
+          aria-hidden="true"
+        />
+
+        <h2>Loading GIS workspace</h2>
+
+        <p>
+          Preparing the interactive map and
+          field boundary tools.
+        </p>
+      </section>
+    }
+  >
+    <MapPage />
+  </Suspense>
+</RouteLoadBoundary>}
               />
             </Route>
           </Route>
