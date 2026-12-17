@@ -3,6 +3,8 @@ import {
   useState,
 } from "react";
 
+import type { ReactNode } from "react";
+
 import {
   MapContainer,
   TileLayer,
@@ -43,8 +45,8 @@ const DEFAULT_ZOOM = 5;
 
 interface MapCanvasProps {
   geometry: BoundaryGeometry | null;
-
   boundaryKey?: string;
+  children?: ReactNode;
 }
 
 interface MapViewProps {
@@ -128,6 +130,7 @@ function CoordinateEvents({
 export function MapCanvas({
   geometry,
   boundaryKey,
+  children,
 }: MapCanvasProps) {
   const [coordinates, setCoordinates] =
     useState<{
@@ -236,6 +239,7 @@ export function MapCanvas({
             })
           }
         />
+        {children}
       </MapContainer>
 
       <div className="gf-gis-coordinate-bar">

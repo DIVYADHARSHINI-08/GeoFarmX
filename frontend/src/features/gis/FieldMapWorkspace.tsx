@@ -1,56 +1,45 @@
 import {
   useEffect,
+  useMemo,
+  useRef,
   useState,
 } from "react";
 
+import { RefreshCw } from "lucide-react";
 
-import {
-  MapPin,
-  Ruler,
-  Layers,
-} from "lucide-react";
-
-import {
-  Button,
-} from "../../components/ui/Button";
-
-import {
-  StatusBadge,
-} from "../../components/ui/StatusBadge";
+import { Button } from "../../components/ui/Button";
 
 import {
   getLatestBoundary,
 } from "../../api/fields";
 
 import type {
-  Field,
   FieldBoundary,
 } from "../../api/fields";
 
-import {
-  normalizeApiError,
-} from "../../api/errors";
+import { BoundaryEditor } from "./BoundaryEditor";
 
-import {
-  formatBoundaryArea,
-} from "../fields/fieldService";
+import { parseBoundaryGeometry } from "./geometry";
 
-import {
-  parseBoundaryGeometry,
-} from "./geometry";
+import { formatBoundaryArea } from "../fields/fieldService";
 
-import {
-  MapCanvas,
-} from "./MapCanvas";
+import "../../styles/gis.css";
+
 
 interface FieldMapWorkspaceProps {
   farmId: string;
 
-  field: Field;
+  field: {
+    id: string;
+    name: string;
+  };
 }
 
+
 type BoundaryState =
-  | { status: "loading" }
+  | {
+      status: "loading";
+    }
   | {
       status: "success";
       boundary: FieldBoundary | null;
@@ -59,6 +48,29 @@ type BoundaryState =
       status: "error";
       message: string;
     };
+
+
+function formatAcres(
+  value: number | string,
+): string {
+  if (
+    typeof value === "string" &&
+    value.trim() === ""
+  ) {
+    return "—";
+  }
+
+  const numericValue = Number(value);
+
+  if (!Number.isFinite(numericValue)) {
+    return "—";
+  }
+
+  return new Intl.NumberFormat("en-IN", {
+    maximumFractionDigits: 4,
+  }).format(numericValue);
+}
+
 
 export function FieldMapWorkspace({
   farmId,
@@ -72,179 +84,277 @@ export function FieldMapWorkspace({
   const [requestVersion, setRequestVersion] =
     useState(0);
 
-  useEffect(() => {
-    const controller =
-      new AbortController();
+  const activeRequest =
+    useRef<AbortController | null>(null);
 
-    getLatestBoundary(
-      farmId,
-      field.id,
-      controller.signal
-    )
-      .then((boundary) => {
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    activeRequest.current = controller;
+
+    async function loadBoundary() {
+      try {
+        const boundary = await getLatestBoundary(
+          farmId,
+          field.id,
+          controller.signal,
+        );
+
         if (!controller.signal.aborted) {
           setState({
             status: "success",
             boundary,
           });
         }
-      })
-      .catch((error: unknown) => {
+      } catch {
         if (!controller.signal.aborted) {
           setState({
             status: "error",
-
             message:
-              normalizeApiError(error).message,
+              "Unable to load the registered field boundary. Please try again.",
           });
         }
-      });
+      }
+    }
+
+    void loadBoundary();
 
     return () => {
       controller.abort();
+
+      if (activeRequest.current === controller) {
+        activeRequest.current = null;
+      }
     };
-  }, [
-    farmId,
-    field.id,
-    requestVersion,
-  ]);
+  }, [farmId, field.id, requestVersion]);
+
 
   const boundary =
     state.status === "success"
       ? state.boundary
       : null;
 
-  const geometry =
-    boundary?.srid === 4326
-      ? parseBoundaryGeometry(
-          boundary.geometry
-        )
-      : null;
+
+  const geometry = useMemo(
+    () =>
+      boundary?.srid === 4326
+        ? parseBoundaryGeometry(boundary.geometry)
+        : null,
+    [boundary],
+  );
+
 
   function refreshBoundary() {
+    activeRequest.current?.abort();
+
     setState({
       status: "loading",
     });
 
     setRequestVersion(
-      (previous) => previous + 1
+      (current) => current + 1,
     );
   }
 
+
+  function handleBoundarySaved(
+    savedBoundary: FieldBoundary,
+  ) {
+    activeRequest.current?.abort();
+
+    setState({
+      status: "success",
+      boundary: savedBoundary,
+    });
+  }
+
+
+  const mappingStatus =
+    state.status === "loading"
+      ? "Loading"
+      : state.status === "error"
+        ? "Unavailable"
+        : boundary && geometry
+          ? "Mapped"
+          : boundary
+            ? "Geometry unavailable"
+            : "Not mapped";
+
+
   return (
     <section className="gf-gis-workspace">
-      <div className="gf-gis-field-heading">
+
+      {/* Field workspace header */}
+
+      <div className="gf-gis-map-toolbar">
         <div>
           <h2>{field.name}</h2>
 
           <p>
-            {field.description ||
-              "Agricultural field workspace"}
+            View, draw and register the geographical
+            boundary of your agricultural field.
           </p>
         </div>
 
         <Button
           variant="secondary"
+          size="sm"
           disabled={state.status === "loading"}
           onClick={refreshBoundary}
         >
-          Refresh boundary
+          <RefreshCw size={16} />
+
+          {state.status === "loading"
+            ? "Loading..."
+            : "Refresh boundary"}
         </Button>
       </div>
+
+
+      {/* Boundary loading state */}
 
       {state.status === "loading" && (
         <div
           className="gf-gis-message"
           role="status"
         >
-          Loading field boundary...
+          Loading registered field boundary...
         </div>
       )}
 
+
+      {/* Boundary loading error */}
+
       {state.status === "error" && (
         <div
-          className="gf-farms-error"
+          className="gf-gis-warning"
           role="alert"
         >
           {state.message}
         </div>
       )}
 
+
+      {/* Unmapped field */}
+
       {state.status === "success" &&
         !boundary && (
-          <div className="gf-gis-warning">
-            No registered boundary is available
-            for this field.
+          <div className="gf-gis-message">
+            No geographical boundary has been
+            registered for this field.
+
+            Select Draw field boundary to register
+            its location and calculate its area.
           </div>
         )}
+
+
+      {/* Unsupported or invalid geometry */}
 
       {boundary && !geometry && (
         <div
           className="gf-gis-warning"
           role="alert"
         >
-          Boundary information exists, but
-          its geometry could not be displayed.
+          A boundary is registered, but its geometry
+          cannot currently be displayed on the map.
+
+          Check the stored geometry and coordinate
+          reference system.
         </div>
       )}
 
-      <MapCanvas
+
+      {/* Interactive field boundary editor */}
+
+      <BoundaryEditor
+        farmId={farmId}
+        fieldId={field.id}
         geometry={geometry}
         boundaryKey={
           boundary
             ? `${boundary.id}-${boundary.version}`
             : undefined
         }
+        enabled={state.status === "success"}
+        requestVersion={requestVersion}
+        onSaved={handleBoundarySaved}
       />
 
+
+      {/* Field boundary metrics */}
+
       <div className="gf-gis-metrics">
-        <article className="gf-gis-metric">
-          <MapPin size={24} />
 
-          <span>Boundary status</span>
+        <div className="gf-gis-metric">
+          <span>Mapping status</span>
 
-          <StatusBadge
-            variant={
-              geometry
-                ? "success"
-                : "neutral"
-            }
-          >
-            {geometry
-              ? "Mapped"
-              : state.status === "loading"
-                ? "Loading"
-                : state.status === "error" ||
-                    boundary
-                  ? "Unavailable"
-                  : "Not mapped"}
-          </StatusBadge>
-        </article>
+          <strong>{mappingStatus}</strong>
+        </div>
 
-        <article className="gf-gis-metric">
-          <Ruler size={24} />
 
-          <span>Registered area</span>
+        <div className="gf-gis-metric">
+          <span>Field area (hectares)</span>
 
           <strong>
             {boundary
               ? formatBoundaryArea(
-                  boundary.area_hectares
+                  boundary.area_hectares,
                 )
               : "—"}
           </strong>
-        </article>
+        </div>
 
-        <article className="gf-gis-metric">
-          <Layers size={24} />
 
+        <div className="gf-gis-metric">
+          <span>Field area (acres)</span>
+
+          <strong>
+            {boundary
+              ? formatAcres(
+                  boundary.area_acres,
+                )
+              : "—"}
+          </strong>
+        </div>
+
+
+        <div className="gf-gis-metric">
           <span>Boundary version</span>
 
           <strong>
-            {boundary?.version ?? "—"}
+            {boundary
+              ? `Version ${boundary.version}`
+              : "—"}
           </strong>
-        </article>
+        </div>
+
+
+        <div className="gf-gis-metric">
+          <span>Coordinate reference system</span>
+
+          <strong>
+            {boundary
+              ? `EPSG:${boundary.srid}`
+              : "—"}
+          </strong>
+        </div>
+
       </div>
+
+
+      {/* Geospatial measurement note */}
+
+      {boundary && (
+        <p className="gf-gis-map-note">
+          Field area is calculated by PostGIS
+          using the registered geographical
+          boundary. This measurement should not
+          be treated as a certified land survey.
+        </p>
+      )}
+
     </section>
   );
 }

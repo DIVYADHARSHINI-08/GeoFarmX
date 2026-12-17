@@ -12,6 +12,8 @@ import type {
   CollectionPagination,
 } from "./farms";
 
+import type { Polygon } from "geojson";
+
 export interface Field {
   id: string;
   farm_id: string;
@@ -152,3 +154,21 @@ export async function deactivateField(
   );
 }
 
+export interface DrawnBoundaryRequest {
+  geometry: Polygon;
+  source: "drawn";
+  notes?: string;
+}
+
+export async function createDrawnBoundary(
+  farmId: string,
+  fieldId: string,
+  payload: DrawnBoundaryRequest,
+): Promise<FieldBoundary> {
+  const response = await apiClient.post<FieldBoundary>(
+    `${fieldResourcePath(farmId, fieldId)}/boundaries`,
+    payload,
+  );
+
+  return response.data;
+}
