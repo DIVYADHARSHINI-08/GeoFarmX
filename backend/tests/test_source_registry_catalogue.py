@@ -20,11 +20,27 @@ from app.services.source_registry.seed import (
 )
 
 
-def test_catalogue_contains_nine_sources():
+def test_catalogue_contains_expected_sources():
 
     catalogue = build_catalogue()
 
-    assert len(catalogue) == 9
+    assert len(catalogue) == 10
+
+    assert {
+        source.source_code
+        for source in catalogue
+    } == {
+        "open_meteo_forecast",
+        "era5_land_hourly",
+        "sentinel2_l2a",
+        "soilgrids_global",
+        "copernicus_dem_glo30",
+        "hydrobasins_global",
+        "fao_gaez_v5",
+        "nwic_india_administrative",
+        "geoboundaries_india",
+        "india_soil_health_card",
+    }
 
 
 def test_catalogue_codes_are_unique():
@@ -90,7 +106,16 @@ def test_catalogue_supports_india():
         == CoverageScope.COUNTRY
     ]
 
-    assert len(indian_sources) == 2
+    assert len(indian_sources) == 3
+
+    assert {
+        source.source_code
+        for source in indian_sources
+    } == {
+        "nwic_india_administrative",
+        "geoboundaries_india",
+        "india_soil_health_card",
+    }
 
     assert all(
         source.coverage.country_codes == ("IN",)
@@ -145,4 +170,4 @@ def test_catalogue_validation():
 
     catalogue = validate_catalogue()
 
-    assert len(catalogue) == 9
+    assert len(catalogue) == 10
