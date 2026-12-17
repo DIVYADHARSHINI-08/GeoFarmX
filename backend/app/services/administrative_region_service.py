@@ -1,7 +1,12 @@
+
 """
 GeoFarmX administrative region identification service.
 
-Uses local, documented administrative boundary data.
+Uses database-backed administrative boundary resolution
+by default.
+
+Explicit local dataset paths remain supported for
+controlled testing and legacy compatibility.
 """
 
 import json
@@ -12,12 +17,17 @@ from uuid import UUID
 from pydantic import ValidationError
 
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.schemas.location import (
     AdministrativeContext,
     AdministrativeDataset,
     AdministrativeRegion,
+)
+
+from app.services.administrative.database_region_resolver import (
+    DatabaseAdministrativeRegionResolver,
 )
 
 
@@ -61,6 +71,15 @@ class AdministrativeRegionService:
         )
 
         self.allow_synthetic = allow_synthetic
+
+        self.use_database = dataset_path is None
+
+        self.database_resolver = (
+            DatabaseAdministrativeRegionResolver(
+                session=session,
+                allow_synthetic=allow_synthetic,
+            )
+        )
 
     def load_dataset(
         self,
@@ -122,6 +141,25 @@ class AdministrativeRegionService:
     ) -> AdministrativeContext:
         """Identify regions covering the field boundary."""
 
+        # Default operational mode: PostGIS resolution.
+
+        if self.use_database:
+
+            try:
+
+                return self.database_resolver.resolve(
+                    boundary_id
+                )
+
+            except SQLAlchemyError:
+
+                raise LocationDatasetError(
+                    "Administrative database is unavailable."
+                ) from None
+
+        # Explicit local dataset mode:
+        # retained for testing and legacy compatibility.
+
         dataset = self.load_dataset()
 
         if dataset is None:
@@ -142,32 +180,42 @@ class AdministrativeRegionService:
             WITH regions AS (
                 SELECT
                     feature -> 'properties' AS properties,
+
                     ST_SetSRID(
                         ST_GeomFromGeoJSON(
                             feature -> 'geometry'
                         ),
                         4326
                     ) AS geom
+
                 FROM jsonb_array_elements(
                     CAST(:features AS jsonb)
                 ) AS items(feature)
             ),
+
             checked AS (
                 SELECT
                     properties,
                     geom,
+
                     ST_IsValid(geom)
                         AND NOT ST_IsEmpty(geom) AS valid
+
                 FROM regions
             ),
+
             target AS (
                 SELECT geometry
+
                 FROM field_boundaries
+
                 WHERE id = :boundary_id
             )
+
             SELECT
                 checked.properties,
                 checked.valid,
+
                 CASE
                     WHEN checked.valid
                     THEN ST_Covers(
@@ -176,6 +224,7 @@ class AdministrativeRegionService:
                     )
                     ELSE FALSE
                 END AS covers_field,
+
                 CASE
                     WHEN checked.valid
                     THEN ST_Relate(
@@ -185,7 +234,9 @@ class AdministrativeRegionService:
                     )
                     ELSE FALSE
                 END AS overlaps_interior
+
             FROM checked
+
             CROSS JOIN target
             """
         )

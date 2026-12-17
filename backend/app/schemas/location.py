@@ -1,3 +1,4 @@
+
 """
 GeoFarmX location intelligence schemas.
 """
@@ -103,6 +104,38 @@ class AdministrativeDataset(BaseModel):
     )
 
 
+class AdministrativeLevelSource(BaseModel):
+    """Provenance of an identified administrative level."""
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+
+    admin_level: Literal[0, 1, 2]
+
+    dataset_id: UUID
+
+    source_id: UUID
+
+    boundary_id: UUID
+
+    feature_code: str
+
+    provider: str
+
+    dataset_name: str
+
+    version: str
+
+    license: str
+
+    source_url: str | None = None
+
+    sha256: str
+
+    is_synthetic: bool
+
+
 class AdministrativeContext(BaseModel):
     """Result of administrative region identification."""
 
@@ -122,6 +155,16 @@ class AdministrativeContext(BaseModel):
     method: Literal[
         "whole_field_coverage"
     ] = "whole_field_coverage"
+
+    resolved_level: Literal[0, 1, 2] | None = None
+
+    reason: str | None = None
+
+    level_sources: list[
+        AdministrativeLevelSource
+    ] = Field(
+        default_factory=list,
+    )
 
 
 class LocationResponse(BaseModel):
