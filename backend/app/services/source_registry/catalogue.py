@@ -193,36 +193,55 @@ def build_catalogue() -> tuple[SourceMetadata, ...]:
             "source_code": "sentinel2_l2a",
             "provider": "Copernicus / ESA",
             "dataset_name": "Sentinel-2 Level-2A",
+            "dataset_version": "sentinel-2-c1-l2a",
             "category": "satellite",
 
             "description": (
-                "Atmospherically corrected satellite "
-                "reflectance products."
+                "Sentinel-2 Collection 1 Level-2A "
+                "surface reflectance accessed through "
+                "Element 84 Earth Search."
             ),
 
             "coverage": {
                 "scope": "global",
                 "description": (
-                    "Coverage depends on satellite "
-                    "acquisitions and valid scenes."
+                    "Coverage depends on available "
+                    "satellite acquisitions and usable pixels."
                 ),
             },
 
             "evidence_type": "satellite_estimate",
 
             "variables": [
-                numeric_variable(
-                    "b04",
-                    "Red surface reflectance",
-                    "1",
-                    "Sentinel-2 B04 band.",
-                ),
-                numeric_variable(
-                    "b08",
-                    "Near-infrared surface reflectance",
-                    "1",
-                    "Sentinel-2 B08 band.",
-                ),
+                {
+                    "code": "b04",
+                    "name": "Red surface reflectance",
+                    "variable_type": "numeric",
+                    "unit": "1",
+                    "canonical_unit": "1",
+                    "description": "Sentinel-2 B04 reflectance.",
+                },
+                {
+                    "code": "b08",
+                    "name": "Near-infrared surface reflectance",
+                    "variable_type": "numeric",
+                    "unit": "1",
+                    "canonical_unit": "1",
+                    "description": "Sentinel-2 B08 reflectance.",
+                },
+                {
+                    "code": "ndvi",
+                    "name": "Normalized Difference Vegetation Index",
+                    "variable_type": "numeric",
+                    "unit": "1",
+                    "canonical_unit": "1",
+                    "evidence_type": "derived_indicator",
+                    "description": (
+                        "Derived from calibrated red and "
+                        "near-infrared surface reflectance "
+                        "after scene classification masking."
+                    ),
+                },
             ],
 
             "spatial_resolution": {
@@ -237,23 +256,22 @@ def build_catalogue() -> tuple[SourceMetadata, ...]:
             "access_method": "stac",
 
             "access_url": (
-                "https://stac.dataspace.copernicus.eu/v1"
-            ),
-
-            "documentation_url": (
-                "https://documentation.dataspace."
-                "copernicus.eu/APIs/STAC.html"
+                "https://earth-search.aws.element84.com/v1"
             ),
 
             "attribution": (
-                "Copernicus Sentinel data"
+                "Contains modified Copernicus Sentinel data [Year]"
             ),
 
             "limitations": [
+                "Collection 1 reflectance metadata must be respected.",
                 "Cloud and shadow screening is required.",
-                "Raw pixel scaling must be applied.",
+                "Scene classification has a native 20 m resolution.",
+                "Valid pixel thresholds must be satisfied.",
                 "STAC discovery does not guarantee asset access.",
+                "NDVI is not a direct field measurement.",
                 "NDVI is not a direct disease diagnosis.",
+                "NDVI alone cannot determine crop yield.",
             ],
         },
 

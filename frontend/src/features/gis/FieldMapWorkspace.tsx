@@ -1,3 +1,5 @@
+import { SatelliteIntelligencePanel } from "./SatelliteIntelligencePanel";
+
 import { SoilIntelligencePanel } from "./SoilIntelligencePanel";
 
 import { WeatherIntelligencePanel } from "./WeatherIntelligencePanel";
@@ -403,6 +405,19 @@ export function FieldMapWorkspace({
 
 
 
+
+
+      {/* Satellite Intelligence dashboard */}
+
+      {boundary && (
+        <SatelliteIntelligencePanel
+          key={`satellite-${farmId}-${field.id}-${boundary.id}-${boundary.version}`}
+          farmId={farmId}
+          fieldId={field.id}
+          boundaryId={boundary.id}
+          boundaryVersion={boundary.version}
+        />
+      )}
 
       {/* Geospatial measurement note */}
 

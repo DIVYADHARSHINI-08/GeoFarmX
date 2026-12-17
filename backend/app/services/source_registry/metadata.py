@@ -230,6 +230,14 @@ class VariableMetadata(RegistryModel):
         max_length=1000,
     )
 
+    canonical_unit: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=50,
+    )
+
+    evidence_type: EvidenceType | None = None
+
     @model_validator(mode="after")
     def validate_unit(self):
 
@@ -419,4 +427,4 @@ class SourceMetadata(RegistryModel):
                     "require an access URL."
                 )
 
-        return self 
+        return self

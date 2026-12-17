@@ -105,3 +105,13 @@ router.include_router(soil_intelligence_router)
 from app.api.v1.terrain_intelligence import router as terrain_intelligence_router
 
 router.include_router(terrain_intelligence_router)
+
+# Satellite Intelligence API registration
+
+from app.api.v1.satellite_intelligence import (
+    router as satellite_intelligence_router,
+)
+
+router.include_router(
+    satellite_intelligence_router
+)

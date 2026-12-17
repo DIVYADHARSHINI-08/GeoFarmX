@@ -264,14 +264,19 @@ def map_source_variables(
     metadata: SourceMetadata,
 ) -> list[dict]:
 
-    evidence_type = EVIDENCE_MAPPING.get(
-        metadata.evidence_type,
-        metadata.evidence_type.value,
-    )
-
     variables = []
 
     for variable in metadata.variables:
+
+        effective_evidence = (
+            variable.evidence_type
+            or metadata.evidence_type
+        )
+
+        evidence_type = EVIDENCE_MAPPING.get(
+            effective_evidence,
+            effective_evidence.value,
+        )
 
         if variable.variable_type == VariableType.BOOLEAN:
             raise SourceMappingError(
@@ -290,7 +295,7 @@ def map_source_variables(
             "display_name": variable.name,
             "provider_variable_name": None,
             "native_unit": variable.unit,
-            "canonical_unit": None,
+            "canonical_unit": variable.canonical_unit,
             "data_kind": variable.variable_type.value,
             "evidence_type": evidence_type,
             "description": variable.description,

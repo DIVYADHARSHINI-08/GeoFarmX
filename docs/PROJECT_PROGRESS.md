@@ -2321,3 +2321,114 @@ Satellite Intelligence:
 - Historical vegetation monitoring
 - Satellite data provenance and quality assessment
 
+## Satellite Intelligence and Historical NDVI
+
+### Implementation status
+
+Satellite Intelligence has been implemented and validated
+against real Sentinel-2 Collection 1 satellite observations.
+
+### Completed capabilities
+
+- Earth Search STAC satellite scene discovery.
+- Window-based native satellite raster retrieval.
+- Metadata-driven surface reflectance normalization.
+- Red and near-infrared raster alignment.
+- Scene classification masking.
+- Field polygon pixel selection.
+- NDVI calculation and statistical summaries.
+- Minimum valid pixel and coverage requirements.
+- Native raster and manifest checksum verification.
+- Persistent satellite acquisition history.
+- Authenticated satellite intelligence API.
+- Georeferenced NDVI PNG visualization.
+- Interactive satellite map presentation.
+- Historical NDVI time-series retrieval.
+- Chronological ordering and duplicate scene removal.
+- Missing observation preservation.
+- Historical NDVI chart and observation table.
+- Collection 1 Source Registry configuration.
+- Variable-level evidence classification.
+- Canonical unit mapping.
+
+### Live validation results
+
+Validation field area: approximately 121.0834 hectares.
+
+Satellite collection: sentinel-2-c1-l2a.
+
+Native reflectance resolution: 10 metres.
+
+Native scene classification resolution: 20 metres.
+
+February 21, 2025 observation:
+
+- Mean NDVI: 0.7383487347705412.
+- Median NDVI: 0.7850065859711199.
+- Selected pixels: 12134.
+- Valid pixels: 12114.
+- Valid pixel fraction: 0.9983517389154442.
+
+March 15, 2025 observation:
+
+- Mean NDVI: 0.7307443832448041.
+- Median NDVI: 0.7782090376338013.
+
+Historical dataset:
+
+- Total historical observations: 3.
+- Usable observations: 2.
+- Missing observations: 1.
+- Duplicate scenes removed: 0.
+- History truncated: No.
+
+### Source governance
+
+- Source code: sentinel2_l2a.
+- Provider: Copernicus / ESA.
+- Access provider: Element 84 Earth Search.
+- Dataset version: sentinel-2-c1-l2a.
+- NDVI evidence type: derived_indicator.
+- NDVI canonical unit: 1 (dimensionless).
+- Local source activation and licensing status preserved.
+- Fresh catalogue registrations remain disabled candidates.
+- Source activation requires separate documented review.
+- Production deployment approval is not implied.
+
+### Scientific limitations
+
+NDVI is a satellite-derived indicator, not a direct field
+measurement, disease diagnosis or crop yield prediction.
+
+Missing observations are not replaced with zero or
+interpolated as measured observations.
+
+The historical observations do not establish crop stress,
+phenological stage or long-term vegetation trends.
+
+### Software verification
+
+- Backend automated tests: 733 passed.
+- Frontend automated tests: 185 passed.
+- Combined automated tests: 918 passed.
+- Backend database integration tests: passed.
+- Live satellite acquisition: passed.
+- Live satellite persistence: passed.
+- Live satellite API: passed.
+- Live NDVI map API: passed.
+- Live historical NDVI API: passed.
+- Frontend production build: passed.
+- Frontend ESLint: passed.
+- Alembic schema consistency: passed.
+- Python dependency consistency: passed.
+- Git whitespace validation: passed.
+
+Three existing Starlette deprecation warnings remain
+non-blocking maintenance items.
+
+Final browser visual inspection remains to be recorded.
+
+### Next development milestone
+
+Water and Hydrology Intelligence, beginning with governed
+HydroBASINS source verification and watershed context.

@@ -1,0 +1,134 @@
+﻿.gf-ndvi-map-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gf-ndvi-map-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.gf-ndvi-map-heading h3 {
+  margin: 0;
+}
+
+.gf-ndvi-map-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.gf-ndvi-map-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--gf-text-secondary);
+}
+
+.gf-ndvi-map-toolbar button {
+  margin-left: auto;
+}
+
+.gf-ndvi-opacity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--gf-text-secondary);
+}
+
+.gf-ndvi-opacity input {
+  flex: 1 1 180px;
+  max-width: 320px;
+  accent-color: #4ab97a;
+}
+
+.gf-ndvi-map-container {
+  overflow: hidden;
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-md);
+  isolation: isolate;
+}
+
+.gf-ndvi-leaflet {
+  width: 100%;
+  height: 400px;
+  background: #d5ded4;
+}
+
+.gf-ndvi-image-overlay {
+  image-rendering: pixelated;
+}
+
+.gf-ndvi-map-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gf-ndvi-legend-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gf-ndvi-legend-entries {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.gf-ndvi-legend-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: center;
+  min-width: 0;
+}
+
+.gf-ndvi-legend-swatch {
+  height: 14px;
+  border-radius: 4px;
+}
+
+.gf-ndvi-legend-entry small {
+  font-size: 11px;
+  white-space: normal;
+}
+
+.gf-ndvi-map-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--gf-text-secondary);
+  font-size: 12px;
+}
+
+.gf-ndvi-map-attribution {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .gf-ndvi-leaflet {
+    height: 320px;
+  }
+
+  .gf-ndvi-map-toolbar button {
+    margin-left: 0;
+  }
+
+  .gf-ndvi-legend-entries {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .gf-ndvi-legend-entry small {
+    font-size: 10px;
+  }
+}

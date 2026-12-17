@@ -1,0 +1,346 @@
+﻿.gf-satellite-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  color: var(--gf-text);
+  background: var(--gf-surface);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-lg);
+}
+
+.gf-satellite-header,
+.gf-satellite-heading,
+.gf-satellite-status,
+.gf-satellite-coverage-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.gf-satellite-header,
+.gf-satellite-status,
+.gf-satellite-coverage-heading {
+  justify-content: space-between;
+}
+
+.gf-satellite-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--gf-primary);
+  background: rgba(34, 197, 94, 0.1);
+  border-radius: 12px;
+}
+
+.gf-satellite-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.gf-satellite-panel p,
+.gf-satellite-panel small {
+  color: var(--gf-text-secondary);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.gf-satellite-heading p,
+.gf-satellite-card p,
+.gf-satellite-warning p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.gf-satellite-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.gf-satellite-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.gf-satellite-controls input,
+.gf-satellite-controls select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  box-sizing: border-box;
+  color: var(--gf-text);
+  background: var(--gf-surface-raised);
+  border: 1px solid var(--gf-border);
+  border-radius: 8px;
+  font: inherit;
+  color-scheme: dark;
+}
+
+.gf-satellite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  color: var(--gf-text);
+  background: var(--gf-surface-raised);
+  border: 1px solid var(--gf-border);
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+
+.gf-satellite-primary {
+  color: #fff;
+  background: #287446;
+  border-color: #287446;
+}
+
+.gf-satellite-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gf-satellite-consent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gf-satellite-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1 1 260px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--gf-text-secondary);
+}
+
+.gf-satellite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 12px;
+}
+
+.gf-satellite-metric,
+.gf-satellite-card {
+  min-width: 0;
+  padding: 16px;
+  background: var(--gf-surface-raised);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-md);
+}
+
+.gf-satellite-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gf-satellite-metric span {
+  font-size: 13px;
+  color: var(--gf-text-secondary);
+}
+
+.gf-satellite-metric strong {
+  font-size: 23px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.gf-satellite-metric small {
+  font-size: 12px;
+}
+
+.gf-satellite-card h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.gf-satellite-card svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.gf-satellite-status,
+.gf-satellite-observation-date {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gf-satellite-observation-date {
+  color: var(--gf-text-secondary);
+}
+
+.gf-satellite-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(217, 145, 30, 0.35);
+  border-radius: 8px;
+  background: rgba(217, 145, 30, 0.08);
+  font-size: 13px;
+}
+
+.gf-satellite-warning svg {
+  flex-shrink: 0;
+  color: #c58a23;
+}
+
+.gf-satellite-coverage-heading {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.gf-satellite-coverage-bar {
+  height: 14px;
+  overflow: hidden;
+  background: var(--gf-surface);
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.gf-satellite-coverage-bar > div {
+  height: 100%;
+  background: #4ab97a;
+  border-radius: 8px;
+}
+
+.gf-satellite-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.gf-satellite-detail-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--gf-surface);
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.gf-satellite-detail-grid span {
+  font-size: 12px;
+  color: var(--gf-text-secondary);
+}
+
+.gf-satellite-detail-grid strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.gf-satellite-distribution {
+  margin: 24px 0 12px;
+}
+
+.gf-satellite-distribution-track {
+  position: relative;
+  height: 20px;
+  background: var(--gf-surface);
+  border-radius: 8px;
+  border: 1px solid var(--gf-border);
+}
+
+.gf-satellite-minmax {
+  position: absolute;
+  height: 100%;
+  background: #3a7454;
+  border-radius: 4px;
+}
+
+.gf-satellite-quantiles {
+  position: absolute;
+  top: 2px;
+  height: 16px;
+  background: #69d09a;
+  border-radius: 3px;
+}
+
+.gf-satellite-median-marker {
+  position: absolute;
+  top: -4px;
+  height: 28px;
+  width: 2px;
+  background: #f1cf75;
+}
+
+.gf-satellite-mean-marker {
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 34px;
+  background: #ffffff;
+}
+
+.gf-satellite-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  color: var(--gf-text-secondary);
+  font-size: 12px;
+}
+
+.gf-satellite-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 12px 0;
+  color: var(--gf-text-secondary);
+  font-size: 12px;
+}
+
+.gf-satellite-card details {
+  margin-top: 12px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.gf-satellite-card summary {
+  cursor: pointer;
+}
+
+.gf-satellite-provenance {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(0, 2fr);
+  gap: 12px;
+}
+
+.gf-satellite-provenance dt {
+  color: var(--gf-text-secondary);
+}
+
+.gf-satellite-provenance dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .gf-satellite-panel {
+    padding: 16px;
+  }
+
+  .gf-satellite-consent button {
+    width: 100%;
+  }
+
+  .gf-satellite-provenance {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
