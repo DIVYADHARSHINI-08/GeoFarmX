@@ -1,0 +1,592 @@
+from app.services.source_registry.metadata import (
+    SourceMetadata,
+)
+
+
+def numeric_variable(
+    code: str,
+    name: str,
+    unit: str,
+    description: str | None = None,
+) -> dict:
+
+    return {
+        "code": code,
+        "name": name,
+        "variable_type": "numeric",
+        "unit": unit,
+        "description": description,
+    }
+
+
+def categorical_variable(
+    code: str,
+    name: str,
+) -> dict:
+
+    return {
+        "code": code,
+        "name": name,
+        "variable_type": "categorical",
+    }
+
+
+def build_catalogue() -> tuple[SourceMetadata, ...]:
+
+    definitions = [
+
+        # =====================================
+        # 1. Open-Meteo Forecast
+        # =====================================
+
+        {
+            "source_code": "open_meteo_forecast",
+            "provider": "Open-Meteo",
+            "dataset_name": "Weather Forecast API",
+            "category": "weather",
+
+            "description": (
+                "Geographical weather forecast "
+                "and atmospheric variables."
+            ),
+
+            "coverage": {
+                "scope": "global",
+                "description": (
+                    "Global forecast coverage; "
+                    "resolution varies by model "
+                    "and requested location."
+                ),
+            },
+
+            "evidence_type": "model_prediction",
+
+            "variables": [
+                numeric_variable(
+                    "temperature_2m",
+                    "Air temperature at 2 metres",
+                    "degC",
+                ),
+                numeric_variable(
+                    "relative_humidity_2m",
+                    "Relative humidity",
+                    "%",
+                ),
+                numeric_variable(
+                    "precipitation",
+                    "Precipitation",
+                    "mm",
+                ),
+                numeric_variable(
+                    "wind_speed_10m",
+                    "Wind speed at 10 metres",
+                    "km/h",
+                ),
+            ],
+
+            "temporal_resolution": "hourly",
+
+            "access_method": "api",
+
+            "access_url": (
+                "https://api.open-meteo.com/v1/forecast"
+            ),
+
+            "documentation_url": (
+                "https://open-meteo.com/en/docs"
+            ),
+
+            "license_name": "CC BY 4.0",
+
+            "license_url": (
+                "https://creativecommons.org/licenses/by/4.0/"
+            ),
+
+            "attribution": "Weather data by Open-Meteo",
+
+            "limitations": [
+                "Forecast values are model predictions.",
+                "Native resolution varies by weather model.",
+                "Free API usage is subject to non-commercial terms.",
+            ],
+        },
+
+
+        # =====================================
+        # 2. ERA5-Land
+        # =====================================
+
+        {
+            "source_code": "era5_land_hourly",
+            "provider": "ECMWF / Copernicus",
+            "dataset_name": "ERA5-Land Hourly Data",
+            "category": "climate",
+
+            "description": (
+                "Historical land-surface "
+                "climate reanalysis."
+            ),
+
+            "coverage": {
+                "scope": "global",
+                "description": (
+                    "Global land-surface reanalysis."
+                ),
+            },
+
+            "evidence_type": "reanalysis",
+
+            "variables": [
+                numeric_variable(
+                    "temperature_2m",
+                    "Air temperature at 2 metres",
+                    "K",
+                ),
+                numeric_variable(
+                    "total_precipitation",
+                    "Total precipitation",
+                    "m",
+                ),
+                numeric_variable(
+                    "surface_solar_radiation_downwards",
+                    "Surface solar radiation",
+                    "J/m2",
+                ),
+            ],
+
+            "spatial_resolution": {
+                "value": 0.1,
+                "unit": "degree",
+            },
+
+            "temporal_resolution": "hourly",
+
+            "update_frequency": "daily",
+
+            "access_method": "api",
+
+            "documentation_url": (
+                "https://cds.climate.copernicus.eu/"
+                "datasets/reanalysis-era5-land"
+            ),
+
+            "license_name": "CC BY",
+
+            "attribution": (
+                "Copernicus Climate Change Service "
+                "and ECMWF"
+            ),
+
+            "limitations": [
+                "Reanalysis is not direct farm measurement.",
+                "CDS account and licence acceptance are required.",
+                "Accumulated variables require temporal processing.",
+            ],
+        },
+
+
+        # =====================================
+        # 3. Sentinel-2 Level-2A
+        # =====================================
+
+        {
+            "source_code": "sentinel2_l2a",
+            "provider": "Copernicus / ESA",
+            "dataset_name": "Sentinel-2 Level-2A",
+            "category": "satellite",
+
+            "description": (
+                "Atmospherically corrected satellite "
+                "reflectance products."
+            ),
+
+            "coverage": {
+                "scope": "global",
+                "description": (
+                    "Coverage depends on satellite "
+                    "acquisitions and valid scenes."
+                ),
+            },
+
+            "evidence_type": "satellite_estimate",
+
+            "variables": [
+                numeric_variable(
+                    "b04",
+                    "Red surface reflectance",
+                    "1",
+                    "Sentinel-2 B04 band.",
+                ),
+                numeric_variable(
+                    "b08",
+                    "Near-infrared surface reflectance",
+                    "1",
+                    "Sentinel-2 B08 band.",
+                ),
+            ],
+
+            "spatial_resolution": {
+                "value": 10,
+                "unit": "m",
+            },
+
+            "temporal_resolution": (
+                "Satellite acquisition dependent"
+            ),
+
+            "access_method": "stac",
+
+            "access_url": (
+                "https://stac.dataspace.copernicus.eu/v1"
+            ),
+
+            "documentation_url": (
+                "https://documentation.dataspace."
+                "copernicus.eu/APIs/STAC.html"
+            ),
+
+            "attribution": (
+                "Copernicus Sentinel data"
+            ),
+
+            "limitations": [
+                "Cloud and shadow screening is required.",
+                "Raw pixel scaling must be applied.",
+                "STAC discovery does not guarantee asset access.",
+                "NDVI is not a direct disease diagnosis.",
+            ],
+        },
+
+
+        # =====================================
+        # 4. ISRIC SoilGrids
+        # =====================================
+
+        {
+            "source_code": "soilgrids_global",
+            "provider": "ISRIC World Soil Information",
+            "dataset_name": "SoilGrids",
+            "category": "soil",
+
+            "description": (
+                "Global model-derived soil property "
+                "prediction maps."
+            ),
+
+            "coverage": {
+                "scope": "global",
+            },
+
+            "evidence_type": "model_prediction",
+
+            "variables": [
+                numeric_variable(
+                    "phh2o",
+                    "Soil pH in water",
+                    "pH x 10",
+                    "Raw mapped SoilGrids units.",
+                ),
+                numeric_variable(
+                    "soc",
+                    "Soil organic carbon content",
+                    "dg/kg",
+                ),
+                numeric_variable(
+                    "clay",
+                    "Clay content",
+                    "g/kg",
+                ),
+                numeric_variable(
+                    "sand",
+                    "Sand content",
+                    "g/kg",
+                ),
+                numeric_variable(
+                    "silt",
+                    "Silt content",
+                    "g/kg",
+                ),
+                numeric_variable(
+                    "nitrogen",
+                    "Total soil nitrogen",
+                    "cg/kg",
+                ),
+            ],
+
+            "spatial_resolution": {
+                "value": 250,
+                "unit": "m",
+            },
+
+            "access_method": "download",
+
+            "access_url": (
+                "https://files.isric.org/"
+                "soilgrids/latest/data/"
+            ),
+
+            "documentation_url": (
+                "https://docs.isric.org/"
+                "globaldata/soilgrids/"
+            ),
+
+            "license_name": "CC BY 4.0",
+
+            "license_url": (
+                "https://creativecommons.org/licenses/by/4.0/"
+            ),
+
+            "attribution": "ISRIC SoilGrids",
+
+            "limitations": [
+                "Use as coarse regional soil context only.",
+                "Not a substitute for farm-level soil testing.",
+                "Depth and prediction quantile must be recorded.",
+                "Raw mapped units require normalization.",
+                "Total nitrogen is not plant-available nitrogen.",
+            ],
+        },
+
+
+        # =====================================
+        # 5. Copernicus DEM
+        # =====================================
+
+        {
+            "source_code": "copernicus_dem_glo30",
+            "provider": "Copernicus",
+            "dataset_name": "Copernicus DEM GLO-30",
+            "category": "terrain",
+
+            "description": (
+                "Digital surface elevation model."
+            ),
+
+            "coverage": {
+                "scope": "global",
+                "description": (
+                    "Public tile availability "
+                    "must be verified."
+                ),
+            },
+
+            "evidence_type": "derived_indicator",
+
+            "variables": [
+                numeric_variable(
+                    "elevation",
+                    "Surface elevation",
+                    "m",
+                ),
+            ],
+
+            "spatial_resolution": {
+                "value": 30,
+                "unit": "m",
+            },
+
+            "temporal_resolution": "static",
+
+            "access_method": "download",
+
+            "documentation_url": (
+                "https://documentation.dataspace."
+                "copernicus.eu/Data/Others/CCM.html"
+            ),
+
+            "limitations": [
+                "Digital surface model, not bare-earth survey.",
+                "Access restrictions must be checked.",
+                "Slope must be derived during processing.",
+                "Resolution does not imply survey accuracy.",
+            ],
+        },
+
+
+        # =====================================
+        # 6. HydroBASINS
+        # =====================================
+
+        {
+            "source_code": "hydrobasins_global",
+            "provider": "HydroSHEDS",
+            "dataset_name": "HydroBASINS",
+            "category": "water",
+
+            "description": (
+                "Hierarchical river sub-basin "
+                "boundary polygons."
+            ),
+
+            "coverage": {
+                "scope": "global",
+            },
+
+            "evidence_type": "derived_indicator",
+
+            "variables": [
+                categorical_variable(
+                    "basin_id",
+                    "Hydrological basin identifier",
+                ),
+            ],
+
+            "access_method": "download",
+
+            "documentation_url": (
+                "https://www.hydrosheds.org/"
+                "products/hydrobasins"
+            ),
+
+            "limitations": [
+                "Basin polygons do not measure field water availability.",
+                "A basin hierarchy level must be selected.",
+                "Dataset version must be recorded during acquisition.",
+            ],
+        },
+
+
+        # =====================================
+        # 7. FAO GAEZ v5
+        # =====================================
+
+        {
+            "source_code": "fao_gaez_v5",
+            "provider": "FAO / IIASA",
+            "dataset_name": "Global Agro-Ecological Zones",
+            "dataset_version": "5",
+            "category": "crop",
+
+            "description": (
+                "Model-based crop suitability "
+                "and agricultural productivity context."
+            ),
+
+            "coverage": {
+                "scope": "global",
+            },
+
+            "evidence_type": "model_prediction",
+
+            "variables": [
+                categorical_variable(
+                    "suitability_class",
+                    "Crop suitability class",
+                ),
+            ],
+
+            "access_method": "download",
+
+            "documentation_url": (
+                "https://data.fao.org/catalog/dataset/"
+                "gaez-v5-master-config"
+            ),
+
+            "limitations": [
+                "Crop and management scenarios must be specified.",
+                "Not a direct measurement of farm yield.",
+                "Layer-specific resolution and terms require review.",
+            ],
+        },
+
+
+        # =====================================
+        # 8. India administrative boundaries
+        # =====================================
+
+        {
+            "source_code": "geoboundaries_india",
+            "provider": "geoBoundaries",
+            "dataset_name": (
+                "gbOpen India Administrative Boundaries"
+            ),
+            "category": "administrative",
+
+            "description": (
+                "Candidate administrative boundary "
+                "dataset for the India prototype."
+            ),
+
+            "coverage": {
+                "scope": "country",
+                "country_codes": ["IN"],
+            },
+
+            "evidence_type": "administrative_record",
+
+            "variables": [
+                categorical_variable(
+                    "administrative_name",
+                    "Administrative region name",
+                ),
+            ],
+
+            "access_method": "api",
+
+            "access_url": (
+                "https://www.geoboundaries.org/"
+                "api/current/gbOpen/"
+            ),
+
+            "documentation_url": (
+                "https://www.geoboundaries.org/api"
+            ),
+
+            "limitations": [
+                "Administrative levels require validation.",
+                "Boundary interpretation is not legally authoritative.",
+                "Pin the downloaded release for reproducibility.",
+                "Provider API uses ISO-3 country identifiers.",
+            ],
+        },
+
+
+        # =====================================
+        # 9. India Soil Health Card
+        # =====================================
+
+        {
+            "source_code": "india_soil_health_card",
+            "provider": "Government of India",
+            "dataset_name": "Soil Health Card",
+            "category": "soil",
+
+            "description": (
+                "Authorized farmer-provided "
+                "soil laboratory report information."
+            ),
+
+            "coverage": {
+                "scope": "country",
+                "country_codes": ["IN"],
+            },
+
+            "evidence_type": "user_provided",
+
+            "variables": [
+                numeric_variable(
+                    "soil_ph",
+                    "Measured soil pH",
+                    "1",
+                ),
+            ],
+
+            "access_method": "manual",
+
+            "documentation_url": (
+                "https://soilhealth.dac.gov.in/"
+            ),
+
+            "limitations": [
+                "Farmer authorization is required.",
+                "No automated access to private records.",
+                "Original report and sample date must be retained.",
+                "Additional variables require unit verification.",
+            ],
+        },
+    ]
+
+    return tuple(
+        SourceMetadata.model_validate(definition)
+        for definition in definitions
+    )

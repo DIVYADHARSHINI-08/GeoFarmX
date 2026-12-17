@@ -1735,3 +1735,45 @@ Limitations:
 
 Next Task:
 Task 6.3 - Global and Regional Dataset Catalogue.
+
+### Task 6.3 - Global and Regional Dataset Catalogue
+
+Status: Completed
+
+Implemented:
+- Initial catalogue of nine real dataset candidates.
+- Eight environmental and geographical source categories.
+- Global baseline dataset registration.
+- India-specific source registration.
+- Scientific variable metadata registration.
+- Official provider documentation references.
+- Dataset access method classification.
+- Repeatable catalogue seeding command.
+- Dry-run catalogue validation.
+- Duplicate source prevention.
+- Persistent PostgreSQL catalogue storage.
+- Disabled initial source registration.
+
+Testing:
+- 10 catalogue validation unit tests.
+- 42 combined Source Registry tests.
+- First-time catalogue registration verification.
+- Repeated seeding verification.
+- PostgreSQL metadata inspection.
+
+Technical Decisions:
+- Real providers initially registered as candidates.
+- External access and licensing verification required.
+- Dataset metadata and data acquisition are separated.
+- Native scientific units preserved.
+- Coarse regional datasets are not field measurements.
+
+Limitations:
+- Full external acquisition pipelines are pending.
+- Real provider activation is pending.
+- Administrative boundary import is pending.
+- Dataset suitability ranking is pending.
+- Pilot agricultural region is not finalized.
+
+Next Task:
+Task 6.4 - Administrative Boundary Dataset Integration.
