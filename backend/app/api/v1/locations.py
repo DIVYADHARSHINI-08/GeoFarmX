@@ -87,3 +87,16 @@ def get_field_location(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Administrative data is temporarily unavailable.",
         ) from None
+
+
+from app.api.v1.source_intelligence import (
+    router as source_intelligence_router,
+)
+
+router.include_router(
+    source_intelligence_router
+)
+
+from app.api.v1.soil_intelligence import router as soil_intelligence_router
+
+router.include_router(soil_intelligence_router)

@@ -1,3 +1,7 @@
+import { SoilIntelligencePanel } from "./SoilIntelligencePanel";
+
+import { WeatherIntelligencePanel } from "./WeatherIntelligencePanel";
+
 import {
   useEffect,
   useMemo,
@@ -358,6 +362,31 @@ export function FieldMapWorkspace({
     boundaryVersion={boundary.version}
   />
 )}
+
+      {/* Weather Intelligence */}
+
+      {boundary && (
+        <WeatherIntelligencePanel
+          key={`${farmId}-${field.id}-${boundary.id}-${boundary.version}`}
+          farmId={farmId}
+          fieldId={field.id}
+          boundaryId={boundary.id}
+          boundaryVersion={boundary.version}
+        />
+      )}
+
+{boundary && (
+  <SoilIntelligencePanel
+    key={`${farmId}-${field.id}-${boundary.id}-${boundary.version}`}
+    farmId={farmId}
+    fieldId={field.id}
+    boundaryId={boundary.id}
+    boundaryVersion={boundary.version}
+  />
+)}
+
+
+
 
       {/* Geospatial measurement note */}
 

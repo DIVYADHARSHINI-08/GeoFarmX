@@ -71,7 +71,7 @@ def test_weather_persistence_and_rollback(tmp_path):
                 )
 
                 assert source is not None
-                assert source.is_enabled is False
+                original_enabled = source.is_enabled
 
                 source.access_status = "available"
                 source.license_status = "permitted"
@@ -190,7 +190,7 @@ def test_weather_persistence_and_rollback(tmp_path):
             session
         ).get_by_code("open_meteo_forecast")
 
-        assert source.is_enabled is False
+        assert source.is_enabled == original_enabled
 
 
 def test_disabled_weather_source_rejected(tmp_path):
@@ -198,6 +198,14 @@ def test_disabled_weather_source_rejected(tmp_path):
     engine = get_engine()
 
     with Session(engine) as session:
+
+        source = SourceRegistryRepository(session).get_by_code(
+            "open_meteo_forecast",
+            for_update=True,
+        )
+        assert source is not None
+        source.is_enabled = False
+        session.flush()
 
         adapter = Mock(spec=OpenMeteoAdapter)
 

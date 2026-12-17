@@ -1,0 +1,242 @@
+﻿.gf-soil-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  color: var(--gf-text);
+  background: var(--gf-surface);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-lg);
+}
+
+.gf-soil-header,
+.gf-soil-heading,
+.gf-soil-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gf-soil-header,
+.gf-soil-status {
+  justify-content: space-between;
+}
+
+.gf-soil-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--gf-primary);
+  background: rgba(34, 197, 94, 0.1);
+  border-radius: 12px;
+}
+
+.gf-soil-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.gf-soil-panel p,
+.gf-soil-panel small {
+  color: var(--gf-text-secondary);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.gf-soil-heading p,
+.gf-soil-card p,
+.gf-soil-warning p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.gf-soil-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.gf-soil-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.gf-soil-controls select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  color: var(--gf-text);
+  background: var(--gf-surface-raised);
+  border: 1px solid var(--gf-border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.gf-soil-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  color: var(--gf-text);
+  border: 1px solid var(--gf-border);
+  background: var(--gf-surface-raised);
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+
+.gf-soil-primary {
+  color: #fff;
+  background: #287446;
+  border-color: #287446;
+}
+
+.gf-soil-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gf-soil-consent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gf-soil-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1 1 260px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--gf-text-secondary);
+}
+
+.gf-soil-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 12px;
+}
+
+.gf-soil-metric,
+.gf-soil-card {
+  padding: 16px;
+  min-width: 0;
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-md);
+  background: var(--gf-surface-raised);
+}
+
+.gf-soil-metric {
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+}
+
+.gf-soil-metric span {
+  font-size: 13px;
+  color: var(--gf-text-secondary);
+}
+
+.gf-soil-metric strong {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.gf-soil-metric small {
+  font-size: 12px;
+}
+
+.gf-soil-card h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.gf-soil-card svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.gf-soil-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(217, 145, 30, 0.35);
+  border-radius: 8px;
+  background: rgba(217, 145, 30, 0.08);
+}
+
+.gf-soil-warning svg {
+  flex-shrink: 0;
+  color: #c58a23;
+}
+
+.gf-soil-status {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gf-soil-texture {
+  display: flex;
+  height: 20px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.gf-soil-texture > div {
+  flex-basis: 0;
+  min-width: 0;
+}
+
+.gf-soil-texture-sand {
+  background: #d9b76e;
+}
+
+.gf-soil-texture-silt {
+  background: #89a886;
+}
+
+.gf-soil-texture-clay {
+  background: #a86c52;
+}
+
+.gf-soil-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.gf-soil-card details {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.gf-soil-card summary {
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .gf-soil-panel {
+    padding: 16px;
+  }
+
+  .gf-soil-consent button {
+    width: 100%;
+  }
+}

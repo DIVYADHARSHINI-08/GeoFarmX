@@ -2107,3 +2107,54 @@ Limitations:
 - Production field-authorized API integration
   remains pending.
 - Additional environmental providers are pending.
+## Step 6.15 - Soil Intelligence Frontend Integration
+
+Status: Implementation completed.
+
+Completed functionality:
+
+- Authenticated Source Intelligence API integration.
+- Weather Intelligence frontend dashboard.
+- SoilGrids WCS acquisition for six soil properties.
+- Support for six soil depth intervals.
+- Original raster storage with SHA256 verification.
+- Soil acquisition and environmental observation persistence.
+- Prediction quantile and source provenance preservation.
+- Mean-based soil texture composition validation.
+- Conservative detection of suspicious all-zero soil predictions.
+- Reclassification of unavailable predictions without fabricating values.
+- Field-specific Soil Intelligence frontend integration.
+- Soil acquisition history and coordinate-sharing consent.
+- Soil quality indicators, uncertainty information and model limitations.
+
+Validation evidence:
+
+- 538 backend tests passed.
+- 121 frontend tests passed; one skipped.
+- 659 combined tests passed.
+- Zero reported test failures.
+- Three backend dependency deprecation warnings.
+- TypeScript compilation passed.
+- Vite production build passed.
+- ESLint validation passed.
+- Alembic reported no new upgrade operations.
+- Live SoilGrids API acquisition verified.
+- Six environmental observation records stored.
+- All 21 original raster checksums verified.
+- Historical unavailable-data handling displayed correctly in the GIS dashboard.
+
+Scientific limitations:
+
+- SoilGrids predictions are model-derived 250 m grid-cell estimates,
+  not laboratory measurements or whole-field averages.
+- Suspicious all-zero predictions are conservatively classified as unavailable.
+- The selected test field currently has no usable SoilGrids predictions.
+- Valid soil predictions must be demonstrated on an additional covered
+  field during subsequent end-to-end evaluation.
+- Soil predictions must not be used as direct fertilizer recommendations.
+- NWIC administrative datasets remain subject to production activation approval.
+
+Next milestone:
+
+Step 6.16 - Terrain Intelligence Engine.
+
