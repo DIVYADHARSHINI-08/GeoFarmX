@@ -1804,3 +1804,40 @@ Pending Subtasks:
 - Database-backed hierarchical resolver.
 - Location Intelligence API integration.
 - Frontend administrative context verification.
+
+### Task 6.4B - Administrative Dataset Validation and Preparation
+
+Technical Status: COMPLETED
+Production Activation: NOT APPROVED
+
+Selected Data:
+- ADM0: Derived NWIC administrative coverage.
+- ADM1: NWIC / Survey of India state boundaries.
+- ADM2: NWIC / Survey of India district-level boundaries.
+
+Results:
+- ADM0 features: 1
+- ADM1 features: 36
+- ADM2 features: 733
+- Total exported features: 770
+- Geometry repairs: 14
+- Restricted classification features: 2
+- Target CRS: EPSG:4326
+- State-district high consistency: 100%
+- Derived ADM0/reference intersection over union: 99.63139572%
+- Reported excess state area: 0%
+- Maximum reported excess district area: 0%
+
+Data Governance:
+- Original datasets preserved without modification.
+- SHA-256 checksums generated.
+- Source properties and administrative identifiers preserved.
+- Geometry repairs documented.
+- Derived ADM0 represents administrative coverage,
+  not an independently verified official national boundary.
+- Current reference-year completeness is not established.
+- Dataset-specific reuse approval remains pending.
+- Production activation remains disabled.
+
+Next:
+Task 6.4D - Administrative Dataset Importer.
