@@ -194,7 +194,7 @@ def test_real_registry_repository():
             )
 
 
-def test_real_nwic_source_remains_excluded():
+def test_disabled_nwic_source_remains_excluded():
 
     engine = get_engine()
 
@@ -209,6 +209,13 @@ def test_real_nwic_source_remains_excluded():
         )
 
         assert source is not None
+
+        # Simulate a disabled source within this
+        # uncommitted session only.
+
+        source.is_enabled = False
+
+        session.flush()
 
         assert source.is_enabled is False
 
@@ -249,6 +256,10 @@ def test_real_nwic_source_remains_excluded():
             != "nwic_india_administrative"
             for result in response.eligible_sources
         )
+
+        # Restore the real source state.
+
+        session.rollback()
 
 
 def test_transactional_discovery_and_isolation():

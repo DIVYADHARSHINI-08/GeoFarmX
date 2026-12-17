@@ -182,7 +182,37 @@ def make_feature(
 def synthetic_bundle(
     tmp_path,
     monkeypatch,
+    db_connection,
 ):
+
+    # Reproduce the original candidate-import state
+    # exclusively inside the rollback transaction.
+
+    db_connection.execute(
+        text("""
+            UPDATE administrative_boundary_datasets
+
+            SET is_active = FALSE
+
+            WHERE country_code = 'IN'
+              AND is_active
+        """)
+    )
+
+    result = db_connection.execute(
+        text("""
+            UPDATE data_sources
+
+            SET is_enabled = FALSE,
+                access_status = 'unknown',
+                license_status = 'unknown',
+                license_checked_at = NULL
+
+            WHERE code = 'nwic_india_administrative'
+        """)
+    )
+
+    assert result.rowcount == 1
 
     version = f"qa_{uuid4().hex}"
 
@@ -553,7 +583,35 @@ def test_unlicensed_dataset_cannot_activate(
         bundle,
     )
 
-    with pytest.raises(IntegrityError):
+    candidate = db_connection.execute(
+        text("""
+            UPDATE administrative_boundary_datasets
+
+            SET validation_status = 'validated'
+
+            WHERE bundle_version = :version
+              AND admin_level = 0
+
+            RETURNING
+                license_status,
+                license_checked_at,
+                actual_feature_count,
+                expected_feature_count
+        """),
+        {
+            "version": bundle.manifest["bundle_version"]
+        },
+    ).mappings().one()
+
+    assert candidate["license_status"] == "unknown"
+    assert candidate["license_checked_at"] is None
+
+    assert (
+        candidate["actual_feature_count"]
+        == candidate["expected_feature_count"]
+    )
+
+    with pytest.raises(IntegrityError) as error:
 
         with db_connection.begin_nested():
 
@@ -573,6 +631,11 @@ def test_unlicensed_dataset_cannot_activate(
                     ]
                 },
             )
+
+    constraint = error.value.orig.diag.constraint_name
+
+    assert constraint is not None
+    assert constraint.endswith("active_approved")
 
     active_count = db_connection.scalar(
         text("""
@@ -634,15 +697,42 @@ def test_real_nwic_validation_governance(
         for row in rows
     ] == [1, 36, 733]
 
+    activation_states = {
+        row["is_active"]
+        for row in rows
+    }
+
+    assert len(activation_states) == 1
+
     for row in rows:
 
         assert row["validation_status"] == "validated"
 
-        assert row["license_status"] == "unknown"
+        if row["is_active"]:
 
-        assert row["is_active"] is False
+            assert row["license_status"] == "permitted"
 
-        assert row["is_enabled"] is False
+            assert row["is_enabled"] is True
+
+            assert row["provenance"]["is_synthetic"] is False
+
+            assert row["provenance"].get("local_use_review")
+
+        else:
+
+            assert row["license_status"] == "unknown"
+
+            assert row["is_enabled"] is False
+
+        assert (
+            row["provenance"]["production_activation_approved"]
+            is False
+        )
+
+        assert (
+            row["provenance"]["manifest"]["license_status"]
+            == "unknown"
+        )
 
         evidence = row["provenance"][
             "spatial_validation"

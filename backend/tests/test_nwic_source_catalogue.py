@@ -95,7 +95,18 @@ def test_nwic_registered_source():
 
         assert source.access_method == "download"
 
-        assert source.is_enabled is False
+        # A registered source may remain inactive or
+        # be enabled following documented verification.
+
+        if source.is_enabled:
+
+            assert source.access_status == "available"
+
+            assert source.license_status == "permitted"
+
+            assert source.license_identifier
+
+            assert source.license_checked_at is not None
 
 
 @pytest.mark.skipif(

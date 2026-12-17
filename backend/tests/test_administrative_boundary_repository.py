@@ -120,11 +120,9 @@ def database_session():
 
     with engine.connect() as connection:
 
-        with connection.begin():
+        transaction = connection.begin()
 
-            connection.execute(
-                text("SET TRANSACTION READ ONLY")
-            )
+        try:
 
             assert connection.scalar(
                 text("SELECT current_database()")
@@ -135,15 +133,36 @@ def database_session():
             ) == "geofarmx_app"
 
             with Session(
-                bind=connection
+                bind=connection,
+                join_transaction_mode="create_savepoint",
             ) as session:
 
                 yield session
+
+        finally:
+
+            if transaction.is_active:
+                transaction.rollback()
 
 
 def test_inactive_nwic_datasets_excluded(
     database_session,
 ):
+
+    # Create the inactive scenario inside an isolated
+    # transaction without changing persistent activation.
+
+    database_session.execute(
+        text("""
+            UPDATE administrative_boundary_datasets
+
+            SET is_active = FALSE
+
+            WHERE country_code = 'IN'
+              AND bundle_version = 'nwic_validation_v1'
+              AND is_active
+        """)
+    )
 
     stored_count = (
         database_session.execute(

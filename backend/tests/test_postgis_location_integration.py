@@ -5,7 +5,9 @@ GeoFarmX database-backed Location Intelligence tests.
 Uses synthetic administrative geometries within
 rollback transactions.
 
-Real NWIC datasets are never activated or modified.
+Real administrative datasets are temporarily excluded
+inside rollback transactions. Persistent activation
+and original administrative geometries are preserved.
 """
 
 import hashlib
@@ -383,6 +385,21 @@ def environment():
                 .on_conflict_do_nothing(
                     index_elements=[Role.code]
                 )
+            )
+
+            # Isolate synthetic administrative lookups from
+            # existing real and synthetic active datasets.
+            # This update is confined to the outer transaction
+            # and is rolled back during fixture teardown.
+
+            connection.execute(
+                text("""
+                    UPDATE administrative_boundary_datasets
+
+                    SET is_active = FALSE
+
+                    WHERE is_active = TRUE
+                """)
             )
 
             dataset_ids = create_synthetic_datasets(

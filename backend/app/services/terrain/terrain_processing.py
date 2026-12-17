@@ -13,7 +13,7 @@ from pyproj import Geod
 
 from shapely import contains_xy, prepare
 from shapely.geometry import shape
-from shapely.ops import transform as transform_geometry
+from shapely import transform as transform_geometry
 
 
 PROCESSING_VERSION = "terrain_metrics_v2"
@@ -339,9 +339,19 @@ def strict_pixel_center_mask(
             ),
         )
 
+    def to_grid_coordinates(coordinates):
+
+        return np.column_stack(
+            to_grid(
+                coordinates[:, 0],
+                coordinates[:, 1],
+            )
+        )
+
     grid_field = transform_geometry(
-        to_grid,
         field,
+        to_grid_coordinates,
+        include_z=False,
     )
 
     if (
