@@ -2018,4 +2018,35 @@ Production activation remains pending licensing approval.
 Unapproved datasets remain inactive and are excluded
 from production administrative resolution.
 
+### 6.5 - Global-to-Local Source Discovery Engine
 
+Status: Completed.
+
+Implemented:
+
+- Source Discovery request and response schemas.
+- Geographic coverage matching.
+- Agricultural variable matching.
+- Dataset eligibility and governance filtering.
+- Explainable dataset exclusion reasons.
+- Source Discovery orchestration service.
+- PostgreSQL registry integration.
+- Transactional integration tests.
+- Source Discovery technical documentation.
+
+Verification:
+
+- 83 discovery-specific tests.
+- Database migration consistency.
+- Synthetic integration test isolation.
+- No persistent synthetic discovery sources.
+
+Limitations:
+
+- Regional coverage requires additional evidence.
+- External provider availability is not guaranteed
+  by registry metadata.
+- Source ranking and data acquisition are pending.
+- Field-authorized API integration is pending.
+
+Production licensing approval for NWIC remains pending.

@@ -175,3 +175,35 @@ class SourceRegistryRepository:
         self.session.flush()
 
         return source
+
+
+    def list_sources_with_variables(
+        self,
+    ) -> list[DataSource]:
+        '''
+        Retrieve registered sources together
+        with their source variables.
+
+        Disabled sources remain included so
+        discovery can document exclusion reasons.
+        '''
+
+        from sqlalchemy.orm import joinedload
+
+        statement = (
+            select(DataSource)
+            .options(
+                joinedload(DataSource.variables)
+            )
+            .order_by(
+                DataSource.priority.asc(),
+                DataSource.code.asc(),
+            )
+        )
+
+        return list(
+            self.session.scalars(
+                statement
+            ).unique().all()
+        )
+
