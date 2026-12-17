@@ -1644,3 +1644,46 @@ Milestone: v0.5.0-frontend
 
 Next Phase:
 Phase 6 - Source Registry and Data Acquisition Infrastructure.
+
+## Phase 6 - Source Registry and Data Acquisition Infrastructure
+
+### Task 6.1 - Source Registry Foundation and Metadata Validation
+
+Status: Completed
+
+Implemented:
+- Standardized environmental source metadata models.
+- Source category classification.
+- Geographic coverage validation.
+- Spatial extent validation.
+- Variable and unit validation.
+- Native spatial resolution metadata.
+- Evidence type classification.
+- Access method classification.
+- Access verification status.
+- Licence metadata validation.
+- Dataset lifecycle status.
+- Source activation prerequisites.
+- Source metadata serialization.
+
+Testing:
+- 16 automated metadata validation unit tests.
+- Backend regression testing.
+- Source Registry package import verification.
+
+Technical Decisions:
+- Pydantic-based metadata validation.
+- Global, country and regional coverage support.
+- Explicit distinction between scientific evidence types.
+- Candidate sources require verification before activation.
+- No external API requests during metadata validation.
+- No database schema modifications during Task 6.1.
+
+Limitations:
+- Real data providers have not yet been verified.
+- Persistent database integration is pending.
+- Detailed spatial coverage matching is pending.
+- Source-selection algorithms are pending.
+
+Next Task:
+Task 6.2 - Registry Database and Repository Integration.
