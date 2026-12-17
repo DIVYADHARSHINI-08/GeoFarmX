@@ -24,10 +24,19 @@ export interface FieldBoundary {
   id: string;
   field_id: string;
   version: number;
+
   area_m2: number | string;
   area_hectares: number | string;
   area_acres: number | string;
+
   srid: number;
+
+  geometry?: unknown;
+
+  centroid?: {
+    longitude: number;
+    latitude: number;
+  };
 }
 
 const FIELD_PAGINATION:

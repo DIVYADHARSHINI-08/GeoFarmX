@@ -1,0 +1,169 @@
+.gf-app .gf-gis-page,
+.gf-app .gf-gis-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.gf-app .gf-gis-page {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.gf-app .gf-gis-field-heading,
+.gf-app .gf-gis-map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.gf-app .gf-gis-field-heading h2 {
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+
+.gf-app .gf-gis-field-heading p,
+.gf-app .gf-gis-map-toolbar p {
+  color: var(--gf-text-secondary);
+  font-size: 13px;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.gf-app .gf-gis-map-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--gf-surface);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-lg);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.gf-app .gf-gis-map-toolbar {
+  padding: 20px;
+}
+
+.gf-app .gf-gis-map-toolbar h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.gf-app .gf-gis-map {
+  width: 100%;
+  height: 560px;
+  min-height: 340px;
+  z-index: 0;
+  background: #dce5da;
+}
+
+.gf-app .leaflet-container {
+  font-family: inherit;
+}
+
+.gf-app .leaflet-control-attribution a {
+  color: #006b9c;
+}
+
+.gf-app .gf-gis-coordinate-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 20px;
+  color: var(--gf-text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  background: var(--gf-bg-secondary);
+  border-top: 1px solid var(--gf-border);
+}
+
+.gf-app .gf-gis-map-note {
+  padding: 12px 20px;
+  color: var(--gf-text-muted);
+  font-size: 11px;
+}
+
+.gf-app .gf-gis-map-note a {
+  color: var(--gf-primary);
+}
+
+.gf-app .gf-gis-metrics {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.gf-app .gf-gis-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px;
+  background: var(--gf-surface);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-lg);
+}
+
+.gf-app .gf-gis-metric svg {
+  color: var(--gf-primary);
+}
+
+.gf-app .gf-gis-metric > span {
+  font-size: 13px;
+  color: var(--gf-text-secondary);
+}
+
+.gf-app .gf-gis-metric strong {
+  font-size: 24px;
+  color: var(--gf-text);
+}
+
+.gf-app .gf-gis-message,
+.gf-app .gf-gis-warning {
+  padding: 16px;
+  border-radius: var(--gf-radius-md);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gf-app .gf-gis-message {
+  background: var(--gf-surface);
+  border: 1px solid var(--gf-border);
+  color: var(--gf-text-secondary);
+}
+
+.gf-app .gf-gis-warning {
+  background: rgba(234, 179, 8, 0.08);
+  color: var(--gf-warning);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+@media (max-width: 768px) {
+  .gf-app .gf-gis-map {
+    height: 420px;
+  }
+
+  .gf-app .gf-gis-metrics {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .gf-app .gf-gis-map {
+    height: 380px;
+  }
+
+  .gf-app .gf-gis-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .gf-app .gf-gis-coordinate-bar {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

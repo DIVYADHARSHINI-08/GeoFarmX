@@ -4,6 +4,8 @@ import {
   useState,
 } from "react";
 
+import { Link } from "react-router";
+
 import {
   Layers,
   Plus,
@@ -508,6 +510,14 @@ export function FieldWorkspace({
                     </div>
 
                     <div className="gf-farm-card-actions">
+                        {field.is_active && !busy && !actionOpen && (
+  <Link
+    to={`/map?farmId=${encodeURIComponent(farmId)}&fieldId=${encodeURIComponent(field.id)}`}
+    className="gf-fields-link"
+  >
+    Open GIS
+  </Link>
+)}
                       <Button
                         variant="secondary"
                         size="sm"
