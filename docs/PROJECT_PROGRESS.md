@@ -1973,3 +1973,49 @@ licensing verification and governed activation.
 ### Next Development Task
 
 Phase 6.4F — Frontend Location Intelligence integration.
+
+### 6.4F - Location Intelligence Frontend Integration
+
+Status: Implementation completed and verified.
+
+#### Implemented Features
+
+- Database-backed Location Intelligence API integration.
+- Administrative hierarchy display for ADM0, ADM1 and ADM2.
+- Complete and partial administrative resolution.
+- Administrative ambiguity and unresolved status handling.
+- Per-level dataset provenance.
+- Provider, dataset version and licence information.
+- Dataset and boundary identifiers.
+- SHA-256 checksum display.
+- Safe external source documentation links.
+- Synthetic dataset identification.
+- GIS route-based code splitting.
+
+#### Verification
+
+- Administrative display unit tests.
+- Location Intelligence formatting tests.
+- Complete frontend regression testing.
+- TypeScript compilation.
+- ESLint verification.
+- Production build.
+- End-to-end GIS workspace verification.
+
+#### Dataset Governance
+
+- ADM0 features: 1.
+- ADM1 features: 36.
+- ADM2 features: 733.
+- Total stored features: 770.
+- Documented geometry repairs: 14.
+- Classification review features: 2.
+- Lookup candidates: 768.
+- Invalid stored geometries: 0.
+
+Production activation remains pending licensing approval.
+
+Unapproved datasets remain inactive and are excluded
+from production administrative resolution.
+
+

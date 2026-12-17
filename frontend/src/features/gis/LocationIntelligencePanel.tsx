@@ -1,3 +1,5 @@
+import { AdministrativeContextPanel } from "./AdministrativeContextPanel";
+
 import {
   useEffect,
   useState,
@@ -26,8 +28,6 @@ import {
   formatCoordinate,
   formatSpatialNumber,
   areaToHectares,
-  displayOptionalText,
-  describeAdministrativeStatus,
 } from "./locationDisplay";
 
 import "../../styles/location-intelligence.css";
@@ -143,15 +143,7 @@ export function LocationIntelligencePanel({
   const administrativeContext =
     data?.administrative_context;
 
-  const region =
-    administrativeContext?.region;
 
-  const administrativeStatus =
-    administrativeContext
-      ? describeAdministrativeStatus(
-          administrativeContext.status,
-        )
-      : null;
 
 
   return (
@@ -397,109 +389,11 @@ export function LocationIntelligencePanel({
 
           {/* Administrative context */}
 
-          {administrativeContext &&
-            administrativeStatus && (
-
-              <article className="gf-location-card">
-
-                <div className="gf-location-card-header">
-
-                  <h3>
-                    <Globe2 size={19} />
-
-                    Administrative context
-                  </h3>
-
-                  <span
-                    className={
-                      `gf-location-status gf-location-status--${administrativeStatus.tone}`
-                    }
-                  >
-                    {administrativeStatus.label}
-                  </span>
-
-                </div>
-
-                <p>
-                  {administrativeStatus.description}
-                </p>
-
-                <dl className="gf-location-details">
-
-                  <div>
-                    <dt>Country</dt>
-
-                    <dd>
-                      {displayOptionalText(
-                        region?.country,
-                      )}
-                    </dd>
-                  </div>
-
-                  <div>
-                    <dt>Country code</dt>
-
-                    <dd>
-                      {displayOptionalText(
-                        region?.country_code,
-                      )}
-                    </dd>
-                  </div>
-
-                  <div>
-                    <dt>State</dt>
-
-                    <dd>
-                      {displayOptionalText(
-                        region?.state,
-                      )}
-                    </dd>
-                  </div>
-
-                  <div>
-                    <dt>District</dt>
-
-                    <dd>
-                      {displayOptionalText(
-                        region?.district,
-                      )}
-                    </dd>
-                  </div>
-
-                  <div>
-                    <dt>Administrative candidates</dt>
-
-                    <dd>
-                      {administrativeContext.candidate_count}
-                    </dd>
-                  </div>
-
-                  <div>
-                    <dt>Data source</dt>
-
-                    <dd>
-                      {displayOptionalText(
-                        region?.source ??
-                        administrativeContext.source,
-                      )}
-                    </dd>
-                  </div>
-
-                  <div>
-                    <dt>Resolution method</dt>
-
-                    <dd>
-                      {displayOptionalText(
-                        administrativeContext.method,
-                      ).replace(/_/g, " ")}
-                    </dd>
-                  </div>
-
-                </dl>
-
-              </article>
-            )}
-
+          {administrativeContext && (
+            <AdministrativeContextPanel
+              context={administrativeContext}
+            />
+          )}
 
           {/* Data limitation */}
 
