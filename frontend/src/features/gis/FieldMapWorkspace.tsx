@@ -5,6 +5,10 @@ import {
   useState,
 } from "react";
 
+import {
+  LocationIntelligencePanel,
+} from "./LocationIntelligencePanel";
+
 import { RefreshCw } from "lucide-react";
 
 import { Button } from "../../components/ui/Button";
@@ -343,6 +347,17 @@ export function FieldMapWorkspace({
 
       </div>
 
+{/* Location intelligence dashboard */}
+
+{boundary && (
+  <LocationIntelligencePanel
+    key={`${boundary.id}-${boundary.version}`}
+    farmId={farmId}
+    fieldId={field.id}
+    boundaryId={boundary.id}
+    boundaryVersion={boundary.version}
+  />
+)}
 
       {/* Geospatial measurement note */}
 
