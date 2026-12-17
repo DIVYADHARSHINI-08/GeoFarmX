@@ -1841,3 +1841,34 @@ Data Governance:
 
 Next:
 Task 6.4D - Administrative Dataset Importer.
+
+### Task 6.4D.1 - Administrative Boundary Schema Enhancement
+
+Status: COMPLETED
+
+Implementation:
+- Extended administrative boundary dataset metadata.
+- Added dataset-level licensing and validation controls.
+- Added administrative parent-child foreign keys.
+- Preserved source identifiers and original properties.
+- Added geometry repair metadata.
+- Added classification review and lookup eligibility flags.
+- Added database governance constraints.
+
+Database Migration:
+- Revision: c89fc4888eed
+- Previous revision: fe4215d120cb
+- Alembic schema synchronization: Passed.
+
+Testing:
+- Model field verification.
+- Parent foreign key verification.
+- Dataset activation restrictions.
+- Metadata integrity constraints.
+- Restricted feature lookup prevention.
+- Transactional rollback verification.
+
+Production activation remains disabled.
+
+Next Task:
+6.4D.2 - NWIC administrative data source registration.
