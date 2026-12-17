@@ -2050,3 +2050,24 @@ Limitations:
 - Field-authorized API integration is pending.
 
 Production licensing approval for NWIC remains pending.
+
+### 6.6 - Dataset Ranking Engine
+
+Status: Completed.
+
+Implemented configurable ranking weights,
+individual suitability criteria, geographic and
+resolution scoring, weighted score bounds,
+variable-specific rankings and explainable results.
+
+Verification:
+
+- 73 Ranking Engine tests.
+- PostgreSQL registry integration.
+- Transactional isolation.
+- Alembic schema consistency.
+
+Scientific validation and sensitivity analysis
+remain pending during system evaluation.
+
+Next: Data Acquisition Adapters.
