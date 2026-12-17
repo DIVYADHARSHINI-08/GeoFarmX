@@ -2071,3 +2071,39 @@ Scientific validation and sensitivity analysis
 remain pending during system evaluation.
 
 Next: Data Acquisition Adapters.
+
+
+### 6.7 - Weather Data Acquisition Engine
+
+Status: Core implementation completed.
+
+Implemented:
+
+- Real Open-Meteo Forecast API integration.
+- Hourly agricultural weather acquisition.
+- API response and unit validation.
+- Timeout and bounded retry handling.
+- Provider rate-limit protection.
+- Missing-value preservation.
+- Normalized JSON asset storage.
+- SHA-256 integrity verification.
+- PostgreSQL acquisition lifecycle persistence.
+- Environmental observation persistence.
+- Forecast issue-time governance migration.
+- Transactional PostgreSQL integration tests.
+
+Verification:
+
+- Real API retrieval of 96 weather values.
+- Four agricultural weather variables.
+- Zero missing values in the initial live test.
+- 18 acquisition-specific tests.
+- Database transaction isolation.
+
+Limitations:
+
+- Open-Meteo remains inactive pending project
+  access approval.
+- Production field-authorized API integration
+  remains pending.
+- Additional environmental providers are pending.

@@ -137,10 +137,14 @@ class EnvironmentalObservation(
         ),
 
         CheckConstraint(
-            "temporal_kind <> 'forecast' "
-            "OR issued_at IS NOT NULL",
-            name="forecast_requires_issue_time",
-        ),
+    "temporal_kind <> 'forecast' "
+    "OR issued_at IS NOT NULL "
+    "OR COALESCE("
+    "processing_metadata ->> 'forecast_issue_time_status', "
+    "''"
+    ") = 'not_provided'",
+    name="forecast_requires_issue_time",
+),
 
         CheckConstraint(
             "quality_status IN "
