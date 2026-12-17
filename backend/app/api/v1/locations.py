@@ -100,3 +100,8 @@ router.include_router(
 from app.api.v1.soil_intelligence import router as soil_intelligence_router
 
 router.include_router(soil_intelligence_router)
+
+
+from app.api.v1.terrain_intelligence import router as terrain_intelligence_router
+
+router.include_router(terrain_intelligence_router)

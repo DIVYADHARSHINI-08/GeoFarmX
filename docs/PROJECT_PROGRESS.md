@@ -2158,3 +2158,99 @@ Next milestone:
 
 Step 6.16 - Terrain Intelligence Engine.
 
+
+## Terrain Intelligence - Copernicus DEM Integration
+
+### Implementation status
+
+Implemented and verified through the local GeoFarmX prototype.
+
+### Completed components
+
+- Copernicus DEM GLO-30 source registration and activation.
+- DEM tile discovery and controlled acquisition.
+- Raster metadata and spatial reference validation.
+- SHA-256 verified original GeoTIFF asset storage.
+- Persistent DEM tile caching.
+- Deterministic native-grid pixel-centre selection.
+- Elevation statistics.
+- Metric slope calculation.
+- Circular aspect statistics and directional concentration.
+- Spatial quality assessment.
+- Missing-data preservation.
+- Environmental observation persistence.
+- Versioned acquisition provenance.
+- Authenticated Terrain Intelligence API.
+- React Terrain Intelligence dashboard.
+- Acquisition history and explicit provider consent.
+- Frontend quality and missing-data presentation.
+
+### Source and processing configuration
+
+- Provider: Copernicus
+- Dataset: Copernicus DEM GLO-30
+- Dataset version: AWS GLO-30 COG 2021 release
+- Nominal spatial resolution: 30 metres
+- Horizontal reference: EPSG:4326
+- Vertical reference: EGM2008
+- Licence identifier: COP-DEM-GLO-30-F
+- Processing version: terrain_metrics_v2
+- Spatial selection: strict interior native pixel centres
+- Evidence type: derived_indicator
+- Temporal kind: static
+- Spatial support: field_aggregate
+
+### Verification results
+
+Terrain-specific backend regression tests: 44 passed.
+
+#### Small-field validation
+
+- Field area: 752.9156 square metres
+- Selected DEM pixel centres: 0
+- Acquisition status: no_data
+- Elevation, slope and aspect preserved as unavailable.
+- Original raster and acquisition provenance retained.
+- Database and asset integrity verification passed.
+
+#### Positive terrain validation
+
+Synthetic validation polygon centred near 10.5 N, 77.5 E.
+
+- Field area: 121.0834 hectares
+- Reference selected pixel centres: 1225
+- Mean elevation: 294.4991 metres
+- Minimum elevation: 291.4115 metres
+- Maximum elevation: 305.5629 metres
+- Median elevation: 293.9304 metres
+- Elevation standard deviation: 2.3277 metres
+- Mean slope: 1.1969 degrees
+- Maximum slope: 9.7733 degrees
+- Mean aspect: 286.6896 degrees
+- Aspect resultant length: 0.3065
+- Valid elevation fraction: 100 percent
+- Valid slope fraction: 100 percent
+- Valid aspect fraction: approximately 96.7 percent
+
+Frontend results matched the independent raster-processing
+reference within the displayed numerical precision.
+
+### Scientific limitations
+
+- Copernicus DEM is a digital surface model.
+- Vegetation and buildings can influence elevation.
+- Small fields may contain no selected native raster centres.
+- Native pixel-centre statistics are not area-weighted statistics.
+- Aspect does not establish measured water flow or drainage.
+- Results are not certified topographic measurements.
+- The current adapter has geographic and raster-size limits.
+- Validation demonstrates processing consistency rather than
+  accuracy against physical ground-truth surveys.
+- Public deployment requires final licence and attribution review.
+
+### Next development milestone
+
+Satellite Imagery and NDVI Intelligence using Sentinel-2 Level-2A,
+including catalogue discovery, image acquisition, cloud masking,
+spectral index calculation, raster quality and provenance.
+

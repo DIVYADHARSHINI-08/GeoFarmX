@@ -375,8 +375,21 @@ def build_catalogue() -> tuple[SourceMetadata, ...]:
             "variables": [
                 numeric_variable(
                     "elevation",
-                    "Surface elevation",
+                    "Mean surface elevation",
                     "m",
+                    "Field-level DSM mean elevation."
+                ),
+                numeric_variable(
+                    "slope",
+                    "Mean terrain slope",
+                    "deg",
+                    "Derived slope in degrees using metric distances."
+                ),
+                numeric_variable(
+                    "aspect",
+                    "Circular mean downhill aspect",
+                    "deg",
+                    "Derived slope direction clockwise from north."
                 ),
             ],
 

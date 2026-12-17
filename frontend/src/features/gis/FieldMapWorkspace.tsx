@@ -3,6 +3,10 @@ import { SoilIntelligencePanel } from "./SoilIntelligencePanel";
 import { WeatherIntelligencePanel } from "./WeatherIntelligencePanel";
 
 import {
+  TerrainIntelligencePanel,
+} from "./TerrainIntelligencePanel";
+
+import {
   useEffect,
   useMemo,
   useRef,
@@ -378,6 +382,18 @@ export function FieldMapWorkspace({
 {boundary && (
   <SoilIntelligencePanel
     key={`${farmId}-${field.id}-${boundary.id}-${boundary.version}`}
+    farmId={farmId}
+    fieldId={field.id}
+    boundaryId={boundary.id}
+    boundaryVersion={boundary.version}
+  />
+)}
+
+{/* Terrain Intelligence dashboard */}
+
+{boundary && (
+  <TerrainIntelligencePanel
+    key={`terrain-${farmId}-${field.id}-${boundary.id}-${boundary.version}`}
     farmId={farmId}
     fieldId={field.id}
     boundaryId={boundary.id}
