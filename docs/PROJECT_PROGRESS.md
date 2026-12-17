@@ -1872,3 +1872,26 @@ Production activation remains disabled.
 
 Next Task:
 6.4D.2 - NWIC administrative data source registration.
+
+### Task 6.4D.2 - NWIC Administrative Source Registration
+
+Status: COMPLETED
+
+Implementation:
+- Registered NWIC / Survey of India as a real data source.
+- Integrated the source into the existing catalogue.
+- Registered four canonical administrative variables.
+- Preserved conservative licensing and activation defaults.
+- Verified source registration and catalogue mapping.
+
+Testing:
+- Five automated tests passed.
+- Real PostgreSQL source registration verified.
+- Source variable registration verified.
+
+Source Code:
+nwic_india_administrative
+
+Next:
+Task 6.4D.3 - Administrative Manifest and Dataset Loader.
+

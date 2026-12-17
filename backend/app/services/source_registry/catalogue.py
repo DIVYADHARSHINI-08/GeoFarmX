@@ -489,6 +489,99 @@ def build_catalogue() -> tuple[SourceMetadata, ...]:
             ],
         },
 
+                # =====================================
+        # NWIC India administrative boundaries
+        # =====================================
+
+        {
+            "source_code": "nwic_india_administrative",
+
+            "provider": "NWIC / Survey of India",
+
+            "dataset_name": (
+                "India State and District "
+                "Administrative Boundaries"
+            ),
+
+            "category": "administrative",
+
+            "description": (
+                "Administrative boundary datasets "
+                "published through the National Water "
+                "Data Portal, with state and district "
+                "identifiers and polygon geometries."
+            ),
+
+            "coverage": {
+                "scope": "country",
+                "country_codes": ["IN"],
+            },
+
+            "evidence_type": "administrative_record",
+
+            "variables": [
+
+                categorical_variable(
+                    "administrative_name",
+                    "Administrative region name",
+                ),
+
+                categorical_variable(
+                    "state_code",
+                    "Source administrative state code",
+                ),
+
+                categorical_variable(
+                    "district_code",
+                    "Source administrative district code",
+                ),
+
+                categorical_variable(
+                    "source_object_id",
+                    "Provider-specific feature identifier",
+                ),
+
+            ],
+
+            "access_method": "download",
+
+            "access_url": (
+                "https://nwdp.nwic.gov.in/"
+                "dataset/state-boundary"
+            ),
+
+            "documentation_url": (
+                "https://nwdp.nwic.gov.in/"
+                "dataset/district-boundary"
+            ),
+
+            "limitations": [
+
+                "Native coordinate reference system "
+                "requires transformation for GeoFarmX.",
+
+                "Downloaded dataset versions and "
+                "checksums must be preserved.",
+
+                "Dataset reference-year completeness "
+                "has not been independently established.",
+
+                "District codes are not necessarily "
+                "unique across all source features.",
+
+                "Special administrative classifications "
+                "require additional verification.",
+
+                "Derived national administrative "
+                "coverage is not an independently "
+                "verified international boundary.",
+
+                "Dataset-specific reuse approval "
+                "is required before activation.",
+
+            ],
+        },
+
 
         # =====================================
         # 8. India administrative boundaries
