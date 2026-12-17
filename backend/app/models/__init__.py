@@ -21,6 +21,12 @@ from app.models.data_source import DataSource
 from app.models.source_variable import SourceVariable
 from app.models.data_acquisition import DataAcquisition
 
+from app.models.administrative_boundary import (
+    AdministrativeBoundary,
+    AdministrativeBoundaryDataset,
+)
+
+
 from app.models.environmental_observation import (
     EnvironmentalObservation,
 )
@@ -59,4 +65,6 @@ __all__ = [
     "DecisionEvidence",
     "Recommendation",
     "Alert",
+    "AdministrativeBoundary",
+"AdministrativeBoundaryDataset",
 ]

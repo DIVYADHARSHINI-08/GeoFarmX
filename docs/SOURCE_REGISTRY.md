@@ -187,3 +187,67 @@ scientific data harmonization is performed.
 - Real data provider verification remains pending.
 - Administrative authorization and public API
   integration remain pending.
+
+## Administrative Boundary Data Quality
+
+### Downloaded datasets
+
+Provider: geoBoundaries
+Collection: gbOpen
+Country: India
+
+### ADM0
+
+Expected features: 1
+Actual features: 1
+
+Issue:
+The national boundary contains an unexpected
+Puducherry feature label and IN-PY identifier.
+
+Status:
+Quarantined pending geometry and metadata verification.
+
+### ADM1
+
+Expected features: 36
+Actual features: 36
+
+Geometry validation:
+36 valid geometries.
+0 invalid geometries.
+
+Raw dataset size: 44.03 MiB.
+
+Status:
+Passed initial structural and PostGIS geometry validation.
+Licence and remaining import checks are pending.
+
+### ADM2
+
+Expected features: 736
+Actual features: 735
+
+Issue:
+Downloaded feature count differs from the
+provider-reported expected count.
+
+Status:
+Quarantined pending reconciliation.
+
+### Infrastructure Decision
+
+Administrative boundaries are stored in dedicated
+versioned PostGIS tables.
+
+GiST spatial indexing supports efficient querying
+of full-resolution administrative geometries.
+
+Administrative levels are managed independently.
+
+Original provider data and provenance are preserved.
+
+The database does not activate datasets whose
+expected and actual feature counts differ.
+
+Dataset geometry must be valid and non-empty.

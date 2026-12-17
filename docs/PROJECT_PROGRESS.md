@@ -1777,3 +1777,30 @@ Limitations:
 
 Next Task:
 Task 6.4 - Administrative Boundary Dataset Integration.
+
+### Task 6.4 - Administrative Boundary Dataset Integration
+
+Status: In Progress
+
+Completed Subtasks:
+
+- Downloaded India ADM0, ADM1 and ADM2 boundary datasets.
+- Recorded API metadata and SHA-256 checksums.
+- Identified ADM0 metadata anomaly.
+- Identified ADM2 feature count discrepancy.
+- Validated all 36 ADM1 geometries.
+- Designed dedicated administrative boundary storage.
+- Added versioned administrative dataset model.
+- Added administrative geometry model.
+- Added GiST spatial index.
+- Created and applied database migration.
+- Added administrative schema tests.
+
+Pending Subtasks:
+
+- Dataset licence and provenance review.
+- Administrative boundary importer implementation.
+- ADM0 and ADM2 discrepancy resolution.
+- Database-backed hierarchical resolver.
+- Location Intelligence API integration.
+- Frontend administrative context verification.
