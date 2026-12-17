@@ -124,3 +124,66 @@ data services and uses synthetic metadata tests.
 - Data source ranking is pending.
 - Automated access and licence verification are pending.
 - Live environmental data acquisition is pending.
+
+## 10. Registry Database Integration
+
+The Source Registry uses existing PostgreSQL tables:
+
+- data_sources
+- source_variables
+
+No additional database tables were introduced.
+
+### Metadata Mapping
+
+The validation layer is mapped to the existing
+database schema through a dedicated mapping module.
+
+Supported transformations include:
+
+- source_code to code
+- water to hydrology
+- user_provided to user_reported
+- published_reference to reference_knowledge
+- unverified to unknown
+- verified access to available
+- variable name to display_name
+- variable unit to native_unit
+
+### Registry Operations
+
+- Dataset registration
+- Dataset retrieval
+- Dataset filtering
+- Variable registration and retrieval
+- Duplicate source prevention
+- Controlled source activation
+- Source deactivation
+
+### Transaction Management
+
+Source registration and variable creation are
+performed within a nested database transaction.
+
+The caller remains responsible for the final commit.
+
+### Scientific Integrity
+
+Angular spatial resolutions are preserved in
+their native units.
+
+Canonical variable units are not assigned until
+scientific data harmonization is performed.
+
+### Current Limitations
+
+- One country code per source record.
+- Regional coverage requires a region name.
+- Structured coverage extents are not persisted.
+- Boolean variables are not supported.
+- Candidate and disabled records share an
+  is_enabled value of false.
+- Evidence type is persisted at variable level.
+- Real data provider verification remains pending.
+- Administrative authorization and public API
+  integration remain pending.

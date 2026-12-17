@@ -1687,3 +1687,51 @@ Limitations:
 
 Next Task:
 Task 6.2 - Registry Database and Repository Integration.
+
+### Task 6.2 - Registry Database and Repository Integration
+
+Status: Completed
+
+Implemented:
+- Metadata-to-database mapping layer.
+- Existing data_sources integration.
+- Existing source_variables integration.
+- SQLAlchemy source repository.
+- Persistent source registration.
+- Associated variable registration.
+- Duplicate source prevention.
+- Dataset retrieval and filtering.
+- Controlled source activation.
+- Source deactivation.
+- Transaction-aware registration.
+- Spatial resolution handling.
+- Evidence type mapping.
+
+Testing:
+- 10 metadata mapping unit tests.
+- 6 PostgreSQL integration tests.
+- Total of 32 Source Registry tests.
+- Complete backend regression testing.
+- Database migration consistency verification.
+- Synthetic test record rollback verification.
+
+Technical Decisions:
+- Reused the existing database schema.
+- No additional migrations introduced.
+- Newly registered sources are disabled by default.
+- Activation requires recorded access and
+  licensing verification.
+- Unsupported metadata is explicitly rejected.
+- Native angular resolution is preserved.
+- Source registration does not verify external
+  providers automatically.
+
+Limitations:
+- Real provider catalogue is pending.
+- External API integration is pending.
+- Detailed geographic coverage persistence
+  is pending.
+- Automated provider verification is pending.
+
+Next Task:
+Task 6.3 - Global and Regional Dataset Catalogue.
