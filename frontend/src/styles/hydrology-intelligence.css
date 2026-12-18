@@ -1,0 +1,350 @@
+﻿.gf-hydro-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 24px;
+  background: var(--gf-surface);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-lg);
+  color: var(--gf-text);
+}
+
+.gf-hydro-header,
+.gf-hydro-heading,
+.gf-hydro-result,
+.gf-hydro-level-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gf-hydro-heading {
+  justify-content: flex-start;
+}
+
+.gf-hydro-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--gf-surface-raised);
+  color: var(--gf-primary);
+  border-radius: var(--gf-radius-md);
+}
+
+.gf-hydro-heading h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.gf-hydro-heading p,
+.gf-hydro-level-heading p,
+.gf-hydro-muted {
+  font-size: 12px;
+  color: var(--gf-text-secondary);
+  line-height: 1.65;
+  margin: 5px 0;
+}
+
+.gf-hydro-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-md);
+  background: var(--gf-surface-raised);
+  color: var(--gf-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.gf-hydro-button:hover:not(:disabled) {
+  filter: brightness(1.13);
+}
+
+.gf-hydro-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.gf-hydro-button:focus-visible,
+.gf-hydro-panel summary:focus-visible,
+.gf-hydro-panel a:focus-visible {
+  outline: 2px solid var(--gf-primary);
+  outline-offset: 3px;
+}
+
+.gf-hydro-status {
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.gf-hydro-status[data-status="complete"] {
+  color: var(--gf-primary);
+}
+
+.gf-hydro-status[data-status="partial"],
+.gf-hydro-status[data-status="inconsistent"] {
+  color: #d7ac51;
+}
+
+.gf-hydro-status[data-status="no_data"],
+.gf-hydro-status[data-status="not_configured"] {
+  color: var(--gf-text-secondary);
+}
+
+.gf-hydro-level-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gf-hydro-level,
+.gf-hydro-section {
+  padding: 16px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-md);
+  background: var(--gf-surface-raised);
+}
+
+.gf-hydro-section h4,
+.gf-hydro-level h4 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.gf-hydro-level-heading {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.gf-hydro-coverage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gf-hydro-coverage > span {
+  color: var(--gf-text-secondary);
+  font-size: 12px;
+}
+
+.gf-hydro-coverage > strong {
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--gf-text);
+}
+
+.gf-hydro-coverage progress {
+  width: 100%;
+  height: 10px;
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  accent-color: var(--gf-primary);
+}
+
+.gf-hydro-coverage progress::-webkit-progress-bar {
+  background: var(--gf-surface);
+  border-radius: 999px;
+}
+
+.gf-hydro-coverage progress::-webkit-progress-value {
+  background: var(--gf-primary);
+  border-radius: 999px;
+}
+
+.gf-hydro-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gf-hydro-level .gf-hydro-metrics,
+.gf-hydro-dataset .gf-hydro-metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gf-hydro-metric {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--gf-surface);
+  padding: 12px;
+  border-radius: var(--gf-radius-md);
+}
+
+.gf-hydro-metric span {
+  color: var(--gf-text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.gf-hydro-metric strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.gf-hydro-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #a17c39;
+  border-radius: var(--gf-radius-md);
+  background: rgba(186, 140, 42, 0.08);
+  color: var(--gf-text);
+}
+
+.gf-hydro-warning svg {
+  flex-shrink: 0;
+  color: #d7ac51;
+}
+
+.gf-hydro-warning p,
+.gf-hydro-section p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.gf-hydro-warning div p {
+  margin-top: 6px;
+}
+
+.gf-hydro-basin,
+.gf-hydro-dataset {
+  min-width: 0;
+  border: 1px solid var(--gf-border);
+  background: var(--gf-surface);
+  border-radius: var(--gf-radius-md);
+  padding: 12px;
+}
+
+.gf-hydro-basin summary,
+.gf-hydro-dataset summary {
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.gf-hydro-basin[open] > :not(summary),
+.gf-hydro-dataset[open] > :not(summary) {
+  margin-top: 12px;
+}
+
+.gf-hydro-hierarchy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.gf-hydro-node {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  max-width: 450px;
+  background: var(--gf-surface);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-md);
+  padding: 14px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.gf-hydro-node span,
+.gf-hydro-node small {
+  color: var(--gf-text-secondary);
+  font-size: 11px;
+}
+
+.gf-hydro-node strong {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.gf-hydro-hierarchy-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #d7ac51;
+}
+
+.gf-hydro-hierarchy-status[data-verified="true"] {
+  color: var(--gf-primary);
+}
+
+.gf-hydro-limitations {
+  padding-left: 18px;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--gf-text-secondary);
+}
+
+.gf-hydro-hash {
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.gf-hydro-panel a {
+  color: var(--gf-primary);
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .gf-hydro-level-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .gf-hydro-panel {
+    padding: 16px;
+  }
+
+  .gf-hydro-header,
+  .gf-hydro-result {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gf-hydro-button {
+    width: 100%;
+  }
+
+  .gf-hydro-metrics,
+  .gf-hydro-level .gf-hydro-metrics,
+  .gf-hydro-dataset .gf-hydro-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  .gf-hydro-metrics,
+  .gf-hydro-level .gf-hydro-metrics,
+  .gf-hydro-dataset .gf-hydro-metrics {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,3 +1,5 @@
+import { HydrologyIntelligencePanel } from "./HydrologyIntelligencePanel";
+
 import { SatelliteIntelligencePanel } from "./SatelliteIntelligencePanel";
 
 import { SoilIntelligencePanel } from "./SoilIntelligencePanel";
@@ -406,6 +408,18 @@ export function FieldMapWorkspace({
 
 
 
+
+      {/* Hydrological Intelligence dashboard */}
+
+      {boundary && (
+        <HydrologyIntelligencePanel
+          key={`hydrology-${farmId}-${field.id}-${boundary.id}-${boundary.version}`}
+          farmId={farmId}
+          fieldId={field.id}
+          boundaryId={boundary.id}
+          boundaryVersion={boundary.version}
+        />
+      )}
 
       {/* Satellite Intelligence dashboard */}
 

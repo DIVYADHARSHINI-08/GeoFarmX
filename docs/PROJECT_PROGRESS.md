@@ -2432,3 +2432,99 @@ Final browser visual inspection remains to be recorded.
 
 Water and Hydrology Intelligence, beginning with governed
 HydroBASINS source verification and watershed context.
+
+## Hydrological Intelligence - Completed
+
+Completion date: 18 December 2026
+
+### Implemented capabilities
+
+- Permanent HydroBASINS source adapter.
+- Local watershed archive validation.
+- SHA256 and ZIP archive integrity verification.
+- Controlled geometry repair with audit provenance.
+- Hydrological dataset and basin database models.
+- PostGIS MULTIPOLYGON geometry with EPSG:4326.
+- GiST spatial indexing.
+- Transactional dataset import.
+- Source governance and licence eligibility enforcement.
+- Whole-field polygon watershed intersection.
+- Level 6 and Level 8 watershed resolution.
+- Dominant basin identification.
+- Combined field coverage calculation.
+- Overlap and uncovered area assessment.
+- Pfafstetter watershed hierarchy verification.
+- Basin and upstream source attributes.
+- Authenticated hydrology API.
+- Boundary version validation.
+- React Hydrological Intelligence dashboard.
+- Dataset provenance and quality limitations.
+
+### Real dataset validation
+
+Source: HydroBASINS / HydroSHEDS
+Dataset version: v1c
+Region: Asia
+Basin levels: 6 and 8
+
+| Dataset | Feature count | Repaired geometries |
+|---|---:|---:|
+| Level 6 | 2,489 | 128 |
+| Level 8 | 28,907 | 370 |
+| Total | 31,396 | 498 |
+
+Originally valid geometries: 30,898
+Controlled repaired geometries: 498
+Failed geometry repairs: 0
+
+Original source archives preserved.
+Geometry repair audit and checksums preserved.
+
+### Live field validation
+
+- Level 6 basin: 4061148830
+- Level 8 basin: 4081150490
+- Level 6 field coverage: 100%
+- Level 8 field coverage: 100%
+- Watershed hierarchy: Verified
+- Additional external hydrology downloads: 0
+
+The original smaller registered field was also successfully
+displayed in the frontend with complete watershed coverage.
+
+### Source governance
+
+- Source code: hydrobasins_global
+- Local academic source activation: Approved
+- Active datasets: 2
+- Dataset validation status: Validated
+- Production deployment: Not approved
+- Public redistribution: Not approved
+
+Hydrological results represent historical regional watershed
+context. They do not establish farm water availability,
+groundwater availability, irrigation capacity or flood risk.
+
+Geometry repair screening establishes computational consistency,
+not independent ground-truth accuracy.
+
+### Final quality assurance
+
+- Backend regression: 803 passed.
+- Hydrology-specific tests: 70 passed.
+- Frontend regression: 204 passed.
+- Total backend and frontend tests: 1,007 passed.
+- Frontend production build: Passed.
+- Frontend lint: Passed.
+- Live hydrology API verification: Passed.
+- API authentication and access control: Passed.
+- Database migration check: Passed.
+- Dependency integrity check: Passed.
+- Alembic revision: 8c72e4b19f60.
+- Database schema synchronization: Passed.
+- Non-blocking deprecation warnings: 3.
+
+### Next development milestone
+
+Historical Climate Intelligence, followed by development of
+the Unified Farm Profile and analytical decision services.

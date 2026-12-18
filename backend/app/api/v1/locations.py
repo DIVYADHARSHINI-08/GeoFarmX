@@ -115,3 +115,13 @@ from app.api.v1.satellite_intelligence import (
 router.include_router(
     satellite_intelligence_router
 )
+
+# Hydrological Intelligence API registration
+
+from app.api.v1.hydrology_intelligence import (
+    router as hydrology_intelligence_router,
+)
+
+router.include_router(
+    hydrology_intelligence_router
+)

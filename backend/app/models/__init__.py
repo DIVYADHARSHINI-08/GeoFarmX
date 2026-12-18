@@ -44,7 +44,15 @@ from app.models.recommendation import Recommendation
 from app.models.alert import Alert
 
 
+
+from app.models.hydrological_basin import (
+    HydrologicalDataset,
+    HydrologicalBasin,
+)
+
 __all__ = [
+    "HydrologicalDataset",
+    "HydrologicalBasin",
     "Role",
     "User",
     "AuthSession",
