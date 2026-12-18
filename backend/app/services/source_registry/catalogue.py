@@ -710,6 +710,14 @@ def build_catalogue() -> tuple[SourceMetadata, ...]:
         },
     ]
 
+    from app.services.source_registry.climate_catalogue import (
+        historical_climate_definitions,
+    )
+
+    definitions.extend(
+        historical_climate_definitions()
+    )
+
     return tuple(
         SourceMetadata.model_validate(definition)
         for definition in definitions

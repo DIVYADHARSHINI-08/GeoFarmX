@@ -125,3 +125,14 @@ from app.api.v1.hydrology_intelligence import (
 router.include_router(
     hydrology_intelligence_router
 )
+
+
+# Historical Climate Intelligence API registration
+
+from app.api.v1.climate_intelligence import (
+    router as climate_intelligence_router,
+)
+
+router.include_router(
+    climate_intelligence_router
+)

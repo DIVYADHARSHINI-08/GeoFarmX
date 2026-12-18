@@ -24,23 +24,26 @@ def test_catalogue_contains_expected_sources():
 
     catalogue = build_catalogue()
 
-    assert len(catalogue) == 10
+    assert len(catalogue) == 12
 
     assert {
         source.source_code
         for source in catalogue
     } == {
-        "open_meteo_forecast",
+        "copernicus_dem_glo30",
         "era5_land_hourly",
+        "fao_gaez_v5",
+        "geoboundaries_india",
+        "hydrobasins_global",
+        "india_soil_health_card",
+        "nwic_india_administrative",
+        "open_meteo_forecast",
         "sentinel2_l2a",
         "soilgrids_global",
-        "copernicus_dem_glo30",
-        "hydrobasins_global",
-        "fao_gaez_v5",
-        "nwic_india_administrative",
-        "geoboundaries_india",
-        "india_soil_health_card",
+        "open_meteo_era5_land_daily",
+        "open_meteo_era5_daily",
     }
+
 
 
 def test_catalogue_codes_are_unique():
@@ -170,4 +173,22 @@ def test_catalogue_validation():
 
     catalogue = validate_catalogue()
 
-    assert len(catalogue) == 10
+    assert len(catalogue) == 12
+
+    assert {
+        source.source_code
+        for source in catalogue
+    } == {
+        "copernicus_dem_glo30",
+        "era5_land_hourly",
+        "fao_gaez_v5",
+        "geoboundaries_india",
+        "hydrobasins_global",
+        "india_soil_health_card",
+        "nwic_india_administrative",
+        "open_meteo_forecast",
+        "sentinel2_l2a",
+        "soilgrids_global",
+        "open_meteo_era5_land_daily",
+        "open_meteo_era5_daily",
+    }
