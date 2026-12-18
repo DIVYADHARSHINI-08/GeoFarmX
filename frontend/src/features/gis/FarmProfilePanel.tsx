@@ -1,3 +1,4 @@
+import { ProfileAgricultureEvidence } from "./ProfileAgricultureEvidence";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   generateProfile, getProfile, getProfileEvidence, getProfileHistory, profileSections,
@@ -111,6 +112,10 @@ function SectionCard({ name, section }: { name: SectionName; section: SectionSna
           ))}
         </dl>
       )}
+      {name === "agricultural" && (
+        <ProfileAgricultureEvidence data={section.data} />
+      )}
+
       <details>
         <summary>Sources and limitations</summary>
         <p className="gf-profile-muted">{section.source_codes.join(" · ") || "No environmental observations linked"}</p>

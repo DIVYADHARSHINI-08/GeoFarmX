@@ -1,4 +1,4 @@
-﻿"""Governed farm profile assembly and environmental data fusion."""
+"""Governed farm profile assembly and environmental data fusion."""
 
 import hashlib
 import json
@@ -50,6 +50,11 @@ from app.services.farm_profile.profile_contract import (
     ProfileObservationEvidence,
     ProfileSection,
     UnifiedFarmProfileDraft,
+)
+
+
+from app.services.farm_profile.agricultural_fusion import (
+    merge_agricultural_context,
 )
 
 
@@ -1140,10 +1145,14 @@ def build_current_profile(
         as_of=as_of,
         sections=[
             location,
-            agricultural_context(
-                session,
-                field_id,
-                as_of,
+            merge_agricultural_context(
+                agricultural_context(
+                    session,
+                    field_id,
+                    as_of,
+                ),
+                sections["agricultural"],
+                identity,
             ),
             summarize_static(
                 "soil",

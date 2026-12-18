@@ -1,3 +1,5 @@
+import { AgricultureIntelligencePanel } from "./AgricultureIntelligencePanel";
+
 import { FarmProfilePanel } from "./FarmProfilePanel";
 
 import { ClimateIntelligencePanel } from "./ClimateIntelligencePanel";
@@ -443,6 +445,17 @@ export function FieldMapWorkspace({
       {boundary && (
         <SatelliteIntelligencePanel
           key={`satellite-${farmId}-${field.id}-${boundary.id}-${boundary.version}`}
+          farmId={farmId}
+          fieldId={field.id}
+          boundaryId={boundary.id}
+          boundaryVersion={boundary.version}
+        />
+      )}
+
+      {/* Agricultural Intelligence dashboard */}
+      {boundary && (
+        <AgricultureIntelligencePanel
+          key={`agriculture-${farmId}-${field.id}-${boundary.id}-${boundary.version}`}
           farmId={farmId}
           fieldId={field.id}
           boundaryId={boundary.id}

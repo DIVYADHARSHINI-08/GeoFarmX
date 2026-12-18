@@ -1,4 +1,4 @@
-﻿"""Governed evidence screening for Unified Farm Profiles."""
+"""Governed evidence screening for Unified Farm Profiles."""
 
 import math
 
@@ -32,6 +32,7 @@ SOURCE_SECTIONS = {
     "open_meteo_era5_land_daily": "climate",
     "open_meteo_era5_daily": "climate",
     "sentinel2_l2a": "vegetation",
+    "fao_gaez_v5": "agricultural",
 }
 
 

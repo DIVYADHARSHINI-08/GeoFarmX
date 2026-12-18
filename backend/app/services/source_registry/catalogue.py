@@ -504,6 +504,24 @@ def build_catalogue() -> tuple[SourceMetadata, ...]:
                     "suitability_class",
                     "Crop suitability class",
                 ),
+
+                {
+                    "code": "gaez_suitability_index",
+                    "name": "GAEZ crop suitability index",
+                    "variable_type": "numeric",
+                    "unit": "1",
+                    "canonical_unit": "1",
+                    "evidence_type": "derived_indicator",
+                    "description": (
+                        "Area-weighted regional GAEZ v5 "
+                        "crop suitability index. Native raster "
+                        "range 0-10000 is converted to 0-100 "
+                        "using a factor of 0.01. Crop, historical "
+                        "reference period and management scenario "
+                        "must be preserved. Not a direct field "
+                        "measurement or crop recommendation."
+                    ),
+                },
             ],
 
             "access_method": "download",

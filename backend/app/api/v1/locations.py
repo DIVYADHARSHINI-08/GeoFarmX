@@ -156,3 +156,13 @@ from app.api.v1.profile_generation import (
 router.include_router(
     profile_generation_router
 )
+
+# Agricultural Intelligence API registration
+
+from app.api.v1.agriculture_intelligence import (
+    router as agriculture_intelligence_router,
+)
+
+router.include_router(
+    agriculture_intelligence_router
+)
