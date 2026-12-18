@@ -136,3 +136,23 @@ from app.api.v1.climate_intelligence import (
 router.include_router(
     climate_intelligence_router
 )
+
+# Unified Farm Profile API registration
+
+from app.api.v1.profile_intelligence import (
+    router as profile_intelligence_router,
+)
+
+router.include_router(
+    profile_intelligence_router
+)
+
+# Unified Farm Profile generation API registration
+
+from app.api.v1.profile_generation import (
+    router as profile_generation_router,
+)
+
+router.include_router(
+    profile_generation_router
+)

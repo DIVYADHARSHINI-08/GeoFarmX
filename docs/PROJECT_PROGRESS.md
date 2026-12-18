@@ -2528,3 +2528,60 @@ not independent ground-truth accuracy.
 
 Historical Climate Intelligence, followed by development of
 the Unified Farm Profile and analytical decision services.
+
+## Unified Farm Profile Intelligence - 2026-12-19
+
+### Implemented capabilities
+
+- Versioned Unified Farm Profile data contract.
+- Governed environmental evidence selection.
+- Spatial and temporal evidence identity validation.
+- Eight-section farm profile data fusion.
+- Historical climate aggregation.
+- Satellite NDVI history preservation.
+- Expired forecast exclusion.
+- Missing agricultural context preservation.
+- Administrative and watershed context integration.
+- Versioned PostgreSQL profile persistence.
+- Complete evidence relationship and provenance tracking.
+- Authenticated profile history and retrieval API.
+- Paginated and filtered evidence retrieval.
+- Authenticated profile generation API.
+- Field ownership and cross-boundary security.
+- React Unified Farm Profile dashboard.
+- Profile version selection and evidence explorer.
+
+### Real database verification
+
+- Permanent profile versions: 2.
+- Stored evidence relationships: 5326.
+- Original environmental observations: 2663.
+- Usable evidence per validated profile: 2566.
+- Reference-only evidence: 96.
+- Missing evidence: 1.
+- Profile status: partial.
+- Previous version preservation: verified.
+- Decision readiness: not assessed.
+- Additional provider downloads during generation: 0.
+
+### Validation
+
+- Profile retrieval API automated tests: 16 passed.
+- Profile generation API automated tests: 24 passed.
+- Live authenticated retrieval and generation: passed.
+- Frontend production build: passed.
+- Frontend ESLint: passed.
+- Complete frontend test suite: 247 passed.
+
+### Development limitations
+
+The profile captures evidence availability rather than
+agricultural prediction accuracy or decision readiness.
+Forecast freshness and source eligibility require
+reassessment before current agricultural decisions.
+Live browser dashboard review remains to be recorded.
+
+### Next development milestone
+
+Agricultural knowledge integration, GAEZ source validation,
+and explainable GeoDecision Engine development.
