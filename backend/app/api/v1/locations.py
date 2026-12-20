@@ -166,3 +166,23 @@ from app.api.v1.agriculture_intelligence import (
 router.include_router(
     agriculture_intelligence_router
 )
+
+# GeoDecision readiness API registration
+
+from app.api.v1.decision_readiness import (
+    router as decision_readiness_router,
+)
+
+router.include_router(
+    decision_readiness_router
+)
+
+# GeoDecision assessment generation API registration
+
+from app.api.v1.decision_generation import (
+    router as decision_generation_router,
+)
+
+router.include_router(
+    decision_generation_router
+)

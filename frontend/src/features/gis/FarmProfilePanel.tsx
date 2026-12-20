@@ -1,3 +1,4 @@
+import { GeoDecisionPanel } from "./GeoDecisionPanel";
 import { ProfileAgricultureEvidence } from "./ProfileAgricultureEvidence";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -371,7 +372,7 @@ export function FarmProfilePanel({ farmId, fieldId, boundaryId, boundaryVersion 
       {current && quality && <>
         <div className="gf-profile-result">
           <div><strong>Version {current.version} · {current.status}</strong><p className="gf-profile-muted">Snapshot: {dateText(current.as_of)}</p></div>
-          <span className="gf-profile-status gf-profile-status-partial">{quality.decision_readiness_assessed ? "See decision assessment separately" : "Decision readiness not assessed"}</span>
+          <span className="gf-profile-status gf-profile-status-partial">{quality.decision_readiness_assessed ? "See decision assessment separately" : "See GeoDecision readiness below"}</span>
         </div>
         <div className="gf-profile-kpis">
           {[["Linked evidence", quality.linked_observation_count], ["Usable", quality.usable_observation_count],
@@ -394,6 +395,11 @@ export function FarmProfilePanel({ farmId, fieldId, boundaryId, boundaryVersion 
         </details>
         <button type="button" aria-expanded={evidenceOpen} onClick={() => setEvidenceOpen(v => !v)}>{evidenceOpen ? "Hide evidence explorer" : "Inspect profile evidence"}</button>
         {evidenceOpen && <EvidenceInspector key={current.id} target={target} profileId={current.id} />}
+        <GeoDecisionPanel
+          key={current.id}
+          target={target}
+          profile={current}
+        />
       </>}
     </section>
   );
