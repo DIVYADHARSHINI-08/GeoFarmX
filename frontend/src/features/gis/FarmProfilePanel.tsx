@@ -1,3 +1,4 @@
+import { CropAnalysisPanel } from "./CropAnalysisPanel";
 import { GeoDecisionPanel } from "./GeoDecisionPanel";
 import { ProfileAgricultureEvidence } from "./ProfileAgricultureEvidence";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -397,6 +398,11 @@ export function FarmProfilePanel({ farmId, fieldId, boundaryId, boundaryVersion 
         {evidenceOpen && <EvidenceInspector key={current.id} target={target} profileId={current.id} />}
         <GeoDecisionPanel
           key={current.id}
+          target={target}
+          profile={current}
+        />
+        <CropAnalysisPanel
+          key={`crop-${current.id}-${target.boundaryId}-${target.boundaryVersion}`}
           target={target}
           profile={current}
         />

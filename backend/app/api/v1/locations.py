@@ -186,3 +186,19 @@ from app.api.v1.decision_generation import (
 router.include_router(
     decision_generation_router
 )
+
+# Crop analytical intelligence API registration
+
+from app.api.v1.crop_analysis_intelligence import (
+    router as crop_analysis_router,
+)
+
+router.include_router(crop_analysis_router)
+
+# Crop analytical report generation API registration
+
+from app.api.v1.crop_analysis_generation import (
+    router as crop_analysis_generation_router,
+)
+
+router.include_router(crop_analysis_generation_router)
