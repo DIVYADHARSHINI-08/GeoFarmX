@@ -202,3 +202,27 @@ from app.api.v1.crop_analysis_generation import (
 )
 
 router.include_router(crop_analysis_generation_router)
+
+# Climate analytical intelligence API registration
+
+from app.api.v1.climate_analysis_intelligence import (
+    router as climate_analysis_router,
+)
+
+router.include_router(climate_analysis_router)
+
+# Climate analytical report generation API registration
+
+from app.api.v1.climate_analysis_generation import (
+    router as climate_analysis_generation_router,
+)
+
+router.include_router(climate_analysis_generation_router)
+
+# Water analytical intelligence API registration
+
+from app.api.v1.water_analysis_intelligence import (
+    router as water_analysis_router,
+)
+
+router.include_router(water_analysis_router)

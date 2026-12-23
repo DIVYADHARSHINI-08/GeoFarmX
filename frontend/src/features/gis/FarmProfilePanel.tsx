@@ -1,3 +1,4 @@
+import { ClimateAnalysisPanel } from "./ClimateAnalysisPanel";
 import { CropAnalysisPanel } from "./CropAnalysisPanel";
 import { GeoDecisionPanel } from "./GeoDecisionPanel";
 import { ProfileAgricultureEvidence } from "./ProfileAgricultureEvidence";
@@ -403,6 +404,11 @@ export function FarmProfilePanel({ farmId, fieldId, boundaryId, boundaryVersion 
         />
         <CropAnalysisPanel
           key={`crop-${current.id}-${target.boundaryId}-${target.boundaryVersion}`}
+          target={target}
+          profile={current}
+        />
+        <ClimateAnalysisPanel
+          key={`climate-${current.id}-${target.boundaryId}-${target.boundaryVersion}`}
           target={target}
           profile={current}
         />
