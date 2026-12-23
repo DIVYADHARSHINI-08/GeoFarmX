@@ -1,6 +1,6 @@
 # GeoFarmX
 
-## AI-Driven Geospatial Decision Support Platform for Precision Agriculture
+## A Multilingual AI-powered Geospatial Intelligence Platform for Precision Agriculture
 
 GeoFarmX is a final-year engineering project designed to integrate
 geospatial, environmental, agricultural and artificial intelligence
@@ -80,25 +80,24 @@ development modules.
 
 ## Current Implementation Status
 
-The foundational software infrastructure has been developed.
+The GeoFarmX precision agriculture platform is under active development.
 
-Implemented capabilities include:
+Implemented and validated capabilities include:
 
-- React and TypeScript frontend
-- GeoFarmX branding and development landing page
-- FastAPI backend
-- Versioned REST API architecture
-- Centralized configuration management
-- Environment variable templates
-- Frontend-backend communication
-- Backend availability monitoring
-- Request timeout and error handling
-- Automatic monitoring and manual retry
-- Backend automated tests
-- PostgreSQL and PostGIS infrastructure verification
-
-The dedicated application database, authentication, GIS mapping,
-agricultural data integrations and AI services remain under development.
+- Authentication, user management and farm registration.
+- GIS-based field mapping and versioned geographical boundaries.
+- Location and environmental data source intelligence.
+- Weather, soil, terrain, satellite and hydrological intelligence.
+- Historical climate data acquisition and vegetation monitoring.
+- FAO GAEZ regional agricultural intelligence.
+- Persistent and versioned Unified Farm Profiles.
+- GeoDecision evidence-readiness assessments.
+- Crop scientific reference analysis, APIs and dashboard.
+- Annual, monthly and seasonal climate analytics, APIs and dashboard.
+- Historical rainfall and consolidated water intelligence.
+- Water analytical persistence and read-only APIs.
+- Scientific evidence traceability and report integrity verification.
+- Backend and frontend automated regression testing.
 
 ## Repository Structure
 
@@ -232,13 +231,25 @@ and relevant uncertainty.
 
 ## Project Status
 
-Under active development.
+Under active development - December 2026.
 
-Agricultural analytics, machine-learning models and conversational
-AI have not yet been implemented or empirically evaluated.
+Completed analytical foundations:
+
+- GeoDecision readiness intelligence.
+- Crop scientific reference intelligence.
+- Historical climate intelligence.
+- Water analytical backend and retrieval APIs.
+
+Next development milestones:
+
+- Water report generation API and frontend dashboard.
+- Crop health and environmental risk analytics.
+- Multilingual GeoFarm Copilot using grounded agricultural evidence.
+- Predictive machine learning with appropriate scientific validation.
+- Agricultural alerts, recommendations and field evaluation.
 
 The system does not currently claim demonstrated improvements in
-crop yield, water efficiency or predictive accuracy.
+crop yield, irrigation efficiency or predictive accuracy.
 
 ## Database Infrastructure
 
@@ -279,8 +290,7 @@ http://127.0.0.1:8000/api/v1/system/database
 
 ### Current Limitations
 
-- Permanent application models are pending.
-- Authentication is not implemented.
-- Agricultural data acquisition is not implemented.
-- Database performance benchmarking is pending.
-- Production deployment configuration is pending.
+- Environmental evidence coverage varies by location.
+- Model estimates do not replace direct field measurements.
+- Predictive ML and multilingual conversational services remain under development.
+- Production deployment and field-level validation remain pending.
